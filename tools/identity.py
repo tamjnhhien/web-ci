@@ -194,7 +194,7 @@ def cmd_new(sid, dest, template):
         for k, v in c.items():
             if isinstance(v, str): t = t.replace("{{" + k + "}}", v)
         p.write_text(t, "utf-8")
-    print(f"Đã tạo {dest}. Mở docs/brief.md, rồi đưa prompts/copilot.md và prompts/antigravity.md cho hai AI.")
+    print(f"Đã tạo {dest}. Mở docs/brief.md, rồi đưa prompts/local.md hoặc prompts/remote.md cho AI.")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sp = ap.add_subparsers(dest="c", required=True)

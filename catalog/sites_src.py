@@ -26,7 +26,7 @@ site("travel","Travel and Tourism","Cung Đường","Lập cung phượt xe máy
  ["Tổng giờ lái một ngày không vượt mức người dùng chọn","Cứ một chặng dài phải chèn điểm nghỉ","Cảnh báo khi giờ tới dự kiến sau hoàng hôn"],
  ["TSP","Dijkstra và A*","Hoa hồng OTA","Mùa cao điểm"],
  ["Kéo điểm dừng để đổi thứ tự","Tự xếp thứ tự ngắn nhất","Mặt cắt độ cao đèo","Xuất GPX"],
- "Thanh mặt trời: kéo giờ xuất phát, đoạn đường nào chạy trong bóng tối sẽ đổi màu","Thả ghim điểm đến",
+ "Thanh mặt trời: kéo giờ xuất phát, đoạn đường nào chạy trong bóng tối sẽ đổi màu","Kéo giờ xuất phát",
  "Bản đồ địa hình nổi và bầu trời một ngày đi đường","Bản đồ địa hình tràn màn hình, dưới là mặt cắt độ cao nằm trên nền trời đổi màu theo giờ","Không có menu, chỉ có hai thanh kéo","Barlow Condensed","#b7c795 #22302b #e4572e #ffd23f","Màu trời và màu đường đổi ngay khi kéo giờ",
  [["Komoot","mặt cắt độ cao gắn với bản đồ"],["Rome2Rio","so các phương án di chuyển"]],"OpenStreetMap (ODbL), giờ mặt trời tự tính",
  "Goroutine, heap, benchmark, build WASM với Go","Không làm trang danh sách khách sạn dạng thẻ",
