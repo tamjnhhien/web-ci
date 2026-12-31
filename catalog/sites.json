@@ -41,26 +41,26 @@
   "sig": "Nút “bấm gửi 5 lần”: xem 5 request bay vào mà sổ chỉ ghi một",
   "act": "Ghi một bút toán",
   "look": {
-   "meta": "Quyển sổ cái giấy kẻ dòng",
-   "layout": "Trang sổ hai cột Nợ và Có, dòng tổng luôn dính đáy",
-   "nav": "Gáy sổ có tab tài khoản bên trái",
+   "meta": "Quyển sổ cái giấy xanh, hai trang mở đối nhau",
+   "layout": "Nợ bên trái, Có bên phải; hai thanh tổng chạm nhau khi khớp và tách ra khi lệch",
+   "nav": "Hai tab như bìa hồ sơ: Ghi sổ, Nhật ký",
    "font": "IBM Plex Serif",
    "colors": [
-    "#f3efe0",
-    "#1d2a24",
-    "#1f5c43",
+    "#dcebd6",
+    "#12382e",
+    "#12382e",
     "#b3261e"
    ],
-   "motion": "Số lăn như máy đếm tiền, không hiệu ứng thừa"
+   "motion": "Chỉ khe giữa hai thanh tổng chuyển động"
   },
   "refs": [
    [
-    "Wise",
-    "báo phí và số nhận trước khi bấm gửi"
+    "Fava",
+    "dày thông tin mà vẫn quét nhanh được; điểm dở là giấu hai vế"
    ],
    [
-    "Monzo",
-    "lịch sử giao dịch dễ đọc"
+    "Wise",
+    "báo phí và số nhận trước khi bấm gửi"
    ]
   ],
   "data": "Sinh dữ liệu bằng seed cố định, không dùng dữ liệu thật",
@@ -77,7 +77,7 @@
   "risk": 2,
   "group": "Thuật toán",
   "lang": "Go",
-  "fe": "MapLibre GL + Svelte",
+  "fe": "Svelte + SVG (thêm MapLibre khi cần phóng to)",
   "be": "Go tính đường, biên dịch sang WASM; script Go khác cắt dữ liệu bản đồ trong CI",
   "run": "wasm+ci",
   "db": "PostGIS",
@@ -110,17 +110,17 @@
   "sig": "Thanh mặt trời: kéo giờ xuất phát, đoạn đường nào chạy trong bóng tối sẽ đổi màu",
   "act": "Thả ghim điểm đến",
   "look": {
-   "meta": "Bản đồ giấy gấp để trong túi xe",
-   "layout": "Bản đồ tràn màn hình, dải lộ trình ngang ở đáy",
-   "nav": "Không có menu, mọi thứ nằm trên bản đồ",
+   "meta": "Bản đồ địa hình nổi và bầu trời một ngày đi đường",
+   "layout": "Bản đồ địa hình tràn màn hình, dưới là mặt cắt độ cao nằm trên nền trời đổi màu theo giờ",
+   "nav": "Không có menu, chỉ có hai thanh kéo",
    "font": "Barlow Condensed",
    "colors": [
-    "#dfe8d2",
+    "#b7c795",
     "#22302b",
     "#e4572e",
-    "#2b6f8a"
+    "#ffd23f"
    ],
-   "motion": "Đường vẽ dần theo hướng đi"
+   "motion": "Màu trời và màu đường đổi ngay khi kéo giờ"
   },
   "refs": [
    [
@@ -135,7 +135,7 @@
   "data": "OpenStreetMap (ODbL), giờ mặt trời tự tính",
   "learn": "Goroutine, heap, benchmark, build WASM với Go",
   "ban": "Không làm trang danh sách khách sạn dạng thẻ",
-  "slice": "Năm điểm cố định, tính thứ tự ngắn nhất và vẽ đường thẳng nối"
+  "slice": "Một cung Sài Gòn – Đà Lạt có sẵn: kéo giờ xuất phát và giờ nghỉ, giờ tới từng chặng, màu trời và lời kết luận đổi theo"
  },
  {
   "id": "vehicles",

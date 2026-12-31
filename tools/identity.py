@@ -182,7 +182,11 @@ def cmd_new(sid, dest, template):
     dest = pathlib.Path(dest)
     if dest.exists() and any(p.name != ".git" for p in dest.iterdir()): sys.exit(f"{dest} không trống, dừng để khỏi ghi đè.")
     shutil.copytree(template, dest, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "dist"))
-    c = context(s)
+    design = ROOT / "designs" / sid
+    if design.is_dir():
+        shutil.copytree(design, dest / "docs/design", ignore=shutil.ignore_patterns("contract"))
+        if (design / "contract").is_dir(): shutil.copytree(design / "contract", dest / "contract", dirs_exist_ok=True)
+    c = context(s); c["repo"] = dest.resolve().name
     (dest / "docs/brief.md").write_text(BRIEF.format(**c), "utf-8")
     (dest / "site.json").write_text(json.dumps({"id": sid, "name": s["name"], "budget_kb": 3000}, ensure_ascii=False, indent=2) + "\n", "utf-8")
     for p in [dest / "README.md", dest / "web/index.html", *(dest / "prompts").glob("*.md")]:

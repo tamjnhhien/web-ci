@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sổ Kép (mẫu thiết kế)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#12382e}a:hover{color:#b3261e}
+.sk input{font-variant-numeric:tabular-nums}
+.sk :focus-visible{outline:3px solid #d8322a;outline-offset:2px}
+.sk tbody tr:last-child td{border-bottom:0}
+.sk .noi{transition:flex-basis .45s cubic-bezier(.2,.9,.2,1)}
+@media (prefers-reduced-motion:reduce){.sk .noi{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="mau">
+<div class="sk" style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; color: #12382e; background: #dcebd6; min-height: 100vh">
+<header style="background: #12382e; color: #eef6ea; padding: 14px clamp(16px, 4vw, 56px) 0; display: flex; flex-wrap: wrap; gap: 10px 40px; align-items: flex-end; justify-content: space-between">
+<div style="font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600; font-size: 26px; padding-bottom: 14px">Sổ Kép</div>
+<nav style="display: flex; gap: 6px" aria-label="Các phần của sổ">
+<a href="#ghi" style="background: #dcebd6; color: #12382e; font-weight: 600; text-decoration: none; padding: 11px 20px; border-radius: 8px 8px 0 0">Ghi sổ</a>
+<a href="#nhat-ky" style="background: #2a5a4b; color: #eef6ea; text-decoration: none; padding: 11px 20px; border-radius: 8px 8px 0 0">Nhật ký</a>
+</nav>
+</header>
+<main id="ghi">
+<div style="padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 56px) 30px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 500; font-size: clamp(40px, 5.4vw, 74px); line-height: 1.08; letter-spacing: -0.015em">An chuyển cho Bình</h1>
+<p style="margin: 0 0 8px; max-width: 34ch">Bút toán 4.812, ngày 31 tháng 12. Sửa thử một con số để thấy hai vế tách ra.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); border-top: 2px solid #12382e">
+<section style="padding: 26px clamp(16px, 4vw, 56px) 34px; background: #e9f3e2" aria-label="Bên Nợ">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1">Nợ</h2>
+<span>ngân hàng bớt nợ An</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; border-bottom: 1px solid #7fae8c; padding: 14px 0">
+<label for="no1" style="font-size: 19px">Tiền gửi của An</label>
+<input id="no1" inputmode="numeric" value="{{ no1 }}" onInput="{{ setNo1 }}" style="font: 600 clamp(32px, 3.2vw, 44px) 'IBM Plex Sans', sans-serif; color: #12382e; text-align: right; flex: 1 1 5.5em; width: 5.5em; border: 0; border-radius: 4px; background: transparent; padding: 4px 0">
+</div>
+<div style="border-bottom: 1px solid #7fae8c; height: 93px" aria-hidden="true"></div>
+</section>
+<section style="padding: 26px clamp(16px, 4vw, 56px) 34px; border-left: 2px solid #12382e" aria-label="Bên Có">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1">Có</h2>
+<span>ngân hàng nợ Bình thêm, và thu phí</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; border-bottom: 1px solid #6da07c; padding: 14px 0">
+<label for="co1" style="font-size: 19px">Tiền gửi của Bình</label>
+<input id="co1" inputmode="numeric" value="{{ co1 }}" onInput="{{ setCo1 }}" style="font: 600 clamp(32px, 3.2vw, 44px) 'IBM Plex Sans', sans-serif; color: #12382e; text-align: right; flex: 1 1 5.5em; width: 5.5em; border: 0; border-radius: 4px; background: transparent; padding: 4px 0">
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; border-bottom: 1px solid #6da07c; padding: 14px 0">
+<label for="co2" style="font-size: 19px">Thu phí chuyển khoản</label>
+<input id="co2" inputmode="numeric" value="{{ co2 }}" onInput="{{ setCo2 }}" style="font: 600 clamp(32px, 3.2vw, 44px) 'IBM Plex Sans', sans-serif; color: #12382e; text-align: right; flex: 1 1 5.5em; width: 5.5em; border: 0; border-radius: 4px; background: transparent; padding: 4px 0">
+</div>
+</section>
+</div>
+<div style="display: flex; background: #dcebd6; color: #ffffff; font-variant-numeric: tabular-nums" role="status">
+<div style="flex: 1 1 0; min-width: 0; background: #12382e; padding: 20px clamp(12px, 3vw, 40px); text-align: right; font-size: clamp(20px, 3.4vw, 46px); font-weight: 600; line-height: 1.2; border-radius: {{ bo_trai }}">{{ tongNo }}</div>
+<div class="noi" style="flex: 0 0 {{ khe }}; overflow: hidden; display: flex; flex-direction: column; justify-content: center; text-align: center; color: #b3261e; white-space: nowrap; line-height: 1.15"><span>lệch</span><b style="font-size: clamp(20px, 2.4vw, 32px)">{{ lech }}</b></div>
+<div style="flex: 1 1 0; min-width: 0; background: #12382e; padding: 20px clamp(12px, 3vw, 40px); font-size: clamp(20px, 3.4vw, 46px); font-weight: 600; line-height: 1.2; border-radius: {{ bo_phai }}">{{ tongCo }}</div>
+</div>
+<div style="padding: 26px clamp(16px, 4vw, 56px) 40px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center">
+<sc-if value="{{ can }}">
+<button onClick="{{ ghi }}" style="font: 600 20px 'IBM Plex Sans', sans-serif; color: #ffffff; background: #b3261e; border: 0; border-radius: 6px; padding: 15px 30px; min-height: 56px; cursor: pointer">Ghi vào sổ</button>
+<button onClick="{{ ghi5 }}" style="font: 600 18px 'IBM Plex Sans', sans-serif; color: #12382e; background: transparent; border: 2px solid #12382e; border-radius: 6px; padding: 12px 22px; min-height: 56px; cursor: pointer">Gửi cùng lệnh này 5 lần</button>
+<span style="flex: 1 1 260px">{{ thongBao }}</span>
+<span style="display: flex; gap: 8px"><sc-for list="{{ dau }}" as="d"><span style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #12382e; display: grid; place-items: center; font-weight: 600; background: {{ d.nen }}; color: {{ d.chu }}">{{ d.so }}</span></sc-for></span>
+</sc-if>
+<sc-if value="{{ lechNhau }}">
+<strong style="font-size: 20px; color: #b3261e">Chưa ghi được. {{ goiY }}</strong>
+<button onClick="{{ sua }}" style="font: 600 18px 'IBM Plex Sans', sans-serif; color: #12382e; background: transparent; border: 2px solid #12382e; border-radius: 6px; padding: 12px 22px; min-height: 56px; cursor: pointer">Sửa phí cho khớp</button>
+</sc-if>
+</div>
+</main>
+<section id="nhat-ky" style="background: #f7fbf4; padding: 34px clamp(16px, 4vw, 56px) 48px">
+<h2 style="margin: 0 0 12px; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.2; text-wrap: balance">Nhật ký, luôn thấy cả hai vế</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums">
+<thead><tr>
+<th scope="col" style="width: 9%; text-align: left; font-weight: 400; padding: 8px 12px 8px 0; border-bottom: 2px solid #12382e">Số</th>
+<th scope="col" style="width: 27%; text-align: left; font-weight: 400; padding: 8px 12px; border-bottom: 2px solid #12382e">Diễn giải</th>
+<th scope="col" style="width: 23%; text-align: left; font-weight: 400; padding: 8px 12px; border-bottom: 2px solid #12382e">Nợ</th>
+<th scope="col" style="width: 24%; text-align: left; font-weight: 400; padding: 8px 12px; border-bottom: 2px solid #12382e">Có</th>
+<th scope="col" style="width: 17%; text-align: right; font-weight: 400; padding: 8px 0 8px 12px; border-bottom: 2px solid #12382e">Số tiền (đồng)</th>
+</tr></thead>
+<tbody>
+<template data-for="{{ dong }}" as="r"><tr>
+<td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #b9d3bb; background: {{ r.nen }}">{{ r.so }}</td>
+<td style="padding: 11px 12px; border-bottom: 1px solid #b9d3bb; background: {{ r.nen }}; font-weight: 600">{{ r.y }}</td>
+<td style="padding: 11px 12px; border-bottom: 1px solid #b9d3bb; background: {{ r.nen }}">{{ r.no }}</td>
+<td style="padding: 11px 12px; border-bottom: 1px solid #b9d3bb; background: {{ r.nen }}">{{ r.co }}</td>
+<td style="padding: 11px 0 11px 12px; border-bottom: 1px solid #b9d3bb; background: {{ r.nen }}; text-align: right; font-weight: 600">{{ r.tien }}</td>
+</tr></template>
+</tbody>
+</table>
+</div>
+<p style="margin: 14px 0 0; font-size: 15px">Ngân hàng mô phỏng để học, dữ liệu mẫu.</p>
+</section>
+</div>
+</template>
+<script>
+// Bộ chạy mẫu tối giản: chỉ để mở file này một mình. Không dùng lại trong sản phẩm thật.
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){Object.assign(this.state,s);draw()}}
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { no1: 2005500, co1: 2000000, co2: Number((p && p.phi) ?? 5500), dau: 0, daGhi: false }; }
+renderVals() {
+const s = this.state, f = (n) => Math.abs(n).toLocaleString('vi-VN');
+const no = s.no1, co = s.co1 + s.co2, d = no - co, can = d === 0 && no > 0;
+const set = (k) => (e) => this.setState({ [k]: Number(e.target.value.replace(/\D/g, '').slice(0, 12)), dau: 0, daGhi: false });
+const cu = [
+{ so: '4.811', y: 'Nộp tiền tại quầy', no: 'Tiền mặt', co: 'Tiền gửi của Chi', tien: '5.000.000' },
+{ so: '4.810', y: 'Rút tiền ở ATM', no: 'Tiền gửi của Dũng', co: 'Tiền mặt', tien: '1.500.000' },
+{ so: '4.809', y: 'Trả lãi tiết kiệm', no: 'Chi phí lãi', co: 'Tiền gửi của An', tien: '42.300' },
+{ so: '4.808', y: 'Đảo bút toán 4.790', no: 'Tiền gửi của Hà', co: 'Tiền gửi của Linh', tien: '300.000' }
+].map((r) => ({ ...r, nen: 'transparent' }));
+const moi = { so: '4.812', y: 'An chuyển cho Bình', no: 'Tiền gửi của An', co: 'Tiền gửi của Bình, Thu phí', tien: f(no), nen: '#ffe9a8' };
+return {
+no1: f(s.no1), co1: f(s.co1), co2: f(s.co2), setNo1: set('no1'), setCo1: set('co1'), setCo2: set('co2'),
+tongNo: f(no), tongCo: f(co), lech: f(d), can, lechNhau: !can,
+khe: can ? '0px' : 'clamp(96px, 15vw, 210px)', bo_trai: can ? '0' : '0 40px 40px 0', bo_phai: can ? '0' : '40px 0 0 40px',
+goiY: d > 0 ? 'Bên Có còn thiếu ' + f(d) + ' đồng.' : d < 0 ? 'Bên Có đang thừa ' + f(d) + ' đồng.' : 'Chưa có số tiền.',
+sua: () => this.setState(s.no1 >= s.co1 && s.no1 > 0 ? { co2: s.no1 - s.co1 } : { no1: 2005500, co1: 2000000, co2: 5500 }),
+ghi: () => this.setState({ daGhi: true, dau: 1 }), ghi5: () => this.setState({ daGhi: true, dau: 5 }),
+thongBao: s.dau === 5 ? 'Nhận 5 yêu cầu cùng mã 7F2A. Ghi một lần, bỏ qua bốn lần trùng.' : s.dau === 1 ? 'Đã ghi bút toán 4.812. Muốn sửa thì ghi một bút toán đảo.' : 'Hai vế khớp nhau.',
+dau: Array.from({ length: s.dau === 5 ? 5 : 0 }, (_, i) => ({ so: i + 1, nen: i ? 'transparent' : '#12382e', chu: i ? '#12382e' : '#ffffff' })),
+dong: s.daGhi && can ? [moi, ...cu] : cu
+};
+}
+}
+
+const tpl=document.getElementById('mau').content,app=document.getElementById('app'),c=new Component({});
+const get=(s,p)=>p.trim().split('.').reduce((o,k)=>o?.[k],s),H=/\{\{([^}]+)\}\}/g;
+function kids(src,out,s){for(const n of src.childNodes)one(n,out,s)}
+function one(n,out,s){
+ if(n.nodeType===3){out.append(n.data.replace(H,(m,p)=>get(s,p)??''));return}if(n.nodeType!==1)return;
+ const t=n.localName,f=n.getAttribute&&n.getAttribute('data-for');
+ if(t==='sc-for'||f){const l=(f||n.getAttribute('list')).replace(/[{}]/g,''),a=n.getAttribute('as');for(const x of get(s,l)||[])kids(f?n.content:n,out,{...s,[a]:x});return}
+ if(t==='sc-if'){if(get(s,n.getAttribute('value').replace(/[{}]/g,'')))kids(n,out,s);return}
+ const e=document.createElementNS(n.namespaceURI,n.localName);e._on={};
+ for(const a of n.attributes){if(a.name.startsWith('on')){e._on[a.name]=get(s,a.value.replace(/[{}]/g,''));continue}
+  a.namespaceURI?e.setAttributeNS(a.namespaceURI,a.name,a.value):e.setAttribute(a.name,a.value.replace(H,(m,p)=>get(s,p)??''))}
+ kids(n,e,s);out.append(e)}
+function hook(e){for(const k in e._on||{})e[k]=ev=>e._on[k]?.(ev)}
+function sync(o,n){const A=[...o.childNodes],B=[...n.childNodes];
+ B.forEach((b,i)=>{const a=A[i];if(!a){o.append(b);wire(b);return}
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);wire(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  if(a.localName==='input'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value');
+  a._on=b._on;hook(a);sync(a,b)});A.slice(B.length).forEach(a=>a.remove())}
+function wire(e){if(e.nodeType!==1)return;hook(e);if(e.localName==='input')e.value=e.getAttribute('value');for(const k of e.children)wire(k)}
+function draw(){const d=document.createElement('div');kids(tpl,d,c.renderVals());sync(app,d)}
+draw();c.componentDidMount?.();
+</script>
+</body>
+</html>
