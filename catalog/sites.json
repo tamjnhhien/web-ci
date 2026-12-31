@@ -146,10 +146,10 @@
   "risk": 2,
   "group": "Hệ thống",
   "lang": "C++",
-  "fe": "Canvas 2D thuần, không framework",
+  "fe": "SVG + JavaScript thuần, không framework",
   "be": "C++20 giải mã khung CAN, build bằng CMake + Conan, sang WASM bằng Emscripten",
   "run": "wasm",
-  "db": "File log nhị phân + DBC",
+  "db": "File log candump + DBC",
   "model": [
    "CanFrame",
    "Signal",
@@ -175,12 +175,12 @@
    "Đồng hồ kim và cảnh báo",
    "Tiêm lỗi: mất tin, sai checksum"
   ],
-  "sig": "Bấm vào kim đồng hồ để thấy đúng những bit nào đang làm nó quay",
+  "sig": "Bấm vào đồng hồ để thấy đúng những bit nào đang quay kim, và phép tính từ bit ra số",
   "act": "Phát một chuyến log",
   "look": {
    "meta": "Cụm đồng hồ ban đêm",
-   "layout": "Hai đồng hồ tròn lớn ở giữa, dòng khung hex chạy bên dưới",
-   "nav": "Núm xoay chọn chế độ như trên vô lăng",
+   "layout": "Hai đồng hồ tròn lớn, bên dưới là hàng 64 bit của khung đang chọn",
+   "nav": "Bấm thẳng vào đồng hồ, tua bằng vệt tốc độ",
    "font": "Saira Condensed",
    "colors": [
     "#0b0d0f",
@@ -193,17 +193,17 @@
   "refs": [
    [
     "comma.ai cabana",
-    "soi bit trong khung CAN"
+    "bit vừa đổi thì sáng lên; điểm dở là toàn bảng số"
    ],
    [
-    "Tesla",
-    "ít nhưng to và rõ"
+    "CANviz",
+    "giá trị giải mã nằm ngay cạnh khung thô"
    ]
   ],
-  "data": "Log tự sinh bằng mô hình xe đơn giản; nối với repo mini-ecu",
+  "data": "trip.log và cluster.dbc tự sinh, có sẵn trong docs/design; về sau nối với repo mini-ecu",
   "learn": "Template, span, bit manipulation, GoogleTest, Emscripten",
   "ban": "Không làm trang bán xe hay so sánh xe",
-  "slice": "Giải mã một khung tốc độ và quay một cây kim"
+  "slice": "Phát chuyến log 60 giây qua lõi C++: hai đồng hồ, hàng bit và phép tính chạy theo; rút dây ABS hoặc làm sai kiểm tổng thì số mất chứ không đứng yên"
  },
  {
   "id": "games",

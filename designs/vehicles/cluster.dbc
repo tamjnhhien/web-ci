@@ -1,0 +1,40 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ENGINE ABS BODY CLUSTER
+
+BO_ 416 ENGINE_1: 8 ENGINE
+ SG_ ENGINE_RPM : 7|16@0+ (0.25,0) [0|8000] "rpm" CLUSTER
+ SG_ COOLANT_TEMP : 16|8@1+ (1,-40) [-40|215] "degC" CLUSTER
+ SG_ GEAR : 24|4@1+ (1,0) [0|5] "" CLUSTER
+ SG_ COUNTER : 48|4@1+ (1,0) [0|15] "" CLUSTER
+ SG_ CHECKSUM : 56|8@1+ (1,0) [0|255] "" CLUSTER
+
+BO_ 692 ABS_1: 8 ABS
+ SG_ VEHICLE_SPEED : 0|16@1+ (0.01,0) [0|300] "km/h" CLUSTER
+ SG_ COUNTER : 48|4@1+ (1,0) [0|15] "" CLUSTER
+ SG_ CHECKSUM : 56|8@1+ (1,0) [0|255] "" CLUSTER
+
+BO_ 976 BODY_1: 8 BODY
+ SG_ FUEL_LEVEL : 0|8@1+ (0.5,0) [0|100] "%" CLUSTER
+ SG_ TURN_RIGHT : 9|1@1+ (1,0) [0|1] "" CLUSTER
+ SG_ COUNTER : 48|4@1+ (1,0) [0|15] "" CLUSTER
+ SG_ CHECKSUM : 56|8@1+ (1,0) [0|255] "" CLUSTER
+
+CM_ "Du lieu tu dat de hoc, khong phai cua hang xe nao.";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_ BO_ "DtcLost" STRING ;
+BA_DEF_ BO_ "DtcInvalid" STRING ;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "DtcLost" "";
+BA_DEF_DEF_ "DtcInvalid" "";
+BA_ "GenMsgCycleTime" BO_ 416 10;
+BA_ "GenMsgCycleTime" BO_ 692 20;
+BA_ "GenMsgCycleTime" BO_ 976 100;
+BA_ "DtcLost" BO_ 692 "U0121";
+BA_ "DtcInvalid" BO_ 692 "U0415";
+BA_ "DtcLost" BO_ 416 "U0100";
+BA_ "DtcInvalid" BO_ 416 "U0401";

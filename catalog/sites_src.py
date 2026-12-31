@@ -33,17 +33,17 @@ site("travel","Travel and Tourism","Cung Đường","Lập cung phượt xe máy
  "Một cung Sài Gòn – Đà Lạt có sẵn: kéo giờ xuất phát và giờ nghỉ, giờ tới từng chặng, màu trời và lời kết luận đổi theo")
 
 site("vehicles","Vehicles","Buồng Lái CAN","Đọc log CAN bus và dựng lại bảng đồng hồ xe theo từng khung tin.",1,2,"Hệ thống",
- "C++","Canvas 2D thuần, không framework","C++20 giải mã khung CAN, build bằng CMake + Conan, sang WASM bằng Emscripten","wasm",
- "File log nhị phân + DBC","CanFrame Signal DbcMessage FaultCode","Ring buffer: luồng giải mã và luồng vẽ tách rời",
+ "C++","SVG + JavaScript thuần, không framework","C++20 giải mã khung CAN, build bằng CMake + Conan, sang WASM bằng Emscripten","wasm",
+ "File log candump + DBC","CanFrame Signal DbcMessage FaultCode","Ring buffer: luồng giải mã và luồng vẽ tách rời",
  "Hãng xe và garage trả tiền để biết xe hỏng gì trước khi khách phàn nàn.",
  ["Giá trị thật = giá trị thô × hệ số + offset theo DBC","Mất tin quá hạn chu kỳ thì báo tín hiệu cũ, không giữ số cũ","Mã lỗi chỉ xác nhận sau nhiều chu kỳ liên tiếp"],
  ["CAN frame","DBC","DTC","Endianness"],
  ["Phát, tua, dừng log","Soi từng bit của một khung","Đồng hồ kim và cảnh báo","Tiêm lỗi: mất tin, sai checksum"],
- "Bấm vào kim đồng hồ để thấy đúng những bit nào đang làm nó quay","Phát một chuyến log",
- "Cụm đồng hồ ban đêm","Hai đồng hồ tròn lớn ở giữa, dòng khung hex chạy bên dưới","Núm xoay chọn chế độ như trên vô lăng","Saira Condensed","#0b0d0f #e9eef0 #ff7a1a #35d0ba","Kim có quán tính, 60 khung hình mỗi giây",
- [["comma.ai cabana","soi bit trong khung CAN"],["Tesla","ít nhưng to và rõ"]],"Log tự sinh bằng mô hình xe đơn giản; nối với repo mini-ecu",
+ "Bấm vào đồng hồ để thấy đúng những bit nào đang quay kim, và phép tính từ bit ra số","Phát một chuyến log",
+ "Cụm đồng hồ ban đêm","Hai đồng hồ tròn lớn, bên dưới là hàng 64 bit của khung đang chọn","Bấm thẳng vào đồng hồ, tua bằng vệt tốc độ","Saira Condensed","#0b0d0f #e9eef0 #ff7a1a #35d0ba","Kim có quán tính, 60 khung hình mỗi giây",
+ [["comma.ai cabana","bit vừa đổi thì sáng lên; điểm dở là toàn bảng số"],["CANviz","giá trị giải mã nằm ngay cạnh khung thô"]],"trip.log và cluster.dbc tự sinh, có sẵn trong docs/design; về sau nối với repo mini-ecu",
  "Template, span, bit manipulation, GoogleTest, Emscripten","Không làm trang bán xe hay so sánh xe",
- "Giải mã một khung tốc độ và quay một cây kim")
+ "Phát chuyến log 60 giây qua lõi C++: hai đồng hồ, hàng bit và phép tính chạy theo; rút dây ABS hoặc làm sai kiểm tổng thì số mất chứ không đứng yên")
 
 site("games","Games","Kỳ Đài","Bàn cờ có đối thủ máy, và máy chịu cho bạn xem nó đang nghĩ gì.",2,2,"Thuật toán",
  "C++","Pixi.js","C++20 engine cờ chạy trong Web Worker","wasm",
