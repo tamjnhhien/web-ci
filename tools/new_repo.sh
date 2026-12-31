@@ -3,6 +3,7 @@
 #   bash web-ci/tools/new_repo.sh <id trong catalog> <tên repo>
 # Repo nằm cạnh web-ci. Có sẵn trên máy thì giữ nguyên, có sẵn trên GitHub thì clone về.
 set -euo pipefail
+export GH_PAGER=cat GIT_PAGER=cat
 OWNER=tamjnhhien
 [ $# -eq 2 ] || { echo "Cách dùng: new_repo.sh <id> <tên-repo>"; exit 2; }
 id=$1 repo=$2
@@ -24,7 +25,11 @@ gh repo create "$OWNER/$repo" --public
 git -C "$repo" remote add origin "https://github.com/$OWNER/$repo.git"
 git -C "$repo" push -q -u origin main
 gh api -X POST "repos/$OWNER/$repo/pages" -f build_type=workflow >/dev/null
+# Dùng gh api thay cho các cờ mới của gh, để bản gh cũ cũng chạy được.
+last() { gh api "repos/$OWNER/$repo/actions/runs?event=workflow_dispatch&per_page=1" --jq '.workflow_runs[0].id // empty'; }
 gh workflow run site.yml -R "$OWNER/$repo"   # lần push đầu có thể đỏ ở deploy vì lúc đó Pages chưa bật
-sleep 8
-gh run watch -R "$OWNER/$repo" --exit-status "$(gh run list -R "$OWNER/$repo" --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId')"
+run=""
+for _ in $(seq 12); do sleep 5; run=$(last); [ -n "$run" ] && break; done
+[ -n "$run" ] || { echo "Chưa thấy CI chạy, xem https://github.com/$OWNER/$repo/actions"; exit 1; }
+gh run watch "$run" -R "$OWNER/$repo" --exit-status
 echo "Xong: https://github.com/$OWNER/$repo và https://$OWNER.github.io/$repo/"
