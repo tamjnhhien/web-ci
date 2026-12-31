@@ -1,0 +1,58 @@
+# Workflow dùng chung cho mọi trang. Trang nào cũng chỉ cần bốn lệnh make: setup, check, build, clean.
+# CI không cần biết trang viết bằng ngôn ngữ gì: mise đọc mise.toml của trang để cài đúng phiên bản.
+name: Site
+on:
+  workflow_call:
+    inputs:
+      ci-ref: { description: "Nhánh hoặc tag của web-ci", type: string, default: main }
+      deploy: { description: "Có deploy lên Pages khi vào main không", type: boolean, default: true }
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { repository: tamjnhhien/web-ci, ref: "${{ inputs.ci-ref }}", path: .web-ci }
+      - id: site
+        name: Đọc site.json
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          s = json.load(open("site.json"))
+          assert re.fullmatch(r"[a-z0-9-]+", s["id"]), "id trong site.json không hợp lệ"
+          print(f"id={s['id']}\nbudget={int(s.get('budget_kb', 3000))}")
+          PY
+      - name: Có đủ bản sắc không
+        env: { SITE_ID: "${{ steps.site.outputs.id }}" }
+        run: python3 .web-ci/tools/identity.py repo . --id "$SITE_ID"
+      - uses: jdx/mise-action@v5
+      - run: make setup
+      - run: make check
+      - run: make build
+      - name: Mở thử trên trình duyệt
+        env:
+          BUDGET: ${{ steps.site.outputs.budget }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          cd .web-ci/tools/smoke
+          npm ci
+          npx playwright install --with-deps chromium
+          node smoke.mjs "$GITHUB_WORKSPACE/dist" "$REPO" "$BUDGET"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: anh-chup, path: .web-ci/tools/smoke/smoke-*.png, if-no-files-found: ignore }
+      - uses: actions/upload-pages-artifact@v5
+        if: inputs.deploy && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with: { path: dist }
+  deploy:
+    needs: verify
+    if: inputs.deploy && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

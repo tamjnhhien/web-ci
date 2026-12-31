@@ -1,0 +1,54 @@
+{
+ "deps": [
+  "@fontsource-variable/archivo",
+  "@prisma/adapter-pg",
+  "@prisma/client",
+  "@tailwindcss/turbopack",
+  "@testing-library/dom",
+  "@testing-library/jest-dom",
+  "@testing-library/react",
+  "@testing-library/user-event",
+  "class-variance-authority",
+  "clsx",
+  "cmdk",
+  "esbuild",
+  "jsdom",
+  "lucide-react",
+  "next",
+  "next-themes",
+  "papaparse",
+  "pg",
+  "prisma",
+  "radix-ui",
+  "react",
+  "react-dom",
+  "react-markdown",
+  "shadcn-ui",
+  "sonner",
+  "tailwind-merge",
+  "tailwindcss",
+  "tw-animate-css",
+  "zod",
+  "zustand"
+ ],
+ "entities": [
+  "crate",
+  "crateitem",
+  "musicrelease",
+  "spinlog"
+ ],
+ "hues": [
+  "h11",
+  "h7",
+  "h4"
+ ],
+ "fonts": [],
+ "routes": [
+  "src/app/",
+  "src/app/crates/",
+  "src/app/crates/[id]/",
+  "src/app/library/",
+  "src/app/library/[id]/",
+  "src/app/settings/"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "deps": [
+  "@fontsource-variable/hanken-grotesk",
+  "@fontsource-variable/newsreader",
+  "@prisma/adapter-pg",
+  "@prisma/client",
+  "@tailwindcss/turbopack",
+  "class-variance-authority",
+  "clsx",
+  "cmdk",
+  "lucide-react",
+  "next",
+  "next-themes",
+  "papaparse",
+  "pg",
+  "prisma",
+  "radix-ui",
+  "react",
+  "react-dom",
+  "react-markdown",
+  "shadcn-ui",
+  "sonner",
+  "tailwind-merge",
+  "tailwindcss",
+  "tw-animate-css",
+  "zod",
+  "zustand"
+ ],
+ "entities": [
+  "book",
+  "readingactivity",
+  "readingnote",
+  "shelf",
+  "shelfbook"
+ ],
+ "hues": [
+  "h5",
+  "h1",
+  "h0"
+ ],
+ "fonts": [],
+ "routes": [
+  "src/app/",
+  "src/app/library/",
+  "src/app/library/[id]/",
+  "src/app/notes/",
+  "src/app/settings/",
+  "src/app/shelves/",
+  "src/app/shelves/[id]/",
+  "src/components/"
+ ]
+}

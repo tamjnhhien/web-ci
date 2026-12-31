@@ -1,0 +1,48 @@
+{
+ "deps": [
+  "@fontsource/be-vietnam-pro",
+  "@prisma/adapter-libsql",
+  "@prisma/adapter-pg",
+  "@prisma/client",
+  "@radix-ui/react-dialog",
+  "@radix-ui/react-slot",
+  "@tailwindcss/turbopack",
+  "class-variance-authority",
+  "clsx",
+  "cmdk",
+  "lucide-react",
+  "next",
+  "next-themes",
+  "papaparse",
+  "pg",
+  "prisma",
+  "react",
+  "react-dom",
+  "react-markdown",
+  "remark-gfm",
+  "shadcn-ui",
+  "sonner",
+  "tailwind-merge",
+  "tailwindcss",
+  "zod"
+ ],
+ "entities": [
+  "activitylog",
+  "collection",
+  "collectionitem",
+  "mediaitem"
+ ],
+ "hues": [
+  "h6",
+  "h0",
+  "h7"
+ ],
+ "fonts": [],
+ "routes": [
+  "src/app/",
+  "src/app/collections/",
+  "src/app/collections/[id]/",
+  "src/app/library/",
+  "src/app/settings/"
+ ]
+}

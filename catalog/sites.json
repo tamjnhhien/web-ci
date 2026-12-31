@@ -1,0 +1,1705 @@
+[
+ {
+  "id": "finance",
+  "cat": "Finance",
+  "name": "Sổ Kép",
+  "one": "Ngân hàng mô phỏng, nơi mọi đồng tiền đều phải có hai vế.",
+  "wave": 1,
+  "risk": 2,
+  "group": "Giao dịch",
+  "lang": "Java",
+  "fe": "Vue 3 + CSS Grid",
+  "be": "Java 21, Spring Boot 3; phần lõi sổ cái tách riêng để biên dịch sang JavaScript bằng TeaVM",
+  "run": "wasm+compose",
+  "db": "PostgreSQL",
+  "model": [
+   "Account",
+   "JournalEntry",
+   "Posting",
+   "IdempotencyKey",
+   "Hold"
+  ],
+  "arch": "Hexagonal: lõi sổ cái không biết gì về web hay database",
+  "biz": "Ngân hàng sống nhờ chênh lệch lãi huy động và cho vay, cộng phí giao dịch. Sai một đồng là mất niềm tin.",
+  "rules": [
+   "Mỗi bút toán có tổng Nợ bằng tổng Có, không cân thì từ chối",
+   "Gửi lại cùng một mã giao dịch thì chỉ trừ tiền một lần",
+   "Bút toán đã ghi không sửa, chỉ được đảo bằng bút toán ngược"
+  ],
+  "terms": [
+   "Bút toán kép",
+   "Idempotency",
+   "Đối soát",
+   "Số dư khả dụng"
+  ],
+  "feats": [
+   "Chuyển khoản hai bước",
+   "Tạm giữ tiền rồi quyết toán",
+   "Sao kê có số dư chạy",
+   "Đối soát cuối ngày"
+  ],
+  "sig": "Nút “bấm gửi 5 lần”: xem 5 request bay vào mà sổ chỉ ghi một",
+  "act": "Ghi một bút toán",
+  "look": {
+   "meta": "Quyển sổ cái giấy kẻ dòng",
+   "layout": "Trang sổ hai cột Nợ và Có, dòng tổng luôn dính đáy",
+   "nav": "Gáy sổ có tab tài khoản bên trái",
+   "font": "IBM Plex Serif",
+   "colors": [
+    "#f3efe0",
+    "#1d2a24",
+    "#1f5c43",
+    "#b3261e"
+   ],
+   "motion": "Số lăn như máy đếm tiền, không hiệu ứng thừa"
+  },
+  "refs": [
+   [
+    "Wise",
+    "báo phí và số nhận trước khi bấm gửi"
+   ],
+   [
+    "Monzo",
+    "lịch sử giao dịch dễ đọc"
+   ]
+  ],
+  "data": "Sinh dữ liệu bằng seed cố định, không dùng dữ liệu thật",
+  "learn": "Record, sealed interface, transaction isolation, test bằng Testcontainers",
+  "ban": "Không làm biểu đồ tròn chi tiêu, không giao diện app ví",
+  "slice": "Lõi sổ cái và một form bút toán từ chối khi hai vế lệch"
+ },
+ {
+  "id": "travel",
+  "cat": "Travel and Tourism",
+  "name": "Cung Đường",
+  "one": "Lập cung phượt xe máy: đi đâu trước, nghỉ ở đâu, có kịp trước khi trời tối không.",
+  "wave": 1,
+  "risk": 2,
+  "group": "Thuật toán",
+  "lang": "Go",
+  "fe": "MapLibre GL + Svelte",
+  "be": "Go tính đường, biên dịch sang WASM; script Go khác cắt dữ liệu bản đồ trong CI",
+  "run": "wasm+ci",
+  "db": "PostGIS",
+  "model": [
+   "Waypoint",
+   "RoadEdge",
+   "Leg",
+   "RestStop",
+   "Daylight"
+  ],
+  "arch": "Đồ thị đường bộ tính sẵn khi build, trình duyệt chỉ tìm đường",
+  "biz": "Nền tảng du lịch ăn hoa hồng đặt chỗ. Giá trị thật nằm ở chỗ giúp người ta ra quyết định nhanh.",
+  "rules": [
+   "Tổng giờ lái một ngày không vượt mức người dùng chọn",
+   "Cứ một chặng dài phải chèn điểm nghỉ",
+   "Cảnh báo khi giờ tới dự kiến sau hoàng hôn"
+  ],
+  "terms": [
+   "TSP",
+   "Dijkstra và A*",
+   "Hoa hồng OTA",
+   "Mùa cao điểm"
+  ],
+  "feats": [
+   "Kéo điểm dừng để đổi thứ tự",
+   "Tự xếp thứ tự ngắn nhất",
+   "Mặt cắt độ cao đèo",
+   "Xuất GPX"
+  ],
+  "sig": "Thanh mặt trời: kéo giờ xuất phát, đoạn đường nào chạy trong bóng tối sẽ đổi màu",
+  "act": "Thả ghim điểm đến",
+  "look": {
+   "meta": "Bản đồ giấy gấp để trong túi xe",
+   "layout": "Bản đồ tràn màn hình, dải lộ trình ngang ở đáy",
+   "nav": "Không có menu, mọi thứ nằm trên bản đồ",
+   "font": "Barlow Condensed",
+   "colors": [
+    "#dfe8d2",
+    "#22302b",
+    "#e4572e",
+    "#2b6f8a"
+   ],
+   "motion": "Đường vẽ dần theo hướng đi"
+  },
+  "refs": [
+   [
+    "Komoot",
+    "mặt cắt độ cao gắn với bản đồ"
+   ],
+   [
+    "Rome2Rio",
+    "so các phương án di chuyển"
+   ]
+  ],
+  "data": "OpenStreetMap (ODbL), giờ mặt trời tự tính",
+  "learn": "Goroutine, heap, benchmark, build WASM với Go",
+  "ban": "Không làm trang danh sách khách sạn dạng thẻ",
+  "slice": "Năm điểm cố định, tính thứ tự ngắn nhất và vẽ đường thẳng nối"
+ },
+ {
+  "id": "vehicles",
+  "cat": "Vehicles",
+  "name": "Buồng Lái CAN",
+  "one": "Đọc log CAN bus và dựng lại bảng đồng hồ xe theo từng khung tin.",
+  "wave": 1,
+  "risk": 2,
+  "group": "Hệ thống",
+  "lang": "C++",
+  "fe": "Canvas 2D thuần, không framework",
+  "be": "C++20 giải mã khung CAN, build bằng CMake + Conan, sang WASM bằng Emscripten",
+  "run": "wasm",
+  "db": "File log nhị phân + DBC",
+  "model": [
+   "CanFrame",
+   "Signal",
+   "DbcMessage",
+   "FaultCode"
+  ],
+  "arch": "Ring buffer: luồng giải mã và luồng vẽ tách rời",
+  "biz": "Hãng xe và garage trả tiền để biết xe hỏng gì trước khi khách phàn nàn.",
+  "rules": [
+   "Giá trị thật = giá trị thô × hệ số + offset theo DBC",
+   "Mất tin quá hạn chu kỳ thì báo tín hiệu cũ, không giữ số cũ",
+   "Mã lỗi chỉ xác nhận sau nhiều chu kỳ liên tiếp"
+  ],
+  "terms": [
+   "CAN frame",
+   "DBC",
+   "DTC",
+   "Endianness"
+  ],
+  "feats": [
+   "Phát, tua, dừng log",
+   "Soi từng bit của một khung",
+   "Đồng hồ kim và cảnh báo",
+   "Tiêm lỗi: mất tin, sai checksum"
+  ],
+  "sig": "Bấm vào kim đồng hồ để thấy đúng những bit nào đang làm nó quay",
+  "act": "Phát một chuyến log",
+  "look": {
+   "meta": "Cụm đồng hồ ban đêm",
+   "layout": "Hai đồng hồ tròn lớn ở giữa, dòng khung hex chạy bên dưới",
+   "nav": "Núm xoay chọn chế độ như trên vô lăng",
+   "font": "Saira Condensed",
+   "colors": [
+    "#0b0d0f",
+    "#e9eef0",
+    "#ff7a1a",
+    "#35d0ba"
+   ],
+   "motion": "Kim có quán tính, 60 khung hình mỗi giây"
+  },
+  "refs": [
+   [
+    "comma.ai cabana",
+    "soi bit trong khung CAN"
+   ],
+   [
+    "Tesla",
+    "ít nhưng to và rõ"
+   ]
+  ],
+  "data": "Log tự sinh bằng mô hình xe đơn giản; nối với repo mini-ecu",
+  "learn": "Template, span, bit manipulation, GoogleTest, Emscripten",
+  "ban": "Không làm trang bán xe hay so sánh xe",
+  "slice": "Giải mã một khung tốc độ và quay một cây kim"
+ },
+ {
+  "id": "games",
+  "cat": "Games",
+  "name": "Kỳ Đài",
+  "one": "Bàn cờ có đối thủ máy, và máy chịu cho bạn xem nó đang nghĩ gì.",
+  "wave": 2,
+  "risk": 2,
+  "group": "Thuật toán",
+  "lang": "C++",
+  "fe": "Pixi.js",
+  "be": "C++20 engine cờ chạy trong Web Worker",
+  "run": "wasm",
+  "db": "Bảng băm Zobrist trong bộ nhớ",
+  "model": [
+   "Position",
+   "Move",
+   "SearchNode",
+   "OpeningLine"
+  ],
+  "arch": "Engine và giao diện nói chuyện qua giao thức dòng lệnh kiểu UCI",
+  "biz": "Game cờ kiếm tiền từ gói phân tích ván đấu và học thế cờ, không bán lợi thế trong trận.",
+  "rules": [
+   "Chỉ sinh nước đi hợp lệ, hết nước là xử thua hoặc hòa",
+   "Máy có ngân sách thời gian cho mỗi nước",
+   "Độ khó giảm bằng cách cắt độ sâu, không đi bậy"
+  ],
+  "terms": [
+   "Minimax",
+   "Cắt tỉa alpha-beta",
+   "Hàm lượng giá",
+   "Elo"
+  ],
+  "feats": [
+   "Đấu máy 5 mức",
+   "Lùi nước và rẽ nhánh",
+   "Lưu ván dạng PGN",
+   "Câu đố chiếu hết"
+  ],
+  "sig": "Cây suy nghĩ: xem các nhánh máy đã xét và chỗ nó cắt bỏ",
+  "act": "Đi một quân",
+  "look": {
+   "meta": "Bàn gỗ ở quán cờ vỉa hè",
+   "layout": "Bàn cờ chiếm 70%, lề phải là cây suy nghĩ",
+   "nav": "Không menu, mở ra là đang giữa ván",
+   "font": "Podkova",
+   "colors": [
+    "#c99a62",
+    "#2a1a10",
+    "#7a2e1d",
+    "#f4e3c1"
+   ],
+   "motion": "Quân cờ đặt xuống có sức nặng và tiếng gỗ"
+  },
+  "refs": [
+   [
+    "Lichess",
+    "không quảng cáo, vào là chơi"
+   ],
+   [
+    "Chessable",
+    "học bằng lặp lại ngắt quãng"
+   ]
+  ],
+  "data": "Tự viết thế cờ; kho ván Lichess (CC0) cho khai cuộc",
+  "learn": "Bitboard, profile hiệu năng, constexpr, so benchmark",
+  "ban": "Không làm danh sách game hay cửa hàng game",
+  "slice": "Cờ caro 3×3 với minimax và cây suy nghĩ vẽ đủ nhánh"
+ },
+ {
+  "id": "food",
+  "cat": "Food and Drink",
+  "name": "Tủ Lạnh Biết Luật",
+  "one": "Khai trong tủ còn gì, hệ thống suy luận ra món nấu được và giải thích vì sao.",
+  "wave": 2,
+  "risk": 2,
+  "group": "Thuật toán",
+  "lang": "Prolog",
+  "fe": "Alpine.js",
+  "be": "Luật Prolog chạy trong trình duyệt bằng Tau Prolog hoặc SWI-Prolog WASM",
+  "run": "wasm",
+  "db": "Cơ sở tri thức Prolog",
+  "model": [
+   "ingredient",
+   "recipe",
+   "substitute",
+   "expires",
+   "avoids"
+  ],
+  "arch": "Logic programming: viết luật, máy tự tìm lời giải",
+  "biz": "Nhóm bếp núc bán gói thực đơn và quảng cáo nguyên liệu. Nỗi đau thật là đồ hỏng trong tủ.",
+  "rules": [
+   "Ưu tiên món dùng đồ sắp hết hạn",
+   "Thay nguyên liệu chỉ khi luật cho phép",
+   "Món chứa thứ người dùng tránh thì loại hẳn, không chỉ xếp sau"
+  ],
+  "terms": [
+   "Truy vấn logic",
+   "Backtracking",
+   "Food waste",
+   "Định lượng khẩu phần"
+  ],
+  "feats": [
+   "Kéo đồ vào tủ",
+   "Lọc món không ăn được",
+   "Đổi khẩu phần",
+   "Danh sách thiếu gì"
+  ],
+  "sig": "Bấm “vì sao?” để xem chuỗi luật dẫn tới món được gợi ý",
+  "act": "Bỏ đồ vào tủ",
+  "look": {
+   "meta": "Tủ lạnh mở cửa, giấy nhớ dán bên ngoài",
+   "layout": "Mặt cắt tủ lạnh có kệ, món hiện thành giấy nhớ trên cửa",
+   "nav": "Mở và đóng cửa tủ",
+   "font": "Mali",
+   "colors": [
+    "#e6f4f7",
+    "#17323b",
+    "#f2b705",
+    "#e0455e"
+   ],
+   "motion": "Cửa tủ mở, đồ rơi nhẹ vào kệ"
+  },
+  "refs": [
+   [
+    "SuperCook",
+    "tìm món theo đồ đang có"
+   ],
+   [
+    "Cookpad",
+    "công thức đời thường, chữ ngắn"
+   ]
+  ],
+  "data": "Tự nhập 40 món Việt; Open Food Facts (ODbL) cho nguyên liệu",
+  "learn": "Unification, cut, tư duy khai báo thay cho mệnh lệnh",
+  "ban": "Không làm lưới ảnh món ăn có tim và sao",
+  "slice": "15 nguyên liệu, 8 món và câu trả lời “vì sao?”"
+ },
+ {
+  "id": "community",
+  "cat": "Community and Society",
+  "name": "Lịch Xứ",
+  "one": "Lịch phụng vụ và sinh hoạt giáo xứ, in ra dán bảng tin được.",
+  "wave": 2,
+  "risk": 1,
+  "group": "Nội dung",
+  "lang": "Ruby",
+  "fe": "HTML thuần + CSS in ấn",
+  "be": "Ruby tính lịch và sinh trang tĩnh trong CI",
+  "run": "ci",
+  "db": "SQLite",
+  "model": [
+   "Feast",
+   "LiturgicalSeason",
+   "Gathering",
+   "Volunteer"
+  ],
+  "arch": "Static site: tính hết lúc build, trang mở không cần JavaScript",
+  "biz": "Cộng đồng không bán hàng; thước đo là người đến đúng giờ và ca trực có người nhận.",
+  "rules": [
+   "Lễ Phục Sinh kéo theo ngày của mọi lễ di động",
+   "Hai lễ trùng ngày thì bậc cao hơn thắng",
+   "Ca trực thiếu người phải hiện rõ trước ba ngày"
+  ],
+  "terms": [
+   "Computus",
+   "Âm lịch",
+   "iCalendar",
+   "Quy tắc lặp RRULE"
+  ],
+  "feats": [
+   "Tờ lịch theo màu mùa phụng vụ",
+   "Đối chiếu âm lịch",
+   "Đăng ký lịch bằng file ICS",
+   "Bảng phân ca đọc sách, ca đoàn"
+  ],
+  "sig": "Nút in ra tờ A4 đẹp như lịch treo tường",
+  "act": "Mở tờ lịch hôm nay",
+  "look": {
+   "meta": "Lịch bloc treo tường",
+   "layout": "Một tờ lịch lớn mỗi ngày, xé sang ngày kế",
+   "nav": "Xé tờ",
+   "font": "EB Garamond",
+   "colors": [
+    "#fbf7ec",
+    "#2b2118",
+    "#6b2a7a",
+    "#c8a03c"
+   ],
+   "motion": "Tờ lịch bong ra khi xé"
+  },
+  "refs": [
+   [
+    "Universalis",
+    "lịch phụng vụ gọn"
+   ],
+   [
+    "Meetup",
+    "sự kiện rõ giờ và chỗ"
+   ]
+  ],
+  "data": "Lịch tự tính bằng thuật toán, sinh hoạt là dữ liệu mẫu",
+  "learn": "Block, metaprogramming nhẹ, ERB, Minitest",
+  "ban": "Không làm mạng xã hội, không bảng tin like",
+  "slice": "Tính ngày Phục Sinh 50 năm và in tờ lịch hôm nay"
+ },
+ {
+  "id": "arts",
+  "cat": "Arts & Entertainment",
+  "name": "Phòng Tranh Tối",
+  "one": "Đi trong phòng tranh tối, chỉ chỗ bạn soi đèn mới sáng lên.",
+  "wave": 2,
+  "risk": 2,
+  "group": "Đồ họa",
+  "lang": "JavaScript + GLSL",
+  "fe": "WebGL (OGL) + shader tự viết",
+  "be": "Script Node cắt tranh thành ô ảnh nhiều mức trong CI",
+  "run": "ci",
+  "db": "Manifest IIIF dạng JSON",
+  "model": [
+   "Artwork",
+   "Artist",
+   "Movement",
+   "TileLevel"
+  ],
+  "arch": "Tải ảnh theo ô: phóng tới đâu tải tới đó",
+  "biz": "Bảo tàng sống nhờ vé, tài trợ và quyền dùng ảnh. Trải nghiệm số kéo người tới xem thật.",
+  "rules": [
+   "Chỉ dùng tranh đã thuộc phạm vi công cộng",
+   "Luôn ghi tác giả, năm, nơi lưu giữ",
+   "Ảnh lớn không được chặn màn hình đầu"
+  ],
+  "terms": [
+   "IIIF",
+   "Texture",
+   "Fragment shader",
+   "Provenance"
+  ],
+  "feats": [
+   "Đi dọc hành lang theo thời gian",
+   "Phóng tới từng nét cọ",
+   "So hai tranh cạnh nhau",
+   "Lời dẫn từng chi tiết"
+  ],
+  "sig": "Đèn pin: di chuột để rọi, kèm lời kể đúng chỗ đang nhìn",
+  "act": "Rọi đèn vào tranh",
+  "look": {
+   "meta": "Bảo tàng sau giờ đóng cửa",
+   "layout": "Hành lang ngang vô tận, mỗi lúc một tranh",
+   "nav": "Đi tới, đi lui",
+   "font": "Cormorant Garamond",
+   "colors": [
+    "#14110f",
+    "#efe6d8",
+    "#8c6a3f",
+    "#d9c48f"
+   ],
+   "motion": "Ánh đèn có quầng mềm, bước đi có nhịp"
+  },
+  "refs": [
+   [
+    "Google Arts & Culture",
+    "phóng tới nét cọ"
+   ],
+   [
+    "Rijksmuseum",
+    "tranh là nhân vật chính"
+   ]
+  ],
+  "data": "The Met Open Access (CC0)",
+  "learn": "Shader, toán vector, quản lý bộ nhớ GPU",
+  "ban": "Không làm lưới ảnh kiểu Pinterest, không theo dõi thư viện cá nhân",
+  "slice": "Một bức tranh và một đèn pin viết bằng shader"
+ },
+ {
+  "id": "reference",
+  "cat": "Reference Materials",
+  "name": "Từ Điển Một Hơi",
+  "one": "Gõ tới đâu ra tới đó, kể cả khi mất mạng.",
+  "wave": 3,
+  "risk": 2,
+  "group": "Hệ thống",
+  "lang": "Rust",
+  "fe": "Web Components (Lit)",
+  "be": "Rust dựng chỉ mục FST trong CI và tra cứu bằng WASM",
+  "run": "wasm+ci",
+  "db": "File chỉ mục FST",
+  "model": [
+   "Headword",
+   "Sense",
+   "Pronunciation",
+   "Etymon"
+  ],
+  "arch": "Offline-first: service worker giữ cả bộ từ điển",
+  "biz": "Từ điển kiếm tiền từ quảng cáo hoặc bán API. Tốc độ chính là tính năng.",
+  "rules": [
+   "Kết quả phải ra trước khi người dùng gõ phím kế",
+   "Gõ không dấu vẫn tìm được từ có dấu",
+   "Sai một hai ký tự vẫn gợi ý đúng"
+  ],
+  "terms": [
+   "Trie và FST",
+   "Khoảng cách Levenshtein",
+   "Unicode NFC",
+   "Service worker"
+  ],
+  "feats": [
+   "Tra gần đúng",
+   "Tra ngược theo nghĩa",
+   "Cây từ nguyên",
+   "Chạy khi tắt mạng"
+  ],
+  "sig": "Đồng hồ micro giây cạnh mỗi lần tra, bật tắt chỉ mục để thấy khác biệt",
+  "act": "Gõ một từ",
+  "look": {
+   "meta": "Trang từ điển in khổ lớn",
+   "layout": "Một ô nhập to, mục từ chảy hai cột như sách in",
+   "nav": "Chỉ có bàn phím",
+   "font": "Literata",
+   "colors": [
+    "#ffffff",
+    "#111111",
+    "#0047bb",
+    "#ffd400"
+   ],
+   "motion": "Không có chuyển động nào, vì nhanh là đẹp"
+  },
+  "refs": [
+   [
+    "Wiktionary",
+    "cấu trúc mục từ"
+   ],
+   [
+    "Algolia",
+    "tìm khi đang gõ"
+   ]
+  ],
+  "data": "Wiktionary (CC BY-SA), trích một phần",
+  "learn": "Ownership, lifetime, crate fst, wasm-pack",
+  "ban": "Không làm flashcard hay trang học từ",
+  "slice": "1.000 từ, tra tiền tố và đo micro giây"
+ },
+ {
+  "id": "gambling",
+  "cat": "Gambling",
+  "name": "Nhà Cái Luôn Thắng",
+  "one": "Bài kể chuyện bằng mô phỏng: vì sao chơi lâu thì chắc chắn thua.",
+  "wave": 3,
+  "risk": 2,
+  "group": "Dữ liệu",
+  "lang": "R",
+  "fe": "Scrollytelling bằng Scrollama + D3",
+  "be": "R mô phỏng, chạy thẳng trong trình duyệt bằng webR",
+  "run": "wasm",
+  "db": "Không có database, chỉ có seed",
+  "model": [
+   "Wager",
+   "Payout",
+   "Bankroll",
+   "Trial"
+  ],
+  "arch": "Trang kể chuyện cuộn, mỗi đoạn văn gắn một mô phỏng",
+  "biz": "Sòng bạc sống bằng lợi thế nhỏ nhân với số ván khổng lồ. Trang này chỉ dạy xác suất, không cá cược.",
+  "rules": [
+   "Kỳ vọng mỗi ván luôn âm với người chơi",
+   "Gấp thếp không đổi kỳ vọng, chỉ đổi cách thua",
+   "Mọi mô phỏng tái lập được nhờ seed"
+  ],
+  "terms": [
+   "Kỳ vọng",
+   "House edge",
+   "Phương sai",
+   "Gambler's ruin"
+  ],
+  "feats": [
+   "Mô phỏng 10.000 người chơi",
+   "Thử chiến thuật gấp thếp",
+   "So các trò theo lợi thế nhà cái",
+   "Tắt mở phương sai"
+  ],
+  "sig": "10.000 chấm người chơi rơi dần khỏi màn hình khi bạn cuộn",
+  "act": "Cuộn xuống để chơi thêm một đêm",
+  "look": {
+   "meta": "Tờ báo khổ lớn phóng sự điều tra",
+   "layout": "Một cột chữ hẹp, hình mô phỏng dính nền phía sau",
+   "nav": "Chỉ cuộn dọc",
+   "font": "Old Standard TT",
+   "colors": [
+    "#ece7dd",
+    "#161616",
+    "#a4161a",
+    "#5b6b57"
+   ],
+   "motion": "Chấm rơi theo trọng lực"
+  },
+  "refs": [
+   [
+    "The Pudding",
+    "kể chuyện bằng cuộn"
+   ],
+   [
+    "Seeing Theory",
+    "xác suất bằng hình"
+   ]
+  ],
+  "data": "Tự mô phỏng; luật roulette châu Âu 37 ô",
+  "learn": "Vector hóa, phân phối, ggplot2, tư duy thống kê",
+  "ban": "Không tiền ảo, không nút cược, không link nhà cái",
+  "slice": "Roulette 1.000 người, một biểu đồ vốn còn lại"
+ },
+ {
+  "id": "sports",
+  "cat": "Sports",
+  "name": "Phòng Phân Tích",
+  "one": "Xem lại trận bóng như trợ lý huấn luyện viên: cú sút nào đáng thành bàn.",
+  "wave": 3,
+  "risk": 2,
+  "group": "Dữ liệu",
+  "lang": "Julia",
+  "fe": "SVG + D3",
+  "be": "Julia huấn luyện mô hình xG và Elo trong CI, xuất kết quả",
+  "run": "ci",
+  "db": "DuckDB",
+  "model": [
+   "MatchEvent",
+   "Shot",
+   "PassLink",
+   "TeamRating"
+  ],
+  "arch": "Pipeline dữ liệu theo lô: thô, sạch, đặc trưng, mô hình",
+  "biz": "Câu lạc bộ, báo chí và fan trả tiền cho góc nhìn mà bảng tỉ số không cho.",
+  "rules": [
+   "xG chỉ dùng thông tin có trước lúc sút",
+   "Mô hình chấm trên trận chưa từng thấy",
+   "Elo cập nhật theo kết quả so với kỳ vọng"
+  ],
+  "terms": [
+   "xG",
+   "Hồi quy logistic",
+   "Elo",
+   "Data leakage"
+  ],
+  "feats": [
+   "Bản đồ cú sút",
+   "Mạng chuyền bóng",
+   "Dòng thời gian thế trận",
+   "Đoán trận sau"
+  ],
+  "sig": "Kéo vị trí cú sút trên sân, xác suất thành bàn đổi ngay",
+  "act": "Đặt bóng lên sân",
+  "look": {
+   "meta": "Bảng chiến thuật trong phòng thay đồ",
+   "layout": "Sân bóng nằm ngang làm nền, chú thích viết lên sân",
+   "nav": "Kéo mốc phút trận đấu",
+   "font": "Oswald",
+   "colors": [
+    "#1e6b3a",
+    "#f5f7f2",
+    "#f7d038",
+    "#0c2e1a"
+   ],
+   "motion": "Đường chuyền vẽ như phấn"
+  },
+  "refs": [
+   [
+    "StatsBomb",
+    "bản đồ cú sút"
+   ],
+   [
+    "Sofascore",
+    "dòng thời gian trận"
+   ]
+  ],
+  "data": "StatsBomb Open Data (xem điều khoản trước khi dùng)",
+  "learn": "Multiple dispatch, DataFrames.jl, kiểm định mô hình",
+  "ban": "Không làm bảng tỉ số trực tiếp, không tỉ lệ kèo",
+  "slice": "Một trận, vẽ mọi cú sút theo khoảng cách và góc"
+ },
+ {
+  "id": "law",
+  "cat": "Law and Government",
+  "name": "Bản Sửa Đổi",
+  "one": "So hai phiên bản luật như so code, biết điều nào vừa đổi nghĩa.",
+  "wave": 3,
+  "risk": 3,
+  "group": "Thuật toán",
+  "lang": "F#",
+  "fe": "Elmish (Fable)",
+  "be": "Parser F# biên dịch sang JavaScript bằng Fable",
+  "run": "wasm",
+  "db": "Git",
+  "model": [
+   "Statute",
+   "Article",
+   "Clause",
+   "Amendment"
+  ],
+  "arch": "Compiler: chữ thành cây cú pháp, rồi so hai cây",
+  "biz": "Luật sư và doanh nghiệp trả tiền để không bỏ sót thay đổi. Sót một khoản có thể tốn bạc tỉ.",
+  "rules": [
+   "So theo cấu trúc điều, khoản, điểm, không so theo dòng",
+   "Điều bị đánh số lại không được tính là mới",
+   "Luôn hiện ngày hiệu lực và nguồn văn bản"
+  ],
+  "terms": [
+   "Hiệu lực văn bản",
+   "AST",
+   "Parser combinator",
+   "Tree diff"
+  ],
+  "feats": [
+   "So hai phiên bản",
+   "Dòng thời gian hiệu lực",
+   "Dẫn chiếu bấm được",
+   "Trích dẫn đúng chuẩn"
+  ],
+  "sig": "Kéo thanh thời gian, văn bản tự biến đổi thành bản có hiệu lực ngày đó",
+  "act": "Chọn hai phiên bản",
+  "look": {
+   "meta": "Bản thảo có bút phê bên lề",
+   "layout": "Văn bản giữa trang, lề rộng chứa ghi chú sửa đổi",
+   "nav": "Mục lục điều khoản dính lề",
+   "font": "Source Serif 4",
+   "colors": [
+    "#fdfdfb",
+    "#1b1b1b",
+    "#9c1c1c",
+    "#1f6f54"
+   ],
+   "motion": "Chữ cũ gạch đi, chữ mới chen vào"
+  },
+  "refs": [
+   [
+    "GOV.UK",
+    "ngôn ngữ dễ hiểu"
+   ],
+   [
+    "GitHub diff",
+    "xem thay đổi"
+   ]
+  ],
+  "data": "Văn bản luật công bố chính thức; ghi rõ không phải tư vấn pháp lý",
+  "learn": "Discriminated union, pattern matching, pipeline",
+  "ban": "Không làm chatbot tư vấn luật",
+  "slice": "Parse 5 điều và so hai bản"
+ },
+ {
+  "id": "ai",
+  "cat": "AI Chatbots and Tools",
+  "name": "Đấu Trường Mù",
+  "one": "Hai câu trả lời không ghi tên, bạn chọn bên hay hơn rồi mới biết ai viết.",
+  "wave": 4,
+  "risk": 2,
+  "group": "Dữ liệu",
+  "lang": "Python",
+  "fe": "SvelteKit",
+  "be": "Python tạo embedding và chấm điểm trong CI, xuất file chỉ mục",
+  "run": "ci",
+  "db": "LanceDB (vector)",
+  "model": [
+   "Prompt",
+   "Answer",
+   "Vote",
+   "EmbeddingChunk"
+  ],
+  "arch": "Pipeline đánh giá mô hình, tách hẳn phần gọi mô hình",
+  "biz": "Công ty AI bán theo token. Người mua cần biết mô hình nào hợp việc của mình, không cần mô hình mạnh nhất.",
+  "rules": [
+   "Tên mô hình giấu tới khi bỏ phiếu",
+   "Vị trí trái phải xáo ngẫu nhiên để tránh thiên vị",
+   "Điểm phải kèm khoảng tin cậy"
+  ],
+  "terms": [
+   "Embedding",
+   "RAG",
+   "Bradley-Terry",
+   "Thiên vị vị trí"
+  ],
+  "feats": [
+   "Bỏ phiếu mù",
+   "Bản đồ nghĩa của prompt",
+   "Xem giá theo token",
+   "Tự chấm bằng bộ tiêu chí"
+  ],
+  "sig": "Sau 10 phiếu, trang nói bạn thiên vị câu dài hay câu tự tin",
+  "act": "Chọn câu trả lời hay hơn",
+  "look": {
+   "meta": "Võ đài có hai góc xanh đỏ",
+   "layout": "Chia đôi màn hình đúng giữa, đối đầu",
+   "nav": "Chuông hết hiệp để sang câu sau",
+   "font": "Anton",
+   "colors": [
+    "#f4f4f4",
+    "#101010",
+    "#1746d1",
+    "#e01e37"
+   ],
+   "motion": "Thẻ lật khi lộ danh tính"
+  },
+  "refs": [
+   [
+    "Chatbot Arena",
+    "bỏ phiếu mù"
+   ],
+   [
+    "Hugging Face",
+    "thẻ thông tin mô hình"
+   ]
+  ],
+  "data": "Câu trả lời ghi sẵn, không để khóa API trên trang",
+  "learn": "uv, ruff, pydantic, sentence-transformers, thống kê",
+  "ban": "Không làm thêm một khung chat",
+  "slice": "20 cặp câu trả lời ghi sẵn và một bảng điểm"
+ },
+ {
+  "id": "business",
+  "cat": "Business and Consumer Services",
+  "name": "Vận Đơn 47",
+  "one": "Đi theo một kiện hàng từ kho tới cửa, kể cả lúc nó đi lạc.",
+  "wave": 4,
+  "risk": 2,
+  "group": "Giao dịch",
+  "lang": "Kotlin",
+  "fe": "Compose HTML (Kotlin/JS)",
+  "be": "Kotlin dùng chung mô hình miền cho JVM và trình duyệt",
+  "run": "wasm+compose",
+  "db": "Event store trên IndexedDB",
+  "model": [
+   "ShipmentEvent",
+   "Parcel",
+   "HubScan",
+   "CustodyTransfer"
+  ],
+  "arch": "Event sourcing và CQRS",
+  "biz": "Hãng vận chuyển lời ở chỗ xe đầy và giao một lần là được. Giao lại lần hai là lỗ.",
+  "rules": [
+   "Trạng thái được suy từ chuỗi sự kiện, không lưu trực tiếp",
+   "Sự kiện tới trễ vẫn phải xếp đúng thời điểm xảy ra",
+   "Mỗi lần đổi người giữ hàng phải có chữ ký"
+  ],
+  "terms": [
+   "Last mile",
+   "SLA",
+   "Hub and spoke",
+   "COD"
+  ],
+  "feats": [
+   "Dựng lại trạng thái tại bất kỳ lúc nào",
+   "Sự kiện đến sai thứ tự",
+   "Cảnh báo sắp trễ",
+   "Bằng chứng giao hàng"
+  ],
+  "sig": "Tua ngược thời gian: kéo về 3 giờ sáng để xem kiện hàng đang ở đâu",
+  "act": "Quét mã kiện hàng",
+  "look": {
+   "meta": "Tem vận đơn dán thùng carton",
+   "layout": "Một dải băng chuyền chạy ngang, kiện hàng trôi trên đó",
+   "nav": "Mã vạch là đường dẫn",
+   "font": "Archivo Narrow",
+   "colors": [
+    "#c8a06a",
+    "#1a1a1a",
+    "#ffffff",
+    "#d7261e"
+   ],
+   "motion": "Băng chuyền trôi, tem được đóng dấu"
+  },
+  "refs": [
+   [
+    "Flexport",
+    "một lô hàng một câu chuyện"
+   ],
+   [
+    "Giao Hàng Nhanh",
+    "tra cứu một ô"
+   ]
+  ],
+  "data": "Sinh dữ liệu có cố tình gây lỗi",
+  "learn": "Coroutine, sealed class, Kotlin Multiplatform",
+  "ban": "Không làm trang giới thiệu dịch vụ",
+  "slice": "10 sự kiện, hai sự kiện sai thứ tự, dựng ra trạng thái đúng"
+ },
+ {
+  "id": "computers",
+  "cat": "Computers Electronics and Technology",
+  "name": "Gói Tin Đi Lạc",
+  "one": "Gõ một địa chỉ web và đi cùng gói tin qua từng trạm.",
+  "wave": 4,
+  "risk": 2,
+  "group": "Hệ thống",
+  "lang": "Go",
+  "fe": "xterm.js",
+  "be": "Go mô phỏng DNS, TCP, định tuyến; chạy bằng WASM",
+  "run": "wasm",
+  "db": "Nhật ký gói tin dạng pcap",
+  "model": [
+   "Packet",
+   "Hop",
+   "SocketState",
+   "DnsRecord"
+  ],
+  "arch": "Mô phỏng sự kiện rời rạc với đồng hồ ảo",
+  "biz": "Nhà cung cấp hạ tầng bán độ trễ thấp và thời gian chạy ổn định. Khách chỉ để ý khi nó chết.",
+  "rules": [
+   "Bắt tay ba bước xong mới gửi dữ liệu",
+   "Mất gói thì chờ rồi gửi lại với thời gian tăng dần",
+   "TTL về 0 thì gói bị hủy"
+  ],
+  "terms": [
+   "DNS",
+   "TCP handshake",
+   "TTL",
+   "Congestion control"
+  ],
+  "feats": [
+   "Gõ ping, dig, traceroute giả lập",
+   "Rút dây một trạm",
+   "Xem trạng thái TCP",
+   "Xuất file pcap mở bằng Wireshark"
+  ],
+  "sig": "Rút dây mạng giữa chừng và xem TCP xoay xở",
+  "act": "Gõ một lệnh",
+  "look": {
+   "meta": "Màn hình terminal xanh của phòng máy cũ",
+   "layout": "Terminal nửa trái, sơ đồ mạng ký tự nửa phải",
+   "nav": "Dòng lệnh, có gợi ý khi bấm Tab",
+   "font": "VT323",
+   "colors": [
+    "#06140a",
+    "#7dff9b",
+    "#7dff9b",
+    "#ffb000"
+   ],
+   "motion": "Con trỏ nháy, gói tin nhảy từng trạm"
+  },
+  "refs": [
+   [
+    "Cloudflare Learning",
+    "giải thích bằng hình"
+   ],
+   [
+    "Julia Evans",
+    "vẽ khái niệm khó thành dễ"
+   ]
+  ],
+  "data": "Mạng mô phỏng hoàn toàn",
+  "learn": "Interface, channel, máy trạng thái, đọc RFC",
+  "ban": "Không làm blog công nghệ, không so cấu hình máy",
+  "slice": "Lệnh ping qua 4 trạm và một trạm rớt gói"
+ },
+ {
+  "id": "crypto",
+  "cat": "Crypto and Blockchain",
+  "name": "Tự Đào Lấy",
+  "one": "Tự tay đào một khối, rồi thử gian lận để hiểu vì sao khó.",
+  "wave": 4,
+  "risk": 2,
+  "group": "Hệ thống",
+  "lang": "Rust",
+  "fe": "SolidJS",
+  "be": "Rust băm và kiểm khối bằng WASM, nhiều worker cùng đào",
+  "run": "wasm",
+  "db": "Chuỗi khối trong OPFS",
+  "model": [
+   "Block",
+   "Utxo",
+   "MerkleNode",
+   "Peer"
+  ],
+  "arch": "Mạng ngang hàng mô phỏng giữa các tab bằng BroadcastChannel",
+  "biz": "Thợ đào nhận phần thưởng khối và phí. Hệ thống an toàn khi gian lận đắt hơn làm thật.",
+  "rules": [
+   "Đổi một ký tự thì mọi khối sau hỏng",
+   "Chuỗi có tổng công sức lớn nhất thắng",
+   "Một đầu ra chỉ được tiêu một lần"
+  ],
+  "terms": [
+   "Proof of work",
+   "UTXO",
+   "Merkle tree",
+   "Tấn công 51%"
+  ],
+  "feats": [
+   "Đào bằng máy mình",
+   "Sửa khối cũ xem chuỗi gãy",
+   "Mở hai tab thành hai nút",
+   "Chỉnh độ khó"
+  ],
+  "sig": "Mở hai tab, cho chúng đào tranh rồi xem chuỗi nào sống sót",
+  "act": "Đào khối đầu tiên",
+  "look": {
+   "meta": "Mỏ đá và xe goòng",
+   "layout": "Chuỗi khối cắt dọc lòng đất, khối mới ở trên cùng",
+   "nav": "Đào sâu xuống là về quá khứ",
+   "font": "Chakra Petch",
+   "colors": [
+    "#3b2a20",
+    "#f6ead7",
+    "#f08a24",
+    "#8fd3e8"
+   ],
+   "motion": "Cuốc bổ theo nhịp băm thật"
+  },
+  "refs": [
+   [
+    "Etherscan",
+    "mọi thứ đều bấm được"
+   ],
+   [
+    "Anders Brownworth demo",
+    "hash trực quan"
+   ]
+  ],
+  "data": "Không có coin thật, không giá, không ví",
+  "learn": "Trait, thread trong WASM, zero-copy, so tốc độ với JS",
+  "ban": "Không bảng giá coin, không lời khuyên đầu tư",
+  "slice": "Một khối, một nút đào, một thanh độ khó"
+ },
+ {
+  "id": "ecommerce",
+  "cat": "Ecommerce & Shopping",
+  "name": "Chợ Phiên 12 Giờ",
+  "one": "Một phiên chợ mở đúng 12 giờ: 100 món, 5.000 người tranh nhau.",
+  "wave": 5,
+  "risk": 2,
+  "group": "Giao dịch",
+  "lang": "TypeScript",
+  "fe": "React + XState",
+  "be": "Mô phỏng kho hàng trong Web Worker; bản thật bằng Node và Redis",
+  "run": "wasm+compose",
+  "db": "Redis",
+  "model": [
+   "StockUnit",
+   "Reservation",
+   "Checkout",
+   "FlashSlot"
+  ],
+  "arch": "State machine cho đơn hàng, giữ chỗ có hạn cho tồn kho",
+  "biz": "Sàn sống nhờ hoa hồng và quảng cáo. Flash sale lỗ từng món nhưng kéo người vào.",
+  "rules": [
+   "Không bao giờ bán quá số tồn",
+   "Giữ hàng có hạn giờ, hết hạn trả lại kho",
+   "Giá chốt lúc giữ chỗ, không phải lúc trả tiền"
+  ],
+  "terms": [
+   "Oversell",
+   "Giữ chỗ",
+   "GMV",
+   "Tỉ lệ chuyển đổi"
+  ],
+  "feats": [
+   "Đếm ngược mở phiên",
+   "Giữ chỗ 5 phút",
+   "Áp mã giảm giá có luật",
+   "Xem kho từ phía người bán"
+  ],
+  "sig": "Công tắc “tắt khóa”: chạy lại phiên chợ không có khóa và đếm số đơn bán lố",
+  "act": "Giành một món",
+  "look": {
+   "meta": "Chợ phiên có sạp và loa phóng thanh",
+   "layout": "Mặt bằng chợ nhìn từ trên, mỗi sạp một món",
+   "nav": "Đi giữa các sạp",
+   "font": "Bungee",
+   "colors": [
+    "#fff1d6",
+    "#3a1220",
+    "#e8385b",
+    "#0f8b8d"
+   ],
+   "motion": "Đám đông chấm nhỏ đổ về sạp"
+  },
+  "refs": [
+   [
+    "Shopee",
+    "nhịp đếm ngược"
+   ],
+   [
+    "Shopify Polaris",
+    "luồng thanh toán ít bước"
+   ]
+  ],
+  "data": "Sản phẩm mẫu tự đặt; ghi rõ demo, không nhận thẻ thật",
+  "learn": "Kiểu nâng cao, mô hình bất đồng bộ, test race condition",
+  "ban": "Không làm lưới sản phẩm có sidebar lọc",
+  "slice": "100 món, 5.000 người ảo, bật tắt khóa"
+ },
+ {
+  "id": "home",
+  "cat": "Home and Garden",
+  "name": "Xếp Phòng",
+  "one": "Nhập kích thước phòng rồi kéo đồ vào xem có lọt không.",
+  "wave": 5,
+  "risk": 3,
+  "group": "Đồ họa",
+  "lang": "TypeScript",
+  "fe": "Three.js + React Three Fiber",
+  "be": "Không cần server, mọi phép đo nằm ở trình duyệt",
+  "run": "wasm",
+  "db": "Tài liệu CRDT (Yjs)",
+  "model": [
+   "Room",
+   "Wall",
+   "FurniturePiece",
+   "Clearance"
+  ],
+  "arch": "Entity-component-system và lệnh hoàn tác được",
+  "biz": "Hãng nội thất mất tiền vì hàng trả lại do không vừa. Xem trước giúp giảm trả hàng.",
+  "rules": [
+   "Đồ không được đè lên nhau hay xuyên tường",
+   "Lối đi phải chừa khoảng tối thiểu",
+   "Cửa và ngăn kéo cần chỗ để mở"
+  ],
+  "terms": [
+   "AABB và OBB",
+   "Nhân trắc học",
+   "Tỉ lệ trả hàng",
+   "glTF"
+  ],
+  "feats": [
+   "Vẽ phòng từ số đo",
+   "Kéo, xoay, bắt dính tường",
+   "Cảnh báo lối đi hẹp",
+   "Mở cửa tủ thử"
+  ],
+  "sig": "Nút “đi thử”: một người ảo đi từ cửa tới giường và kẹt ở đâu thì báo đó",
+  "act": "Kéo đồ vào phòng",
+  "look": {
+   "meta": "Mô hình bìa cứng của kiến trúc sư",
+   "layout": "Phòng isometric giữa màn hình, khay đồ ở mép",
+   "nav": "Xoay phòng",
+   "font": "Quicksand",
+   "colors": [
+    "#e9dccb",
+    "#3d2f27",
+    "#c65f3b",
+    "#7c9a72"
+   ],
+   "motion": "Đồ rơi xuống sàn có bóng đổ"
+  },
+  "refs": [
+   [
+    "IKEA Kreativ",
+    "đặt đồ vào phòng"
+   ],
+   [
+    "Townscaper",
+    "xây là vui"
+   ]
+  ],
+  "data": "Khối hình tự dựng, kích thước phổ thông",
+  "learn": "Toán 3D, raycasting, cấu trúc undo và redo",
+  "ban": "Không làm blog trang trí nhà",
+  "slice": "Một phòng chữ nhật, ba món đồ, báo va chạm"
+ },
+ {
+  "id": "jobs",
+  "cat": "Jobs and Career",
+  "name": "Giải Phẫu JD",
+  "one": "Mổ xẻ tin tuyển dụng: kỹ năng nào thật sự hay đi cùng nhau.",
+  "wave": 5,
+  "risk": 2,
+  "group": "Dữ liệu",
+  "lang": "SQL",
+  "fe": "Observable Plot + HTML thuần",
+  "be": "dbt dựng kho dữ liệu trong CI, trình duyệt chạy tiếp SQL bằng DuckDB-WASM",
+  "run": "wasm+ci",
+  "db": "DuckDB",
+  "model": [
+   "dim_skill",
+   "fct_posting",
+   "bridge_posting_skill",
+   "dim_employer"
+  ],
+  "arch": "Kho dữ liệu hình sao, biến đổi theo lớp bằng dbt",
+  "biz": "Trang tuyển dụng thu tiền phía công ty; dữ liệu thị trường là món phụ rất đắt.",
+  "rules": [
+   "Một tin đăng lại nhiều lần chỉ đếm một",
+   "Tên kỹ năng phải quy về một chuẩn",
+   "Nhóm quá ít tin thì không đưa ra kết luận"
+  ],
+  "terms": [
+   "Star schema",
+   "Khử trùng",
+   "Lift",
+   "Skill taxonomy"
+  ],
+  "feats": [
+   "Cặp kỹ năng hay đi cùng",
+   "So hai vị trí",
+   "Dán JD để tách kỹ năng",
+   "Xem câu SQL sau mỗi hình"
+  ],
+  "sig": "Mọi con số bấm vào đều mở ra câu SQL, sửa được và chạy lại ngay",
+  "act": "Dán một JD",
+  "look": {
+   "meta": "Bản vẽ giải phẫu có chú thích",
+   "layout": "JD ở giữa, đường kẻ chỉ dẫn tỏa ra hai bên",
+   "nav": "Bấm vào từng phần cơ thể JD",
+   "font": "IBM Plex Mono",
+   "colors": [
+    "#f7f3f0",
+    "#23202b",
+    "#3f3d8f",
+    "#e58f65"
+   ],
+   "motion": "Đường chú thích vẽ ra từng cái"
+  },
+  "refs": [
+   [
+    "LinkedIn",
+    "tách kỹ năng khỏi JD"
+   ],
+   [
+    "Levels.fyi",
+    "so sánh minh bạch"
+   ]
+  ],
+  "data": "JD mẫu tự viết lại, không cào LinkedIn",
+  "learn": "Window function, CTE, kiểm thử dữ liệu với dbt",
+  "ban": "Không làm trang đăng tin tuyển dụng",
+  "slice": "50 JD mẫu và ma trận kỹ năng đi cùng nhau"
+ },
+ {
+  "id": "health",
+  "cat": "Health",
+  "name": "Két Sức Khỏe",
+  "one": "Nhật ký sức khỏe mà ngay cả người làm web cũng không đọc được.",
+  "wave": 6,
+  "risk": 3,
+  "group": "Giao dịch",
+  "lang": "C#",
+  "fe": "Blazor WebAssembly",
+  "be": "C# chạy hẳn trong trình duyệt, không có server",
+  "run": "wasm",
+  "db": "SQLite trên OPFS",
+  "model": [
+   "VitalReading",
+   "MedicationPlan",
+   "ConsentGrant",
+   "KeySlot"
+  ],
+  "arch": "Local-first, mã hóa đầu cuối, không máy chủ",
+  "biz": "App sức khỏe thường bán dữ liệu hoặc gói thuê bao. Trang này bán sự yên tâm.",
+  "rules": [
+   "Khóa chỉ sinh từ mật khẩu, quên là mất",
+   "Chia sẻ có hạn giờ và thu hồi được",
+   "Chỉ hiện số đo và khoảng tham chiếu có nguồn, không chẩn đoán"
+  ],
+  "terms": [
+   "PBKDF2",
+   "AES-GCM",
+   "FHIR",
+   "Consent"
+  ],
+  "feats": [
+   "Ghi chỉ số",
+   "Biểu đồ theo thời gian",
+   "Xuất gói cho bác sĩ",
+   "Cài như app, chạy không mạng"
+  ],
+  "sig": "Nút “nhìn như hacker”: thấy dữ liệu của mình chỉ là chuỗi vô nghĩa",
+  "act": "Mở khóa két",
+  "look": {
+   "meta": "Két sắt ngân hàng, bên trong ấm",
+   "layout": "Một cột nhỏ giữa màn hình, từng ngăn kéo mở ra",
+   "nav": "Từng ngăn kéo",
+   "font": "Nunito",
+   "colors": [
+    "#dfeae6",
+    "#15302c",
+    "#2f8f83",
+    "#f28482"
+   ],
+   "motion": "Cửa két xoay một lần rồi yên"
+  },
+  "refs": [
+   [
+    "Apple Health",
+    "chỉ số có ngữ cảnh"
+   ],
+   [
+    "Bitwarden",
+    "giải thích mã hóa"
+   ]
+  ],
+  "data": "Hồ sơ giả định sinh sẵn",
+  "learn": "Async, LINQ, WebCrypto interop, threat modeling",
+  "ban": "Không chẩn đoán, không điểm số hay thi đua giảm cân",
+  "slice": "Ghi huyết áp, mã hóa, đóng tab mở lại"
+ },
+ {
+  "id": "industry",
+  "cat": "Heavy Industry and Engineering",
+  "name": "Ca Trực Đêm",
+  "one": "Bạn là kỹ sư trực đêm ở trạm bơm, có ba cảnh báo và một cảnh báo thật.",
+  "wave": 6,
+  "risk": 3,
+  "group": "Hệ thống",
+  "lang": "C",
+  "fe": "SVG sơ đồ P&ID + uPlot",
+  "be": "C chạy vòng điều khiển, biên dịch WASM; bản thật gửi MQTT",
+  "run": "wasm+compose",
+  "db": "TimescaleDB",
+  "model": [
+   "SensorSample",
+   "ControlLoop",
+   "AlarmState",
+   "Interlock"
+  ],
+  "arch": "Edge tới cloud: cảm biến, MQTT, chuỗi thời gian",
+  "biz": "Nhà máy mất tiền theo phút dừng máy. Bảo trì đúng lúc rẻ hơn sửa khi hỏng.",
+  "rules": [
+   "Cảnh báo có vùng trễ để không chớp tắt liên tục",
+   "Khóa liên động an toàn luôn thắng lệnh tay",
+   "Cảm biến mất tín hiệu khác với giá trị bằng 0"
+  ],
+  "terms": [
+   "PID",
+   "SCADA",
+   "MTBF",
+   "Hysteresis"
+  ],
+  "feats": [
+   "Chỉnh PID trực tiếp",
+   "Kịch bản sự cố",
+   "Gộp cảnh báo dây chuyền",
+   "Sổ bàn giao ca"
+  ],
+  "sig": "Chơi một ca 5 phút: tìm ra nguyên nhân gốc trước khi bồn tràn",
+  "act": "Nhận ca trực",
+  "look": {
+   "meta": "Bảng điều khiển thép có đèn báo",
+   "layout": "Sơ đồ ống bơm nối nhau chiếm hết màn hình",
+   "nav": "Bấm vào thiết bị trên sơ đồ",
+   "font": "Big Shoulders Display",
+   "colors": [
+    "#9aa5a8",
+    "#101414",
+    "#ffcc00",
+    "#d62828"
+   ],
+   "motion": "Nước chảy trong ống, đèn nháy khi lỗi"
+  },
+  "refs": [
+   [
+    "Grafana",
+    "ngưỡng cảnh báo"
+   ],
+   [
+    "Factorio",
+    "dòng chảy nhìn là hiểu"
+   ]
+  ],
+  "data": "Mô phỏng vật lý bồn chứa đơn giản",
+  "learn": "Con trỏ, vòng lặp thời gian thực, fixed-point, Unity test",
+  "ban": "Không làm trang thẻ KPI",
+  "slice": "Một bồn, một bơm, một vòng PID chỉnh được"
+ },
+ {
+  "id": "hobbies",
+  "cat": "Hobbies and Leisure",
+  "name": "Gốc Rễ",
+  "one": "Cây gia phả hỏi được: hai người này gọi nhau là gì?",
+  "wave": 6,
+  "risk": 3,
+  "group": "Thuật toán",
+  "lang": "ClojureScript",
+  "fe": "Reagent",
+  "be": "Chạy hẳn trong trình duyệt, truy vấn bằng Datalog",
+  "run": "wasm",
+  "db": "DataScript (Datalog)",
+  "model": [
+   "person",
+   "union",
+   "birth",
+   "kinship-rule"
+  ],
+  "arch": "Database bất biến: mỗi thay đổi là một phiên bản mới",
+  "biz": "Trang gia phả bán gói tra tư liệu và xét nghiệm. Giữ chân bằng câu chuyện gia đình.",
+  "rules": [
+   "Vai vế tính theo nhánh trưởng thứ, không theo tuổi",
+   "Người còn sống mặc định ẩn ngày sinh",
+   "Hai nguồn mâu thuẫn thì giữ cả hai kèm nguồn"
+  ],
+  "terms": [
+   "Datalog",
+   "GEDCOM",
+   "Tổ tiên chung gần nhất",
+   "Dữ liệu bất biến"
+  ],
+  "feats": [
+   "Hỏi cách xưng hô",
+   "Nhập GEDCOM",
+   "Tìm tổ tiên chung",
+   "Quay lại phiên bản trước"
+  ],
+  "sig": "Chọn hai người, trang trả lời cách xưng hô tiếng Việt và tô đường nối",
+  "act": "Chọn hai người",
+  "look": {
+   "meta": "Cây cổ thụ sân đình",
+   "layout": "Cây mọc từ gốc giữa đáy màn hình, cành tỏa lên",
+   "nav": "Leo cành",
+   "font": "Phudu",
+   "colors": [
+    "#f1e7c9",
+    "#3b2414",
+    "#4f7a28",
+    "#b5482a"
+   ],
+   "motion": "Cành mọc ra khi thêm người"
+  },
+  "refs": [
+   [
+    "FamilySearch",
+    "nhiều kiểu nhìn cây"
+   ],
+   [
+    "Geni",
+    "ghép nhánh"
+   ]
+  ],
+  "data": "Gia đình hư cấu 5 đời",
+  "learn": "Hàm thuần, macro, REPL, tư duy dữ liệu trước",
+  "ban": "Không để dữ liệu người thật lên repo public",
+  "slice": "12 người và câu trả lời xưng hô cho mọi cặp"
+ },
+ {
+  "id": "lifestyle",
+  "cat": "Lifestyle",
+  "name": "Bảng Màu Tủ Đồ",
+  "one": "Đưa màu áo vào, máy tìm màu quần giày hợp theo lý thuyết màu.",
+  "wave": 6,
+  "risk": 2,
+  "group": "Đồ họa",
+  "lang": "Dart",
+  "fe": "Flutter Web",
+  "be": "Dart xử lý ảnh và màu ngay trên máy người dùng",
+  "run": "wasm",
+  "db": "Drift (SQLite cho Dart)",
+  "model": [
+   "Garment",
+   "Swatch",
+   "Outfit",
+   "Occasion"
+  ],
+  "arch": "MVVM với luồng trạng thái một chiều",
+  "biz": "Thời trang bán bằng cảm hứng, lời từ món phối kèm. Gợi ý đúng làm giỏ hàng lớn hơn.",
+  "rules": [
+   "So màu trong không gian OKLCH, không dùng RGB",
+   "Một bộ tối đa ba màu chủ đạo",
+   "Dịp mặc loại bớt món trước khi xét màu"
+  ],
+  "terms": [
+   "OKLCH",
+   "Màu bổ túc",
+   "Capsule wardrobe",
+   "Upsell"
+  ],
+  "feats": [
+   "Lấy màu từ ảnh",
+   "Bánh xe màu phối đồ",
+   "Đổi ánh sáng ngày và đèn vàng",
+   "Tủ đồ 15 món"
+  ],
+  "sig": "Đổi bóng đèn: cùng bộ đồ dưới nắng và dưới đèn quán cà phê",
+  "act": "Chấm màu từ ảnh áo",
+  "look": {
+   "meta": "Quạt mẫu màu của thợ in",
+   "layout": "Quạt màu xòe tròn, ma nơ canh ở tâm",
+   "nav": "Xoay quạt",
+   "font": "Lexend",
+   "colors": [
+    "#ffffff",
+    "#2b1b2e",
+    "#ff4fa3",
+    "#6bd4c4"
+   ],
+   "motion": "Quạt xòe theo ngón tay"
+  },
+  "refs": [
+   [
+    "Pinterest",
+    "tìm bằng hình"
+   ],
+   [
+    "Adobe Color",
+    "quy tắc phối màu"
+   ]
+  ],
+  "data": "Hình đồ vẽ sẵn, ảnh người dùng không rời máy",
+  "learn": "Widget tree, isolate, animation của Flutter",
+  "ban": "Không làm blog mẹo vặt làm đẹp",
+  "slice": "Một ảnh, lấy 3 màu, gợi ý 5 màu quần"
+ },
+ {
+  "id": "news",
+  "cat": "News & Media Publishers",
+  "name": "Một Tin Nhiều Mặt",
+  "one": "Cùng một sự kiện, đặt các báo cạnh nhau để thấy mỗi bên nhấn chỗ nào.",
+  "wave": 7,
+  "risk": 2,
+  "group": "Nội dung",
+  "lang": "Elixir",
+  "fe": "HTML tĩnh + CSS nhiều cột",
+  "be": "Elixir thu tin, gom trùng và xếp hạng trong CI theo lịch",
+  "run": "ci",
+  "db": "Meilisearch",
+  "model": [
+   "FeedEntry",
+   "StoryCluster",
+   "OutletAngle",
+   "Headline"
+  ],
+  "arch": "Pipeline có backpressure bằng Broadway",
+  "biz": "Báo sống nhờ quảng cáo và thuê bao. Tổng hợp tin chỉ được dẫn tít và link, không chép bài.",
+  "rules": [
+   "Chỉ hiện tít, nguồn, giờ và link về báo gốc",
+   "Tin gom nhóm phải có từ hai nguồn",
+   "Không xếp hạng chỉ theo lượt xem"
+  ],
+  "terms": [
+   "RSS",
+   "SimHash",
+   "Backpressure",
+   "Fair use"
+  ],
+  "feats": [
+   "Gom nhóm tin trùng",
+   "So tít giữa các báo",
+   "Trang nhất theo giờ",
+   "Tìm trong 30 ngày"
+  ],
+  "sig": "Đặt tít của 5 báo thẳng hàng và tô từ ngữ khác nhau",
+  "act": "Lật trang nhất",
+  "look": {
+   "meta": "Trang nhất báo in khổ lớn",
+   "layout": "Lưới báo sáu cột, tin chính trải bốn cột",
+   "nav": "Số báo sáng, số báo chiều",
+   "font": "Playfair Display",
+   "colors": [
+    "#f6f1e7",
+    "#0f0f0f",
+    "#0f0f0f",
+    "#c1121f"
+   ],
+   "motion": "Không có, báo in thì đứng yên"
+  },
+  "refs": [
+   [
+    "Ground News",
+    "so góc nhìn"
+   ],
+   [
+    "The Guardian",
+    "phân cấp tin"
+   ]
+  ],
+  "data": "RSS công khai; nối với Sạp báo sáng chiều",
+  "learn": "Process, supervisor, pattern matching, let it crash",
+  "ban": "Không cuộn vô tận, không giật tít",
+  "slice": "3 nguồn RSS và một nhóm tin trùng"
+ },
+ {
+  "id": "pets",
+  "cat": "Pets and Animals",
+  "name": "Sổ Tay Kiểm Lâm",
+  "one": "Nhận mặt loài bằng cách trả lời câu hỏi như người đi rừng.",
+  "wave": 7,
+  "risk": 1,
+  "group": "Nội dung",
+  "lang": "PHP",
+  "fe": "Blade + htmx",
+  "be": "Laravel có trang quản trị nội dung, xuất HTML tĩnh khi build",
+  "run": "ci+compose",
+  "db": "MySQL",
+  "model": [
+   "Species",
+   "Trait",
+   "IdentificationKey",
+   "Sighting"
+  ],
+  "arch": "MVC cổ điển với CMS, xuất bản thành trang tĩnh",
+  "biz": "Trang thú cưng bán thức ăn và phụ kiện. Nội dung đáng tin kéo người đọc từ tìm kiếm.",
+  "rules": [
+   "Mỗi câu hỏi phải chia đôi nhóm loài còn lại",
+   "Loài phải có tên khoa học và nguồn",
+   "Mức bảo tồn lấy theo IUCN, ghi năm"
+  ],
+  "terms": [
+   "Khóa lưỡng phân",
+   "Entropy",
+   "CMS",
+   "SEO"
+  ],
+  "feats": [
+   "Hỏi đáp nhận dạng",
+   "Tiếng kêu từng loài",
+   "Bản đồ phân bố",
+   "Trang quản trị nhập loài"
+  ],
+  "sig": "Đoán loài trong 7 câu hỏi, mỗi câu thấy bao nhiêu loài bị loại",
+  "act": "Trả lời câu hỏi đầu tiên",
+  "look": {
+   "meta": "Sổ tay thực địa bìa vải",
+   "layout": "Trang sổ đơn, tranh ký họa và ghi chú tay quanh tranh",
+   "nav": "Tab bìa sổ theo môi trường sống",
+   "font": "Patrick Hand",
+   "colors": [
+    "#d9cfae",
+    "#2e2a1c",
+    "#3e5c2b",
+    "#a8441f"
+   ],
+   "motion": "Nét chì hiện dần"
+  },
+  "refs": [
+   [
+    "iNaturalist",
+    "nhận dạng có cộng đồng"
+   ],
+   [
+    "Merlin Bird ID",
+    "hỏi vài câu là ra"
+   ]
+  ],
+  "data": "GBIF và Wikimedia Commons, kiểm giấy phép từng ảnh",
+  "learn": "Laravel, Eloquent, migration, queue",
+  "ban": "Không bán hàng, không làm mạng xã hội khoe thú cưng",
+  "slice": "16 loài và cây câu hỏi 4 bước"
+ },
+ {
+  "id": "science",
+  "cat": "Science and Education",
+  "name": "Bàn Thí Nghiệm",
+  "one": "Đổi phương trình, con lắc đổi theo ngay trước mắt.",
+  "wave": 7,
+  "risk": 2,
+  "group": "Đồ họa",
+  "lang": "Python",
+  "fe": "Marimo notebook + SVG",
+  "be": "NumPy và SymPy chạy trong trình duyệt bằng Pyodide",
+  "run": "wasm",
+  "db": "File kết quả NumPy",
+  "model": [
+   "PhysicalSystem",
+   "Equation",
+   "Trajectory",
+   "Integrator"
+  ],
+  "arch": "Notebook phản ứng: đổi một ô, mọi ô phụ thuộc chạy lại",
+  "biz": "Giáo dục bán khóa học và giấy phép cho trường. Giữ chân bằng khoảnh khắc “à, ra vậy”.",
+  "rules": [
+   "Mỗi kết quả kèm sai số của phép tính",
+   "Năng lượng phải bảo toàn, lệch thì hiện ra",
+   "Đơn vị đo phải khớp mới cho chạy"
+  ],
+  "terms": [
+   "Euler và RK4",
+   "Bảo toàn năng lượng",
+   "Hỗn loạn",
+   "Phân tích thứ nguyên"
+  ],
+  "feats": [
+   "Sửa phương trình trực tiếp",
+   "So hai thuật toán",
+   "Con lắc kép hỗn loạn",
+   "Xuất số liệu"
+  ],
+  "sig": "Hai con lắc lệch nhau 0,001 độ, xem lúc nào chúng tách đường",
+  "act": "Kéo con lắc",
+  "look": {
+   "meta": "Bảng phấn và bàn gỗ phòng lab",
+   "layout": "Dụng cụ phía trên, vở ghi phương trình phía dưới",
+   "nav": "Lật trang vở",
+   "font": "Spectral",
+   "colors": [
+    "#24403a",
+    "#f3f1e6",
+    "#f3f1e6",
+    "#ffb4a2"
+   ],
+   "motion": "Chuyển động đúng vật lý, không easing giả"
+  },
+  "refs": [
+   [
+    "PhET",
+    "thử trước, đọc sau"
+   ],
+   [
+    "Distill",
+    "bài viết có hình tương tác"
+   ]
+  ],
+  "data": "Tự sinh từ phương trình",
+  "learn": "NumPy, giải phương trình vi phân, kiểm sai số",
+  "ban": "Không làm trang khóa học có thanh tiến độ",
+  "slice": "Con lắc đơn, so Euler với RK4"
+ }
+]

@@ -1,0 +1,43 @@
+{
+ "deps": [
+  "@anthropic-ai/sdk",
+  "@fontsource/be-vietnam-pro",
+  "@prisma/adapter-pg",
+  "@prisma/client",
+  "@radix-ui/react-dialog",
+  "@tailwindcss/turbopack",
+  "@tanstack/react-query",
+  "cmdk",
+  "lucide-react",
+  "next",
+  "papaparse",
+  "pg",
+  "prisma",
+  "react",
+  "react-dom",
+  "react-markdown",
+  "remark-gfm",
+  "tailwindcss",
+  "zod"
+ ],
+ "entities": [
+  "aitool",
+  "conversation",
+  "exportjob",
+  "message",
+  "workspace"
+ ],
+ "hues": [
+  "h11",
+  "h0",
+  "h7"
+ ],
+ "fonts": [],
+ "routes": [
+  "",
+  "c/[id]/",
+  "data/",
+  "settings/",
+  "tools/"
+ ]
+}

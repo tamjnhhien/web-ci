@@ -1,0 +1,53 @@
+{
+ "deps": [
+  "@fontsource-variable/bricolage-grotesque",
+  "@fontsource-variable/hanken-grotesk",
+  "@prisma/adapter-pg",
+  "@prisma/client",
+  "@tailwindcss/turbopack",
+  "@testing-library/dom",
+  "@testing-library/jest-dom",
+  "@testing-library/react",
+  "@testing-library/user-event",
+  "class-variance-authority",
+  "clsx",
+  "cmdk",
+  "esbuild",
+  "jsdom",
+  "lucide-react",
+  "next",
+  "next-themes",
+  "papaparse",
+  "pg",
+  "prisma",
+  "radix-ui",
+  "react",
+  "react-dom",
+  "shadcn-ui",
+  "sonner",
+  "tailwind-merge",
+  "tailwindcss",
+  "zod",
+  "zustand"
+ ],
+ "entities": [
+  "activitylog",
+  "collection",
+  "collectionitem",
+  "humoritem"
+ ],
+ "hues": [
+  "h7",
+  "h1",
+  "h11"
+ ],
+ "fonts": [],
+ "routes": [
+  "src/app/",
+  "src/app/setlists/",
+  "src/app/setlists/[id]/",
+  "src/app/settings/",
+  "src/app/vault/",
+  "src/app/vault/[id]/"
+ ]
+}

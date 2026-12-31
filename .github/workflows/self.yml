@@ -1,0 +1,14 @@
+name: Tự kiểm
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Catalog khớp với nguồn
+        run: python3 catalog/sites_src.py && git diff --exit-code catalog/sites.json
+      - run: python3 tools/identity.py catalog
+      - run: python3 -m unittest discover -s tests -v
