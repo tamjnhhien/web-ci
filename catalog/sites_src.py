@@ -14,23 +14,23 @@ site("finance","Finance","Sổ Kép","Ngân hàng mô phỏng, nơi mọi đồn
  ["Bút toán kép","Idempotency","Đối soát","Số dư khả dụng"],
  ["Chuyển khoản hai bước","Tạm giữ tiền rồi quyết toán","Sao kê có số dư chạy","Đối soát cuối ngày"],
  "Nút “bấm gửi 5 lần”: xem 5 request bay vào mà sổ chỉ ghi một","Ghi một bút toán",
- "Quyển sổ cái giấy kẻ dòng","Trang sổ hai cột Nợ và Có, dòng tổng luôn dính đáy","Gáy sổ có tab tài khoản bên trái","IBM Plex Serif","#f3efe0 #1d2a24 #1f5c43 #b3261e","Số lăn như máy đếm tiền, không hiệu ứng thừa",
- [["Wise","báo phí và số nhận trước khi bấm gửi"],["Monzo","lịch sử giao dịch dễ đọc"]],"Sinh dữ liệu bằng seed cố định, không dùng dữ liệu thật",
+ "Quyển sổ cái giấy xanh, hai trang mở đối nhau","Nợ bên trái, Có bên phải; hai thanh tổng chạm nhau khi khớp và tách ra khi lệch","Hai tab như bìa hồ sơ: Ghi sổ, Nhật ký","IBM Plex Serif","#dcebd6 #12382e #12382e #b3261e","Chỉ khe giữa hai thanh tổng chuyển động",
+ [["Fava","dày thông tin mà vẫn quét nhanh được; điểm dở là giấu hai vế"],["Wise","báo phí và số nhận trước khi bấm gửi"]],"Sinh dữ liệu bằng seed cố định, không dùng dữ liệu thật",
  "Record, sealed interface, transaction isolation, test bằng Testcontainers","Không làm biểu đồ tròn chi tiêu, không giao diện app ví",
  "Lõi sổ cái và một form bút toán từ chối khi hai vế lệch")
 
 site("travel","Travel and Tourism","Cung Đường","Lập cung phượt xe máy: đi đâu trước, nghỉ ở đâu, có kịp trước khi trời tối không.",1,2,"Thuật toán",
- "Go","MapLibre GL + Svelte","Go tính đường, biên dịch sang WASM; script Go khác cắt dữ liệu bản đồ trong CI","wasm+ci",
+ "Go","Svelte + SVG (thêm MapLibre khi cần phóng to)","Go tính đường, biên dịch sang WASM; script Go khác cắt dữ liệu bản đồ trong CI","wasm+ci",
  "PostGIS","Waypoint RoadEdge Leg RestStop Daylight","Đồ thị đường bộ tính sẵn khi build, trình duyệt chỉ tìm đường",
  "Nền tảng du lịch ăn hoa hồng đặt chỗ. Giá trị thật nằm ở chỗ giúp người ta ra quyết định nhanh.",
  ["Tổng giờ lái một ngày không vượt mức người dùng chọn","Cứ một chặng dài phải chèn điểm nghỉ","Cảnh báo khi giờ tới dự kiến sau hoàng hôn"],
  ["TSP","Dijkstra và A*","Hoa hồng OTA","Mùa cao điểm"],
  ["Kéo điểm dừng để đổi thứ tự","Tự xếp thứ tự ngắn nhất","Mặt cắt độ cao đèo","Xuất GPX"],
  "Thanh mặt trời: kéo giờ xuất phát, đoạn đường nào chạy trong bóng tối sẽ đổi màu","Thả ghim điểm đến",
- "Bản đồ giấy gấp để trong túi xe","Bản đồ tràn màn hình, dải lộ trình ngang ở đáy","Không có menu, mọi thứ nằm trên bản đồ","Barlow Condensed","#dfe8d2 #22302b #e4572e #2b6f8a","Đường vẽ dần theo hướng đi",
+ "Bản đồ địa hình nổi và bầu trời một ngày đi đường","Bản đồ địa hình tràn màn hình, dưới là mặt cắt độ cao nằm trên nền trời đổi màu theo giờ","Không có menu, chỉ có hai thanh kéo","Barlow Condensed","#b7c795 #22302b #e4572e #ffd23f","Màu trời và màu đường đổi ngay khi kéo giờ",
  [["Komoot","mặt cắt độ cao gắn với bản đồ"],["Rome2Rio","so các phương án di chuyển"]],"OpenStreetMap (ODbL), giờ mặt trời tự tính",
  "Goroutine, heap, benchmark, build WASM với Go","Không làm trang danh sách khách sạn dạng thẻ",
- "Năm điểm cố định, tính thứ tự ngắn nhất và vẽ đường thẳng nối")
+ "Một cung Sài Gòn – Đà Lạt có sẵn: kéo giờ xuất phát và giờ nghỉ, giờ tới từng chặng, màu trời và lời kết luận đổi theo")
 
 site("vehicles","Vehicles","Buồng Lái CAN","Đọc log CAN bus và dựng lại bảng đồng hồ xe theo từng khung tin.",1,2,"Hệ thống",
  "C++","Canvas 2D thuần, không framework","C++20 giải mã khung CAN, build bằng CMake + Conan, sang WASM bằng Emscripten","wasm",

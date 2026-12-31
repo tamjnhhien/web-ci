@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Cung Đường (mẫu thiết kế)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#22302b}a:hover{color:#b83a17}
+.cd :focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.cd input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+.cd input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#7f9188}
+.cd input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#7f9188}
+.cd input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;border:4px solid #ffffff;background:#e4572e}
+.cd input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:4px solid #ffffff;background:#e4572e}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="mau">
+<div class="cd" style="font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.45; color: #22302b; background: #22302b; min-height: 100vh">
+<main style="position: relative; overflow: hidden; background: #b7c795; height: {{ cao }}">
+<div style="position: absolute; top: {{ dayTop }}; left: {{ trai }}; width: {{ rong }}; aspect-ratio: 1360 / 860">
+<img src="dia-hinh.jpg" alt="Bản đồ địa hình từ Sài Gòn lên cao nguyên Lâm Đồng" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<svg viewBox="0 0 1360 860" role="img" aria-label="Tuyến đường, mỗi đoạn mang màu trời lúc xe chạy qua" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<path d="{{ tuyen }}" fill="none" stroke="#22302b" stroke-width="{{ vien }}" stroke-linecap="round" stroke-linejoin="round"></path>
+<sc-for list="{{ doan }}" as="d"><path d="{{ d.d }}" fill="none" stroke="{{ d.mau }}" stroke-width="{{ net }}" stroke-linecap="round"></path></sc-for>
+<sc-for list="{{ moc }}" as="m"><g>
+<circle cx="{{ m.x }}" cy="{{ m.y }}" r="{{ cham }}" fill="#ffffff" stroke="#22302b" stroke-width="{{ net2 }}"></circle>
+<text x="{{ m.tx }}" y="{{ m.ty }}" text-anchor="{{ m.neo }}" font-family="'Barlow Condensed', sans-serif" font-weight="600" font-size="{{ co }}" fill="#22302b" stroke="#f3efd2" stroke-width="{{ quang }}" stroke-linejoin="round" paint-order="stroke">{{ m.ten }}</text>
+</g></sc-for>
+</svg>
+</div>
+<div style="position: relative; padding: clamp(18px, 2.6vw, 36px) clamp(16px, 3.4vw, 48px); max-width: 540px">
+<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; line-height: 1">Cung Đường</div>
+<h1 style="margin: clamp(14px, 2vw, 28px) 0 22px; max-width: 5.2em; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(46px, 6.4vw, 88px); line-height: .92; letter-spacing: -0.01em">Sài Gòn lên Đà&nbsp;Lạt</h1>
+<p style="margin: 0; font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; max-width: 24em" role="status">{{ ketLuan }}</p>
+</div>
+</main>
+<section style="background: #22302b; color: #f3f1e2; padding: 12px clamp(16px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 4px 44px; align-items: center" aria-label="Chỉnh chuyến đi">
+<div><label for="xp" style="display: flex; justify-content: space-between; gap: 12px"><span>Xuất phát</span><b style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; line-height: 1">{{ xpChu }}</b></label>
+<input id="xp" type="range" min="3" max="14" step="0.25" value="{{ xp }}" onInput="{{ setXp }}"></div>
+<div><label for="nghi" style="display: flex; justify-content: space-between; gap: 12px"><span>Nghỉ ở Bảo Lộc</span><b style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; line-height: 1">{{ nghiChu }}</b></label>
+<input id="nghi" type="range" min="0" max="4" step="0.25" value="{{ nghi }}" onInput="{{ setNghi }}"></div>
+<button onClick="{{ kipNang }}" style="font: 600 19px 'Barlow', sans-serif; color: #22302b; background: #ffd23f; border: 0; border-radius: 6px; min-height: 54px; padding: 10px 20px; cursor: pointer">{{ nutNang }}</button>
+</section>
+<section style="position: relative; height: 262px; overflow: hidden" aria-label="Độ cao và màu trời dọc đường">
+<svg viewBox="0 0 720 262" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<sc-for list="{{ troi }}" as="t"><rect x="{{ t.x }}" y="0" width="10.6" height="262" fill="{{ t.mau }}"></rect></sc-for>
+</svg>
+<sc-if value="{{ coLan }}">
+<div style="position: absolute; left: {{ lanX }}; top: 14px; transform: translateX(-100%); padding-right: 40px; white-space: nowrap; font-weight: 600; color: {{ lanMau }}">mặt trời lặn 17:37</div>
+<div style="position: absolute; left: {{ lanX }}; top: 6px; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; background: #ffd23f"></div>
+</sc-if>
+<svg viewBox="0 0 720 262" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path d="{{ nuiXa }}" fill="#3f6b57" fill-opacity=".55"></path>
+<path d="{{ nui }}" fill="#22302b"></path>
+</svg>
+<div style="position: absolute; left: clamp(16px, 3.4vw, 48px); right: clamp(16px, 3.4vw, 48px); bottom: 12px; height: 66px; color: #f3f1e2">
+<sc-for list="{{ gio }}" as="g"><div style="position: absolute; left: {{ g.x }}; transform: translateX({{ g.dich }}); text-align: {{ g.can }}; line-height: 1.15; white-space: nowrap"><b style="display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 25px; color: {{ g.mau }}">{{ g.gio }}</b><span style="display: block; font-size: 16px">{{ g.ten }}</span><span style="display: block; font-size: 14px">{{ g.cao }}</span></div></sc-for>
+</div>
+</section>
+<footer style="padding: 10px clamp(16px, 3.4vw, 48px) 16px; color: #c9d3c6; font-size: 14px">Mẫu thiết kế. Độ cao thật từ AWS Terrain Tiles; tuyến nối các điểm trên quốc lộ 20, chưa bám tim đường; quãng đường khoảng 300 km, chạy trung bình 38 km/h.</footer>
+</div>
+</template>
+<script>
+// Bộ chạy mẫu tối giản: chỉ để mở file này một mình. Không dùng lại trong sản phẩm thật.
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){Object.assign(this.state,s);draw()}}
+const PTS = [[295.7,530.9],[304.7,522.2],[313.7,513.3],[322.6,504.5],[331.7,495.8],[341.0,487.3],[350.6,479.2],[360.8,471.8],[372.0,466.2],[384.2,463.1],[396.8,462.5],[409.3,462.8],[421.9,463.0],[434.4,464.7],[446.8,466.9],[459.3,468.2],[471.2,465.3],[474.0,453.6],[475.2,441.1],[481.3,430.2],[489.9,421.0],[499.0,412.4],[508.4,404.0],[517.9,395.8],[527.5,387.6],[537.1,379.4],[546.5,371.1],[555.8,362.6],[564.8,353.8],[573.5,344.8],[582.1,335.6],[590.4,326.1],[598.5,316.5],[606.6,306.8],[615.0,297.5],[624.1,288.8],[634.1,281.3],[644.8,274.5],[655.6,268.2],[666.4,261.6],[676.7,254.4],[687.1,247.3],[697.7,240.6],[708.2,233.6],[719.0,227.2],[730.5,222.3],[742.9,220.2],[755.5,220.5],[768.0,221.6],[780.6,221.8],[793.1,220.3],[805.4,217.9],[817.6,214.7],[829.7,211.2],[841.7,207.7],[853.8,204.2],[865.9,200.6],[877.9,196.9],[889.9,193.0],[901.7,188.7],[913.3,183.9],[924.3,177.8],[934.2,170.0],[942.4,160.6],[949.9,150.4],[957.6,140.5],[965.4,130.6],[972.9,120.5],[980.0,110.2],[986.5,99.4],[990.5,87.5],[987.8,75.4],[981.6,64.5]];
+const EL = [12,8,8,14,14,12,17,32,49,61,62,62,65,73,92,121,145,145,129,113,108,115,109,89,83,106,137,153,164,164,148,137,142,155,169,196,224,241,364,640,885,960,906,845,828,827,813,793,790,803,822,858,910,944,954,969,971,917,853,844,870,878,886,906,930,968,1041,1129,1167,1181,1233,1339,1429];
+const AT = [["Sài Gòn",0.0,296,531],["Dầu Giây",0.219,469,467],["Định Quán",0.369,552,366],["Madaguôi",0.484,623,290],["Bảo Lộc",0.628,733,222],["Di Linh",0.743,836,209],["Đức Trọng",0.896,954,145],["Đà Lạt",1.0,982,64]];
+const KM = 300, VT = 38, LAN = 17.62, F_NGHI = 0.628;
+const TROI = [[3, [22, 30, 60]], [5.2, [59, 63, 117]], [6, [240, 150, 90]], [7, [255, 222, 150]], [10, [255, 246, 214]], [15, [255, 240, 190]], [16.6, [255, 201, 107]], [17.4, [240, 122, 62]], [17.8, [178, 66, 106]], [18.4, [58, 52, 110]], [19.3, [20, 27, 56]], [27, [20, 27, 56]]];
+const LECH = { 'Sài Gòn': [-16, 30, 'end'], 'Dầu Giây': [18, 26, 'start'], 'Định Quán': [22, 14, 'start'], 'Madaguôi': [22, 16, 'start'], 'Bảo Lộc': [14, 36, 'start'], 'Di Linh': [6, 38, 'start'], 'Đức Trọng': [22, 14, 'start'], 'Đà Lạt': [22, 8, 'start'] };
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { xp: 9, nghi: 1, hep: false }; }
+componentDidMount() {
+this.mq = window.matchMedia('(max-width: 720px)');
+this.doi = () => this.setState({ hep: this.mq.matches });
+this.mq.addEventListener('change', this.doi); this.doi();
+}
+componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.doi); }
+renderVals() {
+const { xp, nghi, hep } = this.state, n = PTS.length - 1;
+const luc = (f) => xp + f * KM / VT + (f > F_NGHI + 0.001 ? nghi : 0);
+const gio = (h) => { const p = Math.round(h * 60); return (Math.floor(p / 60) % 24) + ':' + String(p % 60).padStart(2, '0'); };
+const mau = (h) => { let i = 1; while (i < TROI.length - 1 && TROI[i][0] < h) i++; const [a, A] = TROI[i - 1], [b, B] = TROI[i], t = Math.min(1, Math.max(0, (h - a) / (b - a))); return 'rgb(' + A.map((v, k) => Math.round(v + (B[k] - v) * t)).join(',') + ')'; };
+const toi = luc(1), kip = Math.floor((LAN - (toi - xp)) * 4) / 4;
+let fl = -1; for (let i = 0; i <= 1000; i++) if (luc(i / 1000) >= LAN) { fl = i / 1000; break; }
+const phut = Math.round(Math.abs(LAN - toi) * 60), dai = (p) => (p >= 60 ? Math.floor(p / 60) + ' giờ ' + (p % 60 ? (p % 60) + ' phút' : '') : p + ' phút').trim();
+const dem = Math.round((1 - fl) * KM);
+const y = (e, k) => 186 - e / 1500 * 116 * k;
+const duongNui = (k, o) => 'M0 262 ' + EL.map((e, i) => 'L' + (i * 720 / n).toFixed(1) + ' ' + (y(e, k) - o).toFixed(1)).join(' ') + ' L720 262Z';
+const c = hep ? 2.2 : 1;
+const chon = hep ? ['Sài Gòn', 'Định Quán', 'Bảo Lộc', 'Đà Lạt'] : AT.map((a) => a[0]);
+return {
+xp, nghi, xpChu: gio(xp), nghiChu: nghi ? dai(nghi * 60) : 'không nghỉ',
+setXp: (e) => this.setState({ xp: Number(e.target.value) }), setNghi: (e) => this.setState({ nghi: Number(e.target.value) }),
+kipNang: () => this.setState({ xp: Math.max(3, kip) }), nutNang: 'Kịp nắng: đi lúc ' + gio(Math.max(3, kip)),
+ketLuan: toi <= LAN ? 'Tới nơi lúc ' + gio(toi) + ', trước khi mặt trời lặn ' + dai(phut) + '.' : 'Tới nơi lúc ' + gio(toi) + '. ' + dem + ' km cuối chạy sau khi mặt trời lặn' + (dem > 8 ? ', gồm cả đèo Prenn.' : '.'),
+cao: hep ? '610px' : '600px', rong: hep ? '640px' : 'max(100%, 1360px)', trai: hep ? '-108px' : '0', dayTop: hep ? '262px' : '0',
+tuyen: 'M' + PTS.map((p) => p.join(' ')).join('L'),
+doan: PTS.slice(1).map((p, i) => ({ d: 'M' + PTS[i].join(' ') + 'L' + p.join(' '), mau: mau(luc((i + .5) / n)) })),
+vien: 13 * c, net: 7 * c, net2: 3 * c, cham: 7 * c, co: 23 * c, quang: 5 * c,
+moc: AT.filter((a) => chon.includes(a[0])).map(([ten, f, px, py]) => { const [dx, dy, neo] = hep && ten === 'Sài Gòn' ? [-12, 32, 'start'] : hep && ten === 'Đà Lạt' ? [-16, 6, 'end'] : LECH[ten]; return { ten, x: px, y: py, tx: px + dx * (hep ? 1.6 : 1), ty: py + dy * (hep ? 1.7 : 1), neo }; }),
+troi: Array.from({ length: 72 }, (_, i) => ({ x: i * 10, mau: mau(luc((i + .5) / 72)) })),
+coLan: fl > 0 && fl < 1, lanX: (fl * 100).toFixed(1) + '%', lanMau: '#22302b',
+nui: duongNui(1, 0), nuiXa: duongNui(1.12, 16),
+gio: AT.filter((a) => chon.includes(a[0])).map(([ten, f], i, l) => { const h = luc(f), e = EL[Math.round(f * n)]; return { ten, gio: gio(h), cao: e.toLocaleString('vi-VN') + ' m', x: f * 100 + '%', dich: i === 0 ? '0' : i === l.length - 1 ? '-100%' : '-50%', can: i === 0 ? 'left' : i === l.length - 1 ? 'right' : 'center', mau: h > LAN || h < 6.1 ? '#ff9a6b' : '#ffd23f' }; })
+};
+}
+}
+
+const tpl=document.getElementById('mau').content,app=document.getElementById('app'),c=new Component({});
+const get=(s,p)=>p.trim().split('.').reduce((o,k)=>o?.[k],s),H=/\{\{([^}]+)\}\}/g;
+function kids(src,out,s){for(const n of src.childNodes)one(n,out,s)}
+function one(n,out,s){
+ if(n.nodeType===3){out.append(n.data.replace(H,(m,p)=>get(s,p)??''));return}if(n.nodeType!==1)return;
+ const t=n.localName,f=n.getAttribute&&n.getAttribute('data-for');
+ if(t==='sc-for'||f){const l=(f||n.getAttribute('list')).replace(/[{}]/g,''),a=n.getAttribute('as');for(const x of get(s,l)||[])kids(f?n.content:n,out,{...s,[a]:x});return}
+ if(t==='sc-if'){if(get(s,n.getAttribute('value').replace(/[{}]/g,'')))kids(n,out,s);return}
+ const e=document.createElementNS(n.namespaceURI,n.localName);e._on={};
+ for(const a of n.attributes){if(a.name.startsWith('on')){e._on[a.name]=get(s,a.value.replace(/[{}]/g,''));continue}
+  a.namespaceURI?e.setAttributeNS(a.namespaceURI,a.name,a.value):e.setAttribute(a.name,a.value.replace(H,(m,p)=>get(s,p)??''))}
+ kids(n,e,s);out.append(e)}
+function hook(e){for(const k in e._on||{})e[k]=ev=>e._on[k]?.(ev)}
+function sync(o,n){const A=[...o.childNodes],B=[...n.childNodes];
+ B.forEach((b,i)=>{const a=A[i];if(!a){o.append(b);wire(b);return}
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);wire(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  if(a.localName==='input'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value');
+  a._on=b._on;hook(a);sync(a,b)});A.slice(B.length).forEach(a=>a.remove())}
+function wire(e){if(e.nodeType!==1)return;hook(e);if(e.localName==='input')e.value=e.getAttribute('value');for(const k of e.children)wire(k)}
+function draw(){const d=document.createElement('div');kids(tpl,d,c.renderVals());sync(app,d)}
+draw();c.componentDidMount?.();
+</script>
+</body>
+</html>
