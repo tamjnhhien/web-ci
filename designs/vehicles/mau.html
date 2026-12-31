@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Buồng Lái CAN (mẫu thiết kế)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600;700&family=Saira:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#ffb27a}a:hover{color:#ffffff}
+.bl button{font-family:inherit;color:inherit;cursor:pointer}
+.bl :focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+.bl .ho{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);align-items:center;gap:clamp(8px,2vw,32px)}
+.bl .giua{order:0}.bl .phai{order:1}
+.bl .bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,1vw,14px)}
+.bl input[type=range]{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;cursor:ew-resize}
+.bl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:96px;background:#ffffff;border-radius:2px}
+.bl input[type=range]::-moz-range-thumb{width:4px;height:96px;background:#ffffff;border:0;border-radius:2px}
+@media (max-width:760px){.bl .ho{grid-template-columns:repeat(2,minmax(0,1fr))}.bl .giua{order:2;grid-column:1/-1}.bl .bits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="mau">
+<div class="bl" style="font-family: 'Saira', system-ui, sans-serif; font-size: 16px; line-height: 1.45; color: #e9eef0; background: #0b0d0f; min-height: 100vh">
+<header style="padding: 18px clamp(16px, 3.4vw, 48px) 0; display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'Saira Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1">Buồng Lái CAN</h1>
+<p style="margin: 0; color: {{ mauCau }}" role="status">{{ cau }}</p>
+</header>
+<main>
+<div class="ho" style="padding: 6px clamp(10px, 3.4vw, 48px) 0">
+<button onClick="{{ chonToc }}" aria-pressed="{{ laToc }}" aria-label="Đồng hồ tốc độ {{ tocChu }} ki lô mét giờ, bấm để xem bit" style="background: none; border: 0; padding: 0; width: 100%; max-width: 500px; justify-self: end">
+<svg viewBox="0 0 480 440" aria-hidden="true" style="display: block; width: 100%; height: auto">
+<defs>
+<radialGradient id="matA" cx=".5" cy=".36" r=".72"><stop offset="0" stop-color="#262c30"></stop><stop offset=".62" stop-color="#15191c"></stop><stop offset="1" stop-color="#0d1012"></stop></radialGradient>
+<linearGradient id="vienA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d979c"></stop><stop offset=".3" stop-color="#343b3f"></stop><stop offset="1" stop-color="#14181a"></stop></linearGradient>
+</defs>
+<circle cx="240" cy="230" r="206" fill="url(#vienA)"></circle><circle cx="240" cy="230" r="197" fill="url(#matA)"></circle>
+<path d="{{ cungToc }}" fill="none" stroke="#ff7a1a" stroke-width="7" stroke-opacity="{{ moToc }}"></path>
+<sc-for list="{{ vachToc }}" as="v"><line x1="{{ v.x1 }}" y1="{{ v.y1 }}" x2="{{ v.x2 }}" y2="{{ v.y2 }}" stroke="{{ v.mau }}" stroke-width="{{ v.day }}"></line></sc-for>
+<sc-for list="{{ soToc }}" as="s"><text x="{{ s.x }}" y="{{ s.y }}" text-anchor="middle" font-family="'Saira Condensed', sans-serif" font-weight="500" font-size="31" fill="#e9eef0">{{ s.n }}</text></sc-for>
+<g transform="{{ quayToc }}"><path d="M235 262L237.5 62L240 50L242.5 62L245 262Z" fill="#ff7a1a"></path><path d="M240 50L242.5 62L245 262H240Z" fill="#c4530a"></path></g>
+<circle cx="240" cy="230" r="27" fill="#0b0d0f"></circle><circle cx="240" cy="230" r="21" fill="url(#vienA)"></circle>
+<text x="240" y="354" text-anchor="middle" font-family="'Saira Condensed', sans-serif" font-weight="600" font-size="74" fill="#ffffff">{{ tocChu }}</text>
+<text x="240" y="384" text-anchor="middle" font-family="'Saira', sans-serif" font-size="18" fill="#b9c3c7">km/h</text>
+</svg></button>
+<button class="phai" onClick="{{ chonVong }}" aria-pressed="{{ laVong }}" aria-label="Đồng hồ vòng tua {{ vongChu }} vòng phút, bấm để xem bit" style="background: none; border: 0; padding: 0; width: 100%; max-width: 500px; order: 1">
+<svg viewBox="0 0 480 440" aria-hidden="true" style="display: block; width: 100%; height: auto">
+<circle cx="240" cy="230" r="206" fill="url(#vienA)"></circle><circle cx="240" cy="230" r="197" fill="url(#matA)"></circle>
+<path d="{{ cungDo }}" fill="none" stroke="#e0322b" stroke-width="12"></path>
+<path d="{{ cungVong }}" fill="none" stroke="#35d0ba" stroke-width="7" stroke-opacity="{{ moVong }}"></path>
+<sc-for list="{{ vachVong }}" as="v"><line x1="{{ v.x1 }}" y1="{{ v.y1 }}" x2="{{ v.x2 }}" y2="{{ v.y2 }}" stroke="{{ v.mau }}" stroke-width="{{ v.day }}"></line></sc-for>
+<sc-for list="{{ soVong }}" as="s"><text x="{{ s.x }}" y="{{ s.y }}" text-anchor="middle" font-family="'Saira Condensed', sans-serif" font-weight="500" font-size="34" fill="#e9eef0">{{ s.n }}</text></sc-for>
+<g transform="{{ quayVong }}"><path d="M235 262L237.5 62L240 50L242.5 62L245 262Z" fill="#35d0ba"></path><path d="M240 50L242.5 62L245 262H240Z" fill="#1c8e7f"></path></g>
+<circle cx="240" cy="230" r="27" fill="#0b0d0f"></circle><circle cx="240" cy="230" r="21" fill="url(#vienA)"></circle>
+<text x="240" y="354" text-anchor="middle" font-family="'Saira Condensed', sans-serif" font-weight="600" font-size="74" fill="#ffffff">{{ vongChu }}</text>
+<text x="240" y="384" text-anchor="middle" font-family="'Saira', sans-serif" font-size="18" fill="#b9c3c7">vòng/phút</text>
+</svg></button>
+<div class="giua" style="display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: center; align-items: center; text-align: center">
+<div style="min-width: 74px"><div style="font-family: 'Saira Condensed', sans-serif; font-weight: 700; font-size: 104px; line-height: .86; color: #ffffff">{{ so }}</div><span style="color: #b9c3c7">số</span></div>
+<div style="min-width: 74px"><div style="font-family: 'Saira Condensed', sans-serif; font-weight: 600; font-size: 38px; line-height: 1.1">{{ nuoc }}°</div><span style="color: #b9c3c7">nước mát</span></div>
+<div style="min-width: 170px; min-height: 52px; display: grid; place-items: center"><sc-if value="{{ coLoi }}"><b style="background: #e0322b; color: #ffffff; padding: 8px 14px; border-radius: 4px; font-family: 'Saira Condensed', sans-serif; font-size: 20px; line-height: 1.2">{{ maLoi }}</b></sc-if></div>
+</div>
+</div>
+<section style="background: #15191c; padding: 22px clamp(16px, 3.4vw, 48px) 26px; margin-top: 8px" aria-label="Khung CAN đang quay kim">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 32px; margin-bottom: 14px">
+<h2 style="margin: 0; font-family: 'Saira Condensed', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.2">{{ tenKhung }}</h2>
+<p style="margin: 0; font-family: 'Saira Condensed', sans-serif; font-weight: 600; font-size: clamp(21px, 2.5vw, 34px); line-height: 1.2; font-variant-numeric: tabular-nums">{{ pt1 }} <span style="color: {{ mauChon }}">{{ pt2 }}</span></p>
+</div>
+<div class="bits">
+<sc-for list="{{ byte }}" as="b"><div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums"><b style="font-family: 'Saira Condensed', sans-serif; font-size: 30px; line-height: 1.15; color: {{ b.mau }}">{{ b.hex }}</b><span style="font-size: 14px; color: #b9c3c7">{{ b.nhan }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{ b.bit }}" as="i"><span style="height: 34px; display: grid; place-items: center; border-radius: 2px; font-family: 'Saira Condensed', sans-serif; font-size: 17px; font-weight: 600; background: {{ i.nen }}; color: {{ i.chu }}">{{ i.v }}</span></sc-for>
+</div></div></sc-for>
+</div>
+</section>
+<section style="padding: 20px clamp(16px, 3.4vw, 48px) 10px" aria-label="Chuyến log">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px">
+<button onClick="{{ phat }}" style="font: 600 18px 'Saira', sans-serif; background: #ff7a1a; color: #0b0d0f; border: 0; border-radius: 4px; min-height: 50px; min-width: 118px; padding: 0 22px">{{ nutPhat }}</button>
+<button onClick="{{ rutDay }}" aria-pressed="{{ dangRut }}" style="font: 600 17px 'Saira', sans-serif; background: {{ nenRut }}; color: {{ chuRut }}; border: 2px solid #8d979c; border-radius: 4px; min-height: 50px; padding: 0 18px">{{ nutRut }}</button>
+<button onClick="{{ saiTong }}" aria-pressed="{{ dangSai }}" style="font: 600 17px 'Saira', sans-serif; background: {{ nenSai }}; color: {{ chuSai }}; border: 2px solid #8d979c; border-radius: 4px; min-height: 50px; padding: 0 18px">{{ nutSai }}</button>
+<span style="margin-left: auto; font-family: 'Saira Condensed', sans-serif; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums">{{ gio }} / 60,0 giây</span>
+</div>
+<div style="position: relative; height: 96px; background: #15191c">
+<svg viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="{{ vet }}" fill="#3a2a1e"></path><path d="{{ vetQua }}" fill="#ff7a1a"></path></svg>
+<input id="tua" type="range" min="0" max="60" step="0.1" value="{{ t }}" onInput="{{ tua }}" aria-label="Tua chuyến log">
+</div>
+</section>
+<section style="padding: 12px clamp(16px, 3.4vw, 48px) 30px">
+<div style="overflow-x: auto"><table style="width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums">
+<thead><tr>
+<th scope="col" style="width: 12%; text-align: left; font-weight: 400; color: #b9c3c7; padding: 6px 10px 6px 0">ID</th>
+<th scope="col" style="width: 20%; text-align: left; font-weight: 400; color: #b9c3c7; padding: 6px 10px">Khung</th>
+<th scope="col" style="width: 40%; text-align: left; font-weight: 400; color: #b9c3c7; padding: 6px 10px">Dữ liệu</th>
+<th scope="col" style="width: 13%; text-align: right; font-weight: 400; color: #b9c3c7; padding: 6px 10px">Chu kỳ</th>
+<th scope="col" style="width: 15%; text-align: right; font-weight: 400; color: #b9c3c7; padding: 6px 0 6px 10px">Tin cuối cách đây</th>
+</tr></thead>
+<tbody><template data-for="{{ khung }}" as="k"><tr>
+<td style="padding: 9px 10px 9px 0; border-top: 1px solid #343b3f; font-family: 'Saira Condensed', sans-serif; font-weight: 600; font-size: 20px; color: {{ k.mau }}">{{ k.id }}</td>
+<td style="padding: 9px 10px; border-top: 1px solid #343b3f">{{ k.ten }}</td>
+<td style="padding: 9px 10px; border-top: 1px solid #343b3f; font-family: 'Saira Condensed', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: .04em; white-space: nowrap">{{ k.hex }}</td>
+<td style="padding: 9px 10px; border-top: 1px solid #343b3f; text-align: right">{{ k.ck }} ms</td>
+<td style="padding: 9px 0 9px 10px; border-top: 1px solid #343b3f; text-align: right; font-weight: 600; color: {{ k.mauTuoi }}">{{ k.tuoi }}</td>
+</tr></template></tbody></table></div>
+<p style="margin: 14px 0 0; font-size: 14px; color: #b9c3c7">Chuyến đi mô phỏng 60 giây. ID và cách xếp bit tự đặt để học, không phải của hãng xe nào.</p>
+</section>
+</main>
+</div>
+</template>
+<script>
+// Bộ chạy mẫu tối giản: chỉ để mở file này một mình. Không dùng lại trong sản phẩm thật.
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){Object.assign(this.state,s);draw()}}
+const MOC = [[0, 0], [3, 0], [14, 60], [24, 58], [34, 92], [44, 90], [56, 0], [60, 0]];
+const TI_SO = [0, 210, 115, 75, 55, 42];
+const tocLuc = (t) => { let i = 1; while (i < MOC.length - 1 && MOC[i][0] < t) i++; const [a, x] = MOC[i - 1], [b, y] = MOC[i], k = Math.min(1, Math.max(0, (t - a) / (b - a))); return x + (y - x) * (1 - Math.cos(Math.PI * k)) / 2; };
+const soLuc = (v) => (v < 1 ? 0 : v < 15 ? 1 : v < 30 ? 2 : v < 48 ? 3 : v < 68 ? 4 : 5);
+const xor = (b) => b.slice(0, 7).reduce((a, c) => a ^ c, 0);
+const luc = (t, ck) => Math.floor(t * 1000 / ck + 1e-6) * ck / 1000;
+const KHUNG = {
+ABS: { id: '2B4', ten: 'ABS_1', ck: 20, tao: (t) => { const r = Math.round(tocLuc(t) / 0.01), b = [r & 255, r >> 8, 0, 0, 0, 0, Math.round(t * 50) & 15, 0]; b[7] = xor(b); return b; } },
+ENG: { id: '1A0', ten: 'ENGINE_1', ck: 10, tao: (t) => { const v = tocLuc(t), g = soLuc(v), r = Math.round(Math.max(850, v * TI_SO[g]) / 0.25), b = [r >> 8, r & 255, Math.round(62 + t * 0.45) + 40, g, 0, 0, Math.round(t * 100) & 15, 0]; b[7] = xor(b); return b; } },
+BOD: { id: '3D0', ten: 'BODY_1', ck: 100, tao: (t) => { const b = [126, t > 1 && t < 5 && Math.floor(t * 2.5) % 2 ? 2 : 0, 0, 0, 0, 0, Math.round(t * 10) & 15, 0]; b[7] = xor(b); return b; } }
+};
+const hx = (n) => n.toString(16).toUpperCase().padStart(2, '0');
+const goc = (d) => [Math.sin(d * Math.PI / 180), -Math.cos(d * Math.PI / 180)];
+const diem = (d, r) => { const [x, y] = goc(d); return (240 + x * r).toFixed(1) + ' ' + (230 + y * r).toFixed(1); };
+const cung = (a, b, r) => (b - a < 0.3 ? 'M0 0' : 'M' + diem(a, r) + 'A' + r + ' ' + r + ' 0 ' + (b - a > 180 ? 1 : 0) + ' 1 ' + diem(b, r));
+const vach = (n, to, tu) => Array.from({ length: n + 1 }, (_, i) => { const d = -130 + 260 * i / n, [x, y] = goc(d), dai = i % to === 0; return { x1: (240 + x * 190).toFixed(1), y1: (230 + y * 190).toFixed(1), x2: (240 + x * (dai ? 166 : 176)).toFixed(1), y2: (230 + y * (dai ? 166 : 176)).toFixed(1), day: dai ? 4 : 2, mau: i >= tu ? '#ff8d86' : dai ? '#ffffff' : '#8d979c' }; });
+const chu = (n, buoc) => Array.from({ length: n + 1 }, (_, i) => { const [x, y] = goc(-130 + 260 * i / n); return { n: i * buoc, x: (240 + x * 139).toFixed(1), y: (241 + y * 139).toFixed(1) }; });
+const VT = vach(40, 4, 99), ST = chu(10, 20), VV = vach(32, 4, 26), SV = chu(8, 1);
+const vet = (den) => { let d = 'M0 96'; for (let i = 0; i <= 120; i++) { const t = Math.min(i / 2, den); d += 'L' + (t * 10).toFixed(1) + ' ' + (92 - tocLuc(t) * 0.86).toFixed(1); if (i / 2 >= den) break; } return d + 'L' + (Math.min(den, 60) * 10).toFixed(1) + ' 96Z'; };
+const VET = vet(60);
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { t: 21.4, chay: false, chon: 'toc', rut: null, sai: null }; }
+componentWillUnmount() { cancelAnimationFrame(this.vong); }
+buoc(truoc) { this.vong = requestAnimationFrame((bay) => { if (!this.state.chay) return; const dt = Math.min(0.1, (bay - truoc) / 1000); if (bay - truoc < 30) return this.buoc(truoc); const t = this.state.t + dt; this.setState(t >= 60 ? { t: 0, rut: null, sai: null } : { t }); this.buoc(bay); }); }
+renderVals() {
+const s = this.state, t = s.t, toc = s.chon === 'toc';
+const absT = s.rut !== null ? luc(Math.min(t, s.rut), 20) : luc(t, 20), tuoi = Math.round((t - absT) * 1000);
+const abs = KHUNG.ABS.tao(absT); if (s.sai !== null) abs[7] ^= 0x5A;
+const eng = KHUNG.ENG.tao(luc(t, 10)), bod = KHUNG.BOD.tao(luc(t, 100));
+const cu = tuoi > 100, hong = abs[7] !== xor(abs), dung = !cu && !hong;
+const lau = s.rut !== null && t - s.rut > 1 ? 'U0121' : s.sai !== null && t - s.sai > 1 ? 'U0415' : '';
+const v = (abs[1] << 8 | abs[0]) * 0.01, r = (eng[0] << 8 | eng[1]) * 0.25;
+const f = toc ? abs : eng, K = toc ? KHUNG.ABS : KHUNG.ENG, m = toc ? '#ff7a1a' : '#35d0ba';
+const raw = toc ? abs[1] << 8 | abs[0] : eng[0] << 8 | eng[1], so1 = (n, k) => n.toLocaleString('vi-VN', { minimumFractionDigits: k, maximumFractionDigits: k });
+const nhan = toc ? ['thấp', 'cao', '', '', '', '', 'đếm', 'tổng'] : ['cao', 'thấp', 'nước', 'số', '', '', 'đếm', 'tổng'];
+const gT = dung ? -130 + v * 1.3 : -130, gV = -130 + r / 8000 * 260;
+return {
+t: t.toFixed(1), gio: so1(t, 1), cau: cu ? 'ABS_1 im lặng ' + so1(tuoi / 1000, 1) + ' giây. Số cũ không còn đáng tin nên kim về 0.' : hong ? 'ABS_1 sai kiểm tổng. Khung bị bỏ, kim về 0.' : 'Bấm vào một đồng hồ để thấy những bit đang quay kim.', mauCau: dung ? '#b9c3c7' : '#ff8d86',
+tocChu: dung ? Math.round(v) : '--', vongChu: so1(Math.round(r / 10) * 10, 0), so: eng[3] || 'N', nuoc: eng[2] - 40, coLoi: !!lau, maLoi: lau + (lau === 'U0121' ? ' mất liên lạc ABS' : ' dữ liệu ABS sai'),
+quayToc: 'rotate(' + gT.toFixed(2) + ' 240 230)', quayVong: 'rotate(' + gV.toFixed(2) + ' 240 230)', cungToc: cung(-130, gT, 197), cungVong: cung(-130, gV, 197), cungDo: cung(81.25, 130, 184), moToc: toc ? 1 : .35, moVong: toc ? .35 : 1,
+vachToc: VT, soToc: ST, vachVong: VV, soVong: SV, laToc: toc, laVong: !toc, chonToc: () => this.setState({ chon: 'toc' }), chonVong: () => this.setState({ chon: 'vong' }),
+tenKhung: '0x' + K.id + ' ' + K.ten + (toc ? ', byte thấp đứng trước' : ', byte cao đứng trước'), mauChon: m,
+pt1: '0x' + raw.toString(16).toUpperCase().padStart(4, '0') + ' = ' + so1(raw, 0) + ' × ' + (toc ? '0,01' : '0,25') + ' =', pt2: toc ? (dung ? so1(v, 2) + ' km/h' : 'bỏ, không dùng') : so1(r, 2) + ' vòng/phút',
+byte: f.map((b, i) => ({ hex: hx(b), nhan: nhan[i], mau: i < 2 ? m : i === 7 && toc && hong ? '#ff8d86' : '#e9eef0', bit: Array.from({ length: 8 }, (_, k) => { const x = b >> (7 - k) & 1; return { v: x, nen: i < 2 ? (x ? m : toc ? '#4a2a14' : '#143d38') : x ? '#59636a' : '#262c30', chu: i < 2 && x ? '#0b0d0f' : '#ffffff' }; }) })),
+nutPhat: s.chay ? 'Dừng' : 'Phát', phat: () => { const c = !s.chay; this.setState({ chay: c }); cancelAnimationFrame(this.vong); if (c) this.buoc(performance.now()); },
+rutDay: () => this.setState({ rut: s.rut === null ? t : null, sai: null }), nutRut: s.rut === null ? 'Rút dây ABS' : 'Cắm lại dây ABS', dangRut: s.rut !== null, nenRut: s.rut === null ? 'transparent' : '#e9eef0', chuRut: s.rut === null ? '#e9eef0' : '#0b0d0f',
+saiTong: () => this.setState({ sai: s.sai === null ? t : null, rut: null }), nutSai: s.sai === null ? 'Làm sai kiểm tổng' : 'Sửa kiểm tổng', dangSai: s.sai !== null, nenSai: s.sai === null ? 'transparent' : '#e9eef0', chuSai: s.sai === null ? '#e9eef0' : '#0b0d0f',
+tua: (e) => this.setState({ t: Number(e.target.value), rut: null, sai: null }), vet: VET, vetQua: vet(t),
+khung: [[KHUNG.ENG, eng, Math.round((t - luc(t, 10)) * 1000)], [KHUNG.ABS, abs, tuoi], [KHUNG.BOD, bod, Math.round((t - luc(t, 100)) * 1000)]].map(([k, b, u]) => ({ id: '0x' + k.id, ten: k.ten, ck: k.ck, hex: b.map(hx).join(' '), tuoi: u + ' ms', mau: k === KHUNG.ABS ? '#ff7a1a' : k === KHUNG.ENG ? '#35d0ba' : '#e9eef0', mauTuoi: u > k.ck * 5 ? '#ff8d86' : '#e9eef0' }))
+};
+}
+}
+
+const tpl=document.getElementById('mau').content,app=document.getElementById('app'),c=new Component({});
+const get=(s,p)=>p.trim().split('.').reduce((o,k)=>o?.[k],s),H=/\{\{([^}]+)\}\}/g;
+function kids(src,out,s){for(const n of src.childNodes)one(n,out,s)}
+function one(n,out,s){
+ if(n.nodeType===3){out.append(n.data.replace(H,(m,p)=>get(s,p)??''));return}if(n.nodeType!==1)return;
+ const t=n.localName,f=n.getAttribute&&n.getAttribute('data-for');
+ if(t==='sc-for'||f){const l=(f||n.getAttribute('list')).replace(/[{}]/g,''),a=n.getAttribute('as');for(const x of get(s,l)||[])kids(f?n.content:n,out,{...s,[a]:x});return}
+ if(t==='sc-if'){if(get(s,n.getAttribute('value').replace(/[{}]/g,'')))kids(n,out,s);return}
+ const e=document.createElementNS(n.namespaceURI,n.localName);e._on={};
+ for(const a of n.attributes){if(a.name.startsWith('on')){e._on[a.name]=get(s,a.value.replace(/[{}]/g,''));continue}
+  a.namespaceURI?e.setAttributeNS(a.namespaceURI,a.name,a.value):e.setAttribute(a.name,a.value.replace(H,(m,p)=>get(s,p)??''))}
+ kids(n,e,s);out.append(e)}
+function hook(e){for(const k in e._on||{})e[k]=ev=>e._on[k]?.(ev)}
+function sync(o,n){const A=[...o.childNodes],B=[...n.childNodes];
+ B.forEach((b,i)=>{const a=A[i];if(!a){o.append(b);wire(b);return}
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);wire(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  if(a.localName==='input'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value');
+  a._on=b._on;hook(a);sync(a,b)});A.slice(B.length).forEach(a=>a.remove())}
+function wire(e){if(e.nodeType!==1)return;hook(e);if(e.localName==='input')e.value=e.getAttribute('value');for(const k of e.children)wire(k)}
+function draw(){const d=document.createElement('div');kids(tpl,d,c.renderVals());sync(app,d)}
+draw();c.componentDidMount?.();
+</script>
+</body>
+</html>
