@@ -108,7 +108,7 @@
    "Xuất GPX"
   ],
   "sig": "Thanh mặt trời: kéo giờ xuất phát, đoạn đường nào chạy trong bóng tối sẽ đổi màu",
-  "act": "Thả ghim điểm đến",
+  "act": "Kéo giờ xuất phát",
   "look": {
    "meta": "Bản đồ địa hình nổi và bầu trời một ngày đi đường",
    "layout": "Bản đồ địa hình tràn màn hình, dưới là mặt cắt độ cao nằm trên nền trời đổi màu theo giờ",
