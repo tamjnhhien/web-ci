@@ -127,7 +127,7 @@ componentDidMount(){
  this.tx=[tex(0),tex(1)];gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([20,16,12]));
  gl.uniform1i(this.u('tranh'),0);gl.uniform1i(this.u('nho'),1);
  const nap=(src,xong)=>{const i=new Image();i.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);this.can=1;xong?.()};i.src=src};
- const A=globalThis.ANH_TRANH||{nho:'/_blob/NHO',lon:'/_blob/LON'};nap(A.nho,()=>nap(A.lon,()=>{this.net=1}));
+ const A=globalThis.ANH_TRANH||{nho:'/_blob/4adeb8d815531c08d4800de9289ef031',lon:'/_blob/4c8a9620a40c12b79af332132ac3faa0'};nap(A.nho,()=>nap(A.lon,()=>{this.net=1}));
  this.sang=this.it?1:0;this.do();new ResizeObserver(()=>this.do()).observe(el);
  const vt=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top-(e.pointerType==='touch'?84:0)]};const ng=new Map();
  el.addEventListener('pointerdown',e=>{ng.set(e.pointerId,[e.clientX,e.clientY]);try{el.setPointerCapture(e.pointerId)}catch{}this.dich=vt(e);this.hanh=null;this.can=1});
