@@ -1,0 +1,104 @@
+# Các lễ cố định dùng ở Việt Nam: mọi lễ trọng, lễ kính và lễ nhớ buộc. Lễ nhớ tùy ý chưa đưa vào.
+# Bậc và ngày đối chiếu với lịch Việt Nam 2027 của gcatholic.org và lịch giáo phận Ban Mê Thuột.
+# of_lord: lễ kính Chúa, được ưu tiên hơn Chúa Nhật thường niên. proper: lễ riêng của Việt Nam.
+- { day: "01-01", key: me_thien_chua, rank: SOLEMNITY, color: WHITE, name: "Thánh Maria, Mẹ Thiên Chúa" }
+- { day: "01-02", key: basilio, rank: MEMORIAL, color: WHITE, name: "Thánh Basiliô Cả và thánh Grêgôriô Nadien" }
+- { day: "01-17", key: anton_vien_phu, rank: MEMORIAL, color: WHITE, name: "Thánh Antôn, viện phụ" }
+- { day: "01-21", key: ane, rank: MEMORIAL, color: RED, name: "Thánh Anê, trinh nữ, tử đạo" }
+- { day: "01-24", key: phanxico_sale, rank: MEMORIAL, color: WHITE, name: "Thánh Phanxicô Salê, giám mục" }
+- { day: "01-25", key: phaolo_tro_lai, rank: FEAST, color: WHITE, name: "Thánh Phaolô Tông đồ trở lại" }
+- { day: "01-26", key: timothe_tito, rank: MEMORIAL, color: WHITE, name: "Thánh Timôthê và thánh Titô, giám mục" }
+- { day: "01-28", key: toma_aquino, rank: MEMORIAL, color: WHITE, name: "Thánh Tôma Aquinô, linh mục" }
+- { day: "01-31", key: gioan_bosco, rank: MEMORIAL, color: WHITE, name: "Thánh Gioan Bosco, linh mục" }
+- { day: "02-02", key: dang_chua, rank: FEAST, color: WHITE, of_lord: true, name: "Dâng Chúa Giêsu trong Đền Thánh" }
+- { day: "02-05", key: agata, rank: MEMORIAL, color: RED, name: "Thánh Agata, trinh nữ, tử đạo" }
+- { day: "02-06", key: phaolo_miki, rank: MEMORIAL, color: RED, name: "Thánh Phaolô Miki và các bạn, tử đạo" }
+- { day: "02-10", key: scolastica, rank: MEMORIAL, color: WHITE, name: "Thánh Scôlastica, trinh nữ" }
+- { day: "02-14", key: cyrilo_methodio, rank: MEMORIAL, color: WHITE, name: "Thánh Cyrillô và thánh Mêthôđiô" }
+- { day: "02-22", key: toa_phero, rank: FEAST, color: WHITE, name: "Lập Tông tòa thánh Phêrô" }
+- { day: "02-23", key: polycarpo, rank: MEMORIAL, color: RED, name: "Thánh Pôlycarpô, giám mục, tử đạo" }
+- { day: "03-07", key: perpetua, rank: MEMORIAL, color: RED, name: "Thánh Perpêtua và thánh Fêlicita, tử đạo" }
+- { day: "03-19", key: giuse, rank: SOLEMNITY, color: WHITE, name: "Thánh Giuse, Bạn trăm năm Đức Maria" }
+- { day: "03-25", key: truyen_tin, rank: SOLEMNITY, color: WHITE, of_lord: true, name: "Lễ Truyền Tin" }
+- { day: "04-07", key: gioan_lasan, rank: MEMORIAL, color: WHITE, name: "Thánh Gioan Lasan, linh mục" }
+- { day: "04-11", key: stanislao, rank: MEMORIAL, color: RED, name: "Thánh Stanislaô, giám mục, tử đạo" }
+- { day: "04-25", key: marco, rank: FEAST, color: RED, name: "Thánh Marcô, tác giả sách Tin Mừng" }
+- { day: "04-29", key: catarina_siena, rank: MEMORIAL, color: WHITE, name: "Thánh Catarina Siêna, trinh nữ" }
+- { day: "05-02", key: athanasio, rank: MEMORIAL, color: WHITE, name: "Thánh Athanasiô, giám mục" }
+- { day: "05-03", key: philipphe_giacobe, rank: FEAST, color: RED, name: "Thánh Philipphê và thánh Giacôbê, tông đồ" }
+- { day: "05-14", key: matthia, rank: FEAST, color: RED, name: "Thánh Matthia, tông đồ" }
+- { day: "05-26", key: philipphe_neri, rank: MEMORIAL, color: WHITE, name: "Thánh Philipphê Nêri, linh mục" }
+- { day: "05-31", key: me_tham_vieng, rank: FEAST, color: WHITE, name: "Đức Maria thăm viếng bà Êlisabét" }
+- { day: "06-01", key: justino, rank: MEMORIAL, color: RED, name: "Thánh Justinô, tử đạo" }
+- { day: "06-03", key: carolo_lwanga, rank: MEMORIAL, color: RED, name: "Thánh Carôlô Lwanga và các bạn, tử đạo" }
+- { day: "06-05", key: bonifacio, rank: MEMORIAL, color: RED, name: "Thánh Bônifaciô, giám mục, tử đạo" }
+- { day: "06-11", key: barnaba, rank: MEMORIAL, color: RED, name: "Thánh Barnaba, tông đồ" }
+- { day: "06-13", key: anton_padua, rank: MEMORIAL, color: WHITE, name: "Thánh Antôn Padua, linh mục" }
+- { day: "06-21", key: luy_gonzaga, rank: MEMORIAL, color: WHITE, name: "Thánh Luy Gonzaga, tu sĩ" }
+- { day: "06-24", key: gioan_tay_gia, rank: SOLEMNITY, color: WHITE, name: "Sinh nhật thánh Gioan Tẩy Giả" }
+- { day: "06-28", key: irene, rank: MEMORIAL, color: RED, name: "Thánh Irênê, giám mục, tử đạo" }
+- { day: "06-29", key: phero_phaolo, rank: SOLEMNITY, color: RED, name: "Thánh Phêrô và thánh Phaolô, tông đồ" }
+- { day: "07-03", key: toma, rank: FEAST, color: RED, name: "Thánh Tôma, tông đồ" }
+- { day: "07-11", key: bien_duc, rank: MEMORIAL, color: WHITE, name: "Thánh Biển Đức, viện phụ" }
+- { day: "07-15", key: bonaventura, rank: MEMORIAL, color: WHITE, name: "Thánh Bônaventura, giám mục" }
+- { day: "07-22", key: maria_madalena, rank: FEAST, color: WHITE, name: "Thánh Maria Mađalêna" }
+- { day: "07-25", key: giacobe, rank: FEAST, color: RED, name: "Thánh Giacôbê, tông đồ" }
+- { day: "07-26", key: gioakim_anna, rank: MEMORIAL, color: WHITE, name: "Thánh Gioakim và thánh Anna" }
+- { day: "07-29", key: matta_maria_lazaro, rank: MEMORIAL, color: WHITE, name: "Thánh Matta, Maria và Ladarô" }
+- { day: "07-31", key: inhaxio_loyola, rank: MEMORIAL, color: WHITE, name: "Thánh Inhaxiô Loyola, linh mục" }
+- { day: "08-01", key: anphongso, rank: MEMORIAL, color: WHITE, name: "Thánh Anphongsô Liguori, giám mục" }
+- { day: "08-04", key: gioan_vianney, rank: MEMORIAL, color: WHITE, name: "Thánh Gioan Maria Vianney, linh mục" }
+- { day: "08-06", key: hien_dung, rank: FEAST, color: WHITE, of_lord: true, name: "Chúa Hiển Dung" }
+- { day: "08-08", key: da_minh, rank: MEMORIAL, color: WHITE, name: "Thánh Đa Minh, linh mục" }
+- { day: "08-10", key: laurenso, rank: FEAST, color: RED, name: "Thánh Laurensô, phó tế, tử đạo" }
+- { day: "08-11", key: clara, rank: MEMORIAL, color: WHITE, name: "Thánh Clara, trinh nữ" }
+- { day: "08-14", key: maximiliano_kolbe, rank: MEMORIAL, color: RED, name: "Thánh Maximilianô Kolbe, linh mục, tử đạo" }
+- { day: "08-15", key: me_len_troi, rank: SOLEMNITY, color: WHITE, name: "Đức Mẹ Hồn Xác Lên Trời" }
+- { day: "08-20", key: bernardo, rank: MEMORIAL, color: WHITE, name: "Thánh Bênađô, viện phụ" }
+- { day: "08-21", key: pio_x, rank: MEMORIAL, color: WHITE, name: "Thánh Piô X, giáo hoàng" }
+- { day: "08-22", key: maria_nu_vuong, rank: MEMORIAL, color: WHITE, name: "Đức Maria Nữ Vương" }
+- { day: "08-24", key: batolomeo, rank: FEAST, color: RED, name: "Thánh Batôlômêô, tông đồ" }
+- { day: "08-27", key: monica, rank: MEMORIAL, color: WHITE, name: "Thánh Mônica" }
+- { day: "08-28", key: augustino, rank: MEMORIAL, color: WHITE, name: "Thánh Augustinô, giám mục" }
+- { day: "08-29", key: gioan_bi_tram, rank: MEMORIAL, color: RED, name: "Thánh Gioan Tẩy Giả bị trảm quyết" }
+- { day: "09-03", key: gregorio_ca, rank: MEMORIAL, color: WHITE, name: "Thánh Grêgôriô Cả, giáo hoàng" }
+- { day: "09-08", key: sinh_nhat_duc_me, rank: FEAST, color: WHITE, name: "Sinh nhật Đức Trinh Nữ Maria" }
+- { day: "09-13", key: gioan_kim_khau, rank: MEMORIAL, color: WHITE, name: "Thánh Gioan Kim Khẩu, giám mục" }
+- { day: "09-14", key: suy_ton_thanh_gia, rank: FEAST, color: RED, of_lord: true, name: "Suy tôn Thánh Giá" }
+- { day: "09-15", key: me_sau_bi, rank: MEMORIAL, color: WHITE, name: "Đức Mẹ Sầu Bi" }
+- { day: "09-16", key: cornelio_cypriano, rank: MEMORIAL, color: RED, name: "Thánh Cornêliô và thánh Cyprianô, tử đạo" }
+- { day: "09-20", key: anre_kim, rank: MEMORIAL, color: RED, name: "Thánh Anrê Kim Taegon và các bạn, tử đạo" }
+- { day: "09-21", key: mattheu, rank: FEAST, color: RED, name: "Thánh Matthêu, tông đồ" }
+- { day: "09-23", key: pio_pietrelcina, rank: MEMORIAL, color: WHITE, name: "Thánh Piô Pietrelcina, linh mục" }
+- { day: "09-27", key: vinh_son, rank: MEMORIAL, color: WHITE, name: "Thánh Vinh Sơn Phaolô, linh mục" }
+- { day: "09-29", key: tong_lanh_thien_than, rank: FEAST, color: WHITE, name: "Các Tổng lãnh thiên thần Micae, Gabriel, Raphael" }
+- { day: "09-30", key: gieronimo, rank: MEMORIAL, color: WHITE, name: "Thánh Giêrônimô, linh mục" }
+- { day: "10-01", key: teresa_hai_dong, rank: FEAST, color: WHITE, proper: true, name: "Thánh Têrêsa Hài Đồng Giêsu" }
+- { day: "10-02", key: thien_than_ho_thu, rank: MEMORIAL, color: WHITE, name: "Các Thiên thần hộ thủ" }
+- { day: "10-04", key: phanxico_assisi, rank: MEMORIAL, color: WHITE, name: "Thánh Phanxicô Assisi" }
+- { day: "10-15", key: teresa_avila, rank: MEMORIAL, color: WHITE, name: "Thánh Têrêsa Avila, trinh nữ" }
+- { day: "10-17", key: inhaxio_antiokia, rank: MEMORIAL, color: RED, name: "Thánh Inhaxiô Antiôkia, giám mục, tử đạo" }
+- { day: "10-18", key: luca, rank: FEAST, color: RED, name: "Thánh Luca, tác giả sách Tin Mừng" }
+- { day: "10-22", key: gioan_phaolo_ii, rank: MEMORIAL, color: WHITE, name: "Thánh Gioan Phaolô II, giáo hoàng" }
+- { day: "10-28", key: simon_giuda, rank: FEAST, color: RED, name: "Thánh Simon và thánh Giuđa, tông đồ" }
+- { day: "11-01", key: cac_thanh, rank: SOLEMNITY, color: WHITE, name: "Các Thánh Nam Nữ" }
+- { day: "11-02", key: cac_linh_hon, rank: COMMEMORATION, color: PURPLE, name: "Cầu cho các tín hữu đã qua đời" }
+- { day: "11-04", key: carolo_borromeo, rank: MEMORIAL, color: WHITE, name: "Thánh Carôlô Borrômêô, giám mục" }
+- { day: "11-09", key: cung_hien_laterano, rank: FEAST, color: WHITE, of_lord: true, name: "Cung hiến Đền thờ Latêranô" }
+- { day: "11-10", key: leo_ca, rank: MEMORIAL, color: WHITE, name: "Thánh Lêô Cả, giáo hoàng" }
+- { day: "11-11", key: martino_tours, rank: MEMORIAL, color: WHITE, name: "Thánh Martinô Tours, giám mục" }
+- { day: "11-12", key: giosaphat, rank: MEMORIAL, color: RED, name: "Thánh Giôsaphát, giám mục, tử đạo" }
+- { day: "11-17", key: elisabet_hungari, rank: MEMORIAL, color: WHITE, name: "Thánh Êlisabét Hungari" }
+- { day: "11-21", key: me_dang_minh, rank: MEMORIAL, color: WHITE, name: "Đức Mẹ dâng mình trong Đền Thờ" }
+- { day: "11-22", key: cecilia, rank: MEMORIAL, color: RED, name: "Thánh Cêcilia, trinh nữ, tử đạo" }
+- { day: "11-24", key: tu_dao_viet_nam, rank: SOLEMNITY, color: RED, proper: true, name: "Các Thánh Tử Đạo Việt Nam" }
+- { day: "11-30", key: anre, rank: FEAST, color: RED, name: "Thánh Anrê, tông đồ" }
+- { day: "12-03", key: phanxico_xavie, rank: FEAST, color: WHITE, proper: true, name: "Thánh Phanxicô Xaviê, linh mục" }
+- { day: "12-07", key: ambrosio, rank: MEMORIAL, color: WHITE, name: "Thánh Ambrôsiô, giám mục" }
+- { day: "12-08", key: vo_nhiem, rank: SOLEMNITY, color: WHITE, name: "Đức Mẹ Vô Nhiễm Nguyên Tội" }
+- { day: "12-13", key: lucia, rank: MEMORIAL, color: RED, name: "Thánh Lucia, trinh nữ, tử đạo" }
+- { day: "12-14", key: gioan_thanh_gia, rank: MEMORIAL, color: WHITE, name: "Thánh Gioan Thánh Giá, linh mục" }
+- { day: "12-25", key: giang_sinh, rank: SOLEMNITY, color: WHITE, of_lord: true, name: "Chúa Giáng Sinh" }
+- { day: "12-26", key: stephano, rank: FEAST, color: RED, name: "Thánh Stêphanô, tử đạo tiên khởi" }
+- { day: "12-27", key: gioan_tong_do, rank: FEAST, color: WHITE, name: "Thánh Gioan, tông đồ" }
+- { day: "12-28", key: anh_hai, rank: FEAST, color: RED, name: "Các Thánh Anh Hài, tử đạo" }

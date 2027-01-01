@@ -1,0 +1,36 @@
+# Sinh hoạt của một giáo xứ tưởng tượng. Tên người, giờ giấc đều là ví dụ.
+# rrule: chỉ dùng FREQ=DAILY | WEEKLY;BYDAY=.. | MONTHLY;BYDAY=1TH (thứ Năm đầu tháng), kiểu RFC 5545.
+parish: Giáo xứ Mẫu
+timezone: Asia/Ho_Chi_Minh
+gatherings:
+  - { id: le-sang, title: Thánh lễ sáng, start: "05:00", minutes: 45, place: Nhà thờ, from: "2027-01-01", rrule: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA", except: ["2027-03-25", "2027-03-26", "2027-03-27"] }
+  - { id: le-chieu, title: Thánh lễ chiều, start: "17:30", minutes: 45, place: Nhà thờ, from: "2027-01-01", rrule: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", except: ["2027-03-25", "2027-03-26"] }
+  - { id: cn-sang, title: Lễ Chúa Nhật sáng, start: "05:30", minutes: 60, place: Nhà thờ, from: "2027-01-03", rrule: "FREQ=WEEKLY;BYDAY=SU", roles: { Đọc sách: 2, Ca đoàn: 12, Giúp lễ: 4 } }
+  - { id: cn-thieu-nhi, title: Lễ thiếu nhi, start: "07:30", minutes: 60, place: Nhà thờ, from: "2027-01-03", rrule: "FREQ=WEEKLY;BYDAY=SU", roles: { Đọc sách: 2, Giúp lễ: 4 } }
+  - { id: cn-chieu, title: Lễ Chúa Nhật chiều, start: "17:30", minutes: 60, place: Nhà thờ, from: "2027-01-03", rrule: "FREQ=WEEKLY;BYDAY=SU", roles: { Đọc sách: 2, Ca đoàn: 12 } }
+  - { id: giao-ly, title: Giáo lý thiếu nhi, start: "08:45", minutes: 75, place: Nhà giáo lý, from: "2027-01-03", rrule: "FREQ=WEEKLY;BYDAY=SU", except: ["2027-02-07", "2027-03-28"] }
+  - { id: ca-doan, title: Ca đoàn tập hát, start: "19:30", minutes: 90, place: Phòng ca đoàn, from: "2027-01-06", rrule: "FREQ=WEEKLY;BYDAY=WE,FR", except: ["2027-02-05", "2027-03-26"] }
+  - { id: chau, title: Chầu Thánh Thể, start: "18:30", minutes: 60, place: Nhà thờ, from: "2027-01-07", rrule: "FREQ=MONTHLY;BYDAY=1TH" }
+  - { id: giao-thua, title: Thánh lễ Giao thừa, start: "21:00", minutes: 75, place: Nhà thờ, from: "2027-02-05" }
+  - { id: tet-1, title: Lễ Tân niên, start: "07:00", minutes: 75, place: Nhà thờ, from: "2027-02-06", roles: { Đọc sách: 2, Ca đoàn: 12, Giúp lễ: 4 } }
+  - { id: le-tro, title: Lễ Tro, start: "19:00", minutes: 75, place: Nhà thờ, from: "2027-02-10", roles: { Đọc sách: 2, Ca đoàn: 12 } }
+  - { id: thu-nam-thanh, title: Thánh lễ Tiệc Ly, start: "18:00", minutes: 90, place: Nhà thờ, from: "2027-03-25", roles: { Đọc sách: 2, Ca đoàn: 12, Giúp lễ: 6 } }
+  - { id: thu-sau-thanh, title: Tưởng niệm Cuộc Thương Khó, start: "17:00", minutes: 120, place: Nhà thờ, from: "2027-03-26", roles: { Đọc sách: 3, Ca đoàn: 12 } }
+  - { id: vong-phuc-sinh, title: Canh thức Vượt Qua, start: "20:00", minutes: 150, place: Nhà thờ, from: "2027-03-27", roles: { Đọc sách: 7, Ca đoàn: 20, Giúp lễ: 6 } }
+# Ai đã nhận ca. Con số là số người đã nhận khi không ghi tên từng người.
+signups:
+  "2027-02-06": { tet-1: { Đọc sách: [Chị Hạnh, Anh Khôi], Ca đoàn: 15, Giúp lễ: 4 } }
+  "2027-02-07": { cn-sang: { Đọc sách: [Bà Nga], Ca đoàn: 8, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 4 }, cn-chieu: { Đọc sách: [Anh Khôi, Chị Lan], Ca đoàn: 13 } }
+  "2027-02-10": { le-tro: { Đọc sách: [Chị Hạnh], Ca đoàn: 12 } }
+  "2027-02-14": { cn-sang: { Đọc sách: [Bà Nga, Anh Khôi], Ca đoàn: 12, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 2 }, cn-chieu: { Đọc sách: [Chị Lan, Chị Hạnh], Ca đoàn: 12 } }
+  "2027-03-27": { vong-phuc-sinh: { Đọc sách: [Chị Hạnh, Anh Khôi, Bà Nga, Chị Lan, Em Thư], Ca đoàn: 20, Giúp lễ: 6 } }
+  "2027-01-31": { cn-sang: { Đọc sách: [Bà Nga, Anh Khôi], Ca đoàn: 12, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 4 }, cn-chieu: { Đọc sách: [Chị Lan, Chị Hạnh], Ca đoàn: 12 } }
+  "2027-02-21": { cn-sang: { Đọc sách: [Bà Nga, Chị Hạnh], Ca đoàn: 13, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 4 }, cn-chieu: { Đọc sách: [Anh Khôi, Chị Lan], Ca đoàn: 12 } }
+  "2027-02-28": { cn-sang: { Đọc sách: [Bà Nga, Anh Khôi], Ca đoàn: 12, Giúp lễ: 3 }, cn-thieu-nhi: { Đọc sách: [Em Bảo], Giúp lễ: 4 }, cn-chieu: { Đọc sách: [Chị Lan, Chị Hạnh], Ca đoàn: 12 } }
+  "2027-03-07": { cn-sang: { Đọc sách: [Chị Hạnh, Anh Khôi], Ca đoàn: 12, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 4 }, cn-chieu: { Đọc sách: [Chị Lan, Bà Nga], Ca đoàn: 14 } }
+  "2027-03-14": { cn-sang: { Đọc sách: [Bà Nga, Anh Khôi], Ca đoàn: 12, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 4 }, cn-chieu: { Đọc sách: [Chị Lan], Ca đoàn: 12 } }
+  "2027-03-21": { cn-sang: { Đọc sách: [Bà Nga, Anh Khôi], Ca đoàn: 16, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 4 }, cn-chieu: { Đọc sách: [Chị Lan, Chị Hạnh], Ca đoàn: 12 } }
+  "2027-03-28": { cn-sang: { Đọc sách: [Bà Nga, Anh Khôi], Ca đoàn: 16, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 3 }, cn-chieu: { Đọc sách: [Chị Lan, Chị Hạnh], Ca đoàn: 12 } }
+  "2027-04-04": { cn-sang: { Đọc sách: [Chị Hạnh, Anh Khôi], Ca đoàn: 12, Giúp lễ: 4 }, cn-thieu-nhi: { Đọc sách: [Em Thư, Em Bảo], Giúp lễ: 4 }, cn-chieu: { Đọc sách: [Chị Lan, Bà Nga], Ca đoàn: 12 } }
+  "2027-03-25": { thu-nam-thanh: { Đọc sách: [Chị Hạnh, Anh Khôi], Ca đoàn: 14, Giúp lễ: 6 } }
+  "2027-03-26": { thu-sau-thanh: { Đọc sách: [Chị Hạnh, Bà Nga, Chị Lan], Ca đoàn: 12 } }
