@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tủ Lạnh Biết Luật (mẫu thiết kế)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#17323b}
+a{color:#17323b}a:hover{color:#000}
+.tl button{font-family:inherit;color:inherit;cursor:pointer}
+.tl :focus-visible{outline:4px solid #f2b705;outline-offset:2px}
+.tl .cua :focus-visible{outline-color:#17323b}
+.tl .khung{min-height:min(76vh,720px);display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:stretch}
+.tl .tu{min-height:600px}
+.tl .ke{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;height:100%}
+.tl .do{position:relative;border:0;background:none;padding:14px 4px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;min-height:158px}
+.tl .do svg{width:min(88%,112px);height:auto;display:block}
+.tl .roi{animation:roi .42s cubic-bezier(.4,0,.7,1)}
+@keyframes roi{0%{transform:translateY(-56px) rotate(-5deg);opacity:0}65%{transform:translateY(0);opacity:1}80%{transform:translateY(-7px) rotate(2deg)}100%{transform:none}}
+.tl .giay{animation:dan .28s ease-out}
+@keyframes dan{from{transform:translateY(-10px) scale(1.04);opacity:0}}
+.tl .chuyen{display:none}
+@media (max-width:1020px){
+.tl .khung{grid-template-columns:minmax(0,1fr)}
+.tl .an{display:none!important}
+.tl .chuyen{display:block;position:sticky;bottom:0;padding:10px 0 12px;background:#17323b;z-index:3}
+}
+@media (max-width:560px){.tl .ke{grid-template-columns:repeat(3,minmax(0,1fr))}.tl .do{min-height:136px}}
+@media (prefers-reduced-motion:reduce){.tl .roi,.tl .giay{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="mau">
+<div class="tl" style="font-family: 'Mali', 'Comic Sans MS', sans-serif; font-size: 17px; line-height: 1.4; color: #17323b; background: #17323b; min-height: 100vh; padding: clamp(14px, 2vw, 26px) clamp(12px, 3.2vw, 44px) 0; box-sizing: border-box">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; color: #e6f4f7; margin-bottom: 14px">
+<h1 style="margin: 0; font-size: clamp(25px, 2.5vw, 33px); font-weight: 700; line-height: 1.15">Tủ Lạnh Biết Luật</h1>
+<div role="group" aria-label="Khẩu phần" style="display: flex; align-items: center; gap: 10px; font-weight: 600">
+<span>Nấu cho</span>
+<button onClick="{{ bot }}" aria-label="Bớt một người" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #e6f4f7; background: none; color: #e6f4f7; font-size: 24px; line-height: 1; padding: 0">−</button>
+<span aria-live="polite" style="min-width: 76px; text-align: center; font-size: 20px">{{ nguoi }} người</span>
+<button onClick="{{ them }}" aria-label="Thêm một người" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #e6f4f7; background: none; color: #e6f4f7; font-size: 24px; line-height: 1; padding: 0">+</button>
+</div>
+</header>
+<div class="khung">
+<section class="{{ lopTu }}" aria-label="Trong tủ" style="background: #c6dde3; border-radius: 26px 0 0 8px; padding: 16px 16px 0; box-shadow: 0 0 90px 10px rgba(230, 244, 247, .28); display: flex; flex-direction: column; min-width: 0">
+<div style="position: relative; flex: 1; border-radius: 16px 16px 0 0; background: radial-gradient(ellipse 75% 55% at 50% 0, #ffffff 0, #f4fbfc 45%, #e6f4f7 100%); box-shadow: inset 0 0 0 2px #a8c8d0; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 50%; width: 130px; height: 11px; margin-left: -65px; background: #fff3c4; border-radius: 0 0 12px 12px; box-shadow: 0 0 44px 18px rgba(255, 243, 196, .9)"></div>
+<div class="ke">
+<sc-for list="{{ trongTu }}" as="d"><button class="do" onClick="{{ d.bam }}" aria-pressed="{{ d.dangChon }}" aria-label="{{ d.noi }}" style="{{ d.kieu }}">
+<svg class="{{ d.lop }}" viewBox="0 0 120 112" aria-hidden="true" style="{{ d.kieuHinh }}"><sc-for list="{{ d.hinh }}" as="h"><path d="{{ h.d }}" fill="{{ h.f }}" stroke="{{ h.s }}" stroke-width="{{ h.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></svg>
+<span style="align-self: stretch; margin: 0 -4px; height: 9px; background: #ffffff; border-top: 2px solid #9fc3cc; border-bottom: 2px solid #b9d5dc"></span>
+<span style="{{ d.kieuThe }}"><span style="display: block; font-weight: 600; font-size: 16px; line-height: 1.2">{{ d.ten }}</span><span style="display: block; font-size: 14px; line-height: 1.3">{{ d.phu }}</span></span>
+</button></sc-for>
+</div>
+</div>
+<div style="margin: 0 -16px; background: #b3ced6; border-top: 3px solid #8fb4be; padding: 14px 18px 16px; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; border-radius: 0 0 0 8px">
+<sc-if value="{{ coChon }}">
+<strong style="font-size: 20px; font-weight: 700">{{ chon.ten }}</strong>
+<span style="display: flex; align-items: center; gap: 6px"><button onClick="{{ chon.itHon }}" aria-label="Bớt" style="width: 44px; height: 44px; border-radius: 10px; border: 2px solid #17323b; background: #e6f4f7; font-size: 22px; line-height: 1; padding: 0">−</button><span style="min-width: 84px; text-align: center; font-weight: 600">{{ chon.luong }}</span><button onClick="{{ chon.nhieuHon }}" aria-label="Thêm" style="width: 44px; height: 44px; border-radius: 10px; border: 2px solid #17323b; background: #e6f4f7; font-size: 22px; line-height: 1; padding: 0">+</button></span>
+<span style="display: flex; align-items: center; gap: 6px"><button onClick="{{ chon.somHon }}" aria-label="Hết hạn sớm hơn một ngày" style="width: 44px; height: 44px; border-radius: 10px; border: 2px solid #17323b; background: #e6f4f7; font-size: 22px; line-height: 1; padding: 0">−</button><span style="min-width: 104px; text-align: center; font-weight: 600">{{ chon.ngay }}</span><button onClick="{{ chon.muonHon }}" aria-label="Hết hạn muộn hơn một ngày" style="width: 44px; height: 44px; border-radius: 10px; border: 2px solid #17323b; background: #e6f4f7; font-size: 22px; line-height: 1; padding: 0">+</button></span>
+<button onClick="{{ chon.layRa }}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #17323b; background: #17323b; color: #e6f4f7; font-weight: 600; font-size: 17px">Lấy ra</button>
+</sc-if>
+<sc-if value="{{ khongChon }}"><span style="min-height: 44px; display: flex; align-items: center; text-align: center">Bấm vào một món đồ để sửa lượng, sửa ngày, hoặc lấy ra.</span></sc-if>
+</div>
+</section>
+<section class="{{ lopCua }}" aria-label="Cửa tủ" style="background: #d9ecf0; border-left: 10px solid #8fb4be; border-radius: 0 26px 8px 0; padding: 18px clamp(14px, 1.7vw, 24px) 20px; box-shadow: inset 14px 0 22px -14px rgba(23, 50, 59, .5), 0 0 60px 0 rgba(230, 244, 247, .14); min-width: 0">
+<sc-if value="{{ xemMon }}">
+<div role="group" aria-label="Thứ bạn tránh" style="display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 18px">
+<span style="font-weight: 600; margin-right: 4px">Bạn tránh</span>
+<sc-for list="{{ tranh }}" as="t"><button onClick="{{ t.doi }}" aria-pressed="{{ t.co }}" style="min-height: 44px; padding: 0 13px; border-radius: 22px; border: 2px solid {{ t.vien }}; background: {{ t.nen }}; color: {{ t.chu }}; font-size: 16px; font-weight: 600">{{ t.ten }}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 212px), 1fr)); gap: 20px 18px">
+<sc-for list="{{ nau }}" as="m"><article class="giay" style="position: relative; background: #ffd94a; padding: 24px 15px 6px; box-shadow: 3px 9px 14px -5px rgba(23, 50, 59, .5); rotate: {{ m.nghieng }}; display: flex; flex-direction: column">
+<span aria-hidden="true" style="position: absolute; top: -9px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ff8b9c, #e0455e 55%, #a8273e); box-shadow: 1px 3px 4px rgba(23, 50, 59, .45)"></span>
+<h2 style="margin: 0 0 5px; font-size: 22px; font-weight: 700; line-height: 1.16">{{ m.ten }}</h2>
+<p style="margin: 0; line-height: 1.32; flex: 1">{{ m.loi }}</p>
+<button onClick="{{ m.viSao }}" aria-label="Vì sao gợi ý {{ m.ten }}?" style="align-self: flex-start; min-height: 46px; padding: 0; border: 0; background: none; font-size: 17px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: #e0455e">Vì sao?</button>
+</article></sc-for>
+</div>
+<sc-if value="{{ khongNau }}"><p style="margin: 6px 0 0; font-size: 20px; font-weight: 600">Chưa nấu được món nào. Xem bên dưới còn thiếu gì.</p></sc-if>
+<sc-if value="{{ coThieu }}">
+<div style="margin-top: 22px; background: #fffef8; padding: 13px 16px 7px; box-shadow: 2px 7px 12px -5px rgba(23, 50, 59, .45); rotate: -.5deg">
+<h3 style="margin: 0 0 3px; font-size: 19px; font-weight: 700">Đi chợ thêm là nấu được</h3>
+<sc-for list="{{ thieu }}" as="m"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 2px dotted #a8c8d0; min-height: 46px"><span style="line-height: 1.25"><strong style="font-weight: 600">{{ m.ten }}</strong>: {{ m.loi }}</span><button onClick="{{ m.viSao }}" aria-label="Vì sao chưa nấu được {{ m.ten }}?" style="flex: none; min-height: 44px; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Vì sao?</button></div></sc-for>
+</div></sc-if>
+<sc-if value="{{ coLoai }}">
+<div style="margin-top: 16px"><sc-for list="{{ loai }}" as="m"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px"><span><s style="text-decoration-thickness: 2px; text-decoration-color: #e0455e">{{ m.ten }}</s></span><button onClick="{{ m.viSao }}" aria-label="Vì sao loại {{ m.ten }}?" style="flex: none; min-height: 44px; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Vì sao?</button></div></sc-for></div></sc-if>
+</sc-if>
+<sc-if value="{{ xemViSao }}">
+<article class="giay" style="background: {{ vs.nen }}; padding: 22px clamp(15px, 1.7vw, 24px) 20px; box-shadow: 4px 12px 20px -6px rgba(23, 50, 59, .5)">
+<button onClick="{{ quayLai }}" style="min-height: 44px; padding: 0 16px 0 0; margin-top: -8px; border: 0; background: none; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Quay lại các món</button>
+<h2 style="margin: 2px 0 0; font-size: 27px; font-weight: 700; line-height: 1.15">{{ vs.dau }}</h2>
+<code style="display: block; margin: 4px 0 14px; font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace">{{ vs.ma }}</code>
+<ol style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ vs.buoc }}" as="b"><li style="position: relative; padding: 0 0 15px 36px">
+<span aria-hidden="true" style="position: absolute; left: 11px; top: 14px; bottom: {{ b.duoi }}; width: 3px; background: #17323b; opacity: .35"></span>
+<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" style="position: absolute; left: 0; top: 0"><circle cx="13" cy="13" r="12" fill="{{ b.mau }}"></circle><path d="{{ b.dau }}" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<strong style="display: block; font-size: 18px; font-weight: 700; line-height: 1.35">{{ b.cau }}</strong>
+<sc-for list="{{ b.con }}" as="c"><div style="margin-top: 4px; line-height: 1.3">{{ c.cau }}<code style="display: block; font: 13.5px/1.35 ui-monospace, Menlo, Consolas, monospace; opacity: .78; overflow-wrap: anywhere">{{ c.ma }}</code></div></sc-for>
+</li></sc-for>
+</ol>
+</article></sc-if>
+</section>
+</div>
+<section aria-label="Đồ để ngoài" style="padding: 14px 0 18px; color: #e6f4f7; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px">
+<p style="margin: 0; font-weight: 600; max-width: 11em; line-height: 1.25">{{ loiNgoai }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; border-bottom: 5px solid #0d2229"><sc-for list="{{ ngoai }}" as="d"><button onClick="{{ d.bo }}" aria-label="Bỏ {{ d.ten }} vào tủ" style="border: 0; background: none; padding: 4px 6px 0; color: #e6f4f7; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 88px"><span style="font-size: 15px; font-weight: 500">{{ d.ten }}</span><svg viewBox="0 0 120 112" width="74" aria-hidden="true" style="display: block"><sc-for list="{{ d.hinh }}" as="h"><path d="{{ h.d }}" fill="{{ h.f }}" stroke="{{ h.s }}" stroke-width="{{ h.w }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></svg></button></sc-for></div>
+</section>
+<div class="chuyen"><button onClick="{{ dongMo }}" style="width: 100%; min-height: 54px; border: 0; border-radius: 14px; background: #f2b705; font-size: 19px; font-weight: 700">{{ chuCua }}</button></div>
+</div>
+</template>
+<script>
+// Bộ chạy mẫu tối giản: chỉ để mở file này một mình. Không dùng lại trong sản phẩm thật.
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){Object.assign(this.state,s);draw()}}
+const DO = [['trung', 'Trứng gà', 'quả', 4, 10, 1], ['heo', 'Thịt ba rọi', 'g', 300, 3, 50], ['bo', 'Thịt bò', 'g', 300, 3, 50], ['ga', 'Đùi gà', 'g', 400, 2, 50], ['tom', 'Tôm', 'g', 250, 1, 50], ['lap_xuong', 'Lạp xưởng', 'g', 200, 30, 50], ['dau_hu', 'Đậu hũ', 'miếng', 2, 3, 1], ['com', 'Cơm nguội', 'chén', 2, 1, 1], ['nuoc_dua', 'Nước dừa', 'ml', 500, 5, 100], ['ca_chua', 'Cà chua', 'quả', 3, 5, 1], ['hanh_tay', 'Hành tây', 'g', 200, 14, 50], ['khoai_tay', 'Khoai tây', 'g', 300, 20, 50], ['hanh_la', 'Hành lá', 'nhánh', 6, 4, 1], ['rau_muong', 'Rau muống', 'g', 300, 2, 50], ['gung', 'Gừng', 'g', 50, 25, 10]];
+const NHOM = { trung: 'trung', heo: 'heo', lap_xuong: 'heo', bo: 'bo', tom: 'hai_san', dau_hu: 'dau_nanh', rau_muong: 'rau_la', hanh_la: 'hanh', hanh_tay: 'hanh' };
+const TENNHOM = { heo: 'thịt heo', bo: 'thịt bò', hai_san: 'hải sản', trung: 'trứng', dau_nanh: 'đậu nành', rau_la: 'rau lá', hanh: 'hành' };
+const MON = [['thit_kho', 'Thịt kho trứng', [['heo', 150], ['trung', 1], ['nuoc_dua', 150]]], ['com_chien', 'Cơm chiên trứng', [['com', 1], ['trung', 1], ['hanh_la', 1]]], ['bo_xao', 'Bò xào hành tây', [['bo', 120], ['hanh_tay', 60]]], ['canh_ca', 'Canh cà chua trứng', [['ca_chua', 1], ['trung', 1], ['hanh_la', 1]]], ['dau_sot', 'Đậu hũ sốt cà', [['dau_hu', 1], ['ca_chua', 1], ['hanh_la', 1]]], ['ga_kho', 'Gà kho gừng', [['ga', 180], ['gung', 10]]], ['tom_rang', 'Tôm rang thịt', [['tom', 100], ['heo', 60], ['hanh_la', 1]]], ['rau_xao', 'Rau muống xào bò', [['rau_muong', 150], ['bo', 80]]]];
+const THAY = [['thit_kho', 'trung', 'dau_hu', 1], ['com_chien', 'trung', 'lap_xuong', 40], ['com_chien', 'hanh_la', 'hanh_tay', 20], ['bo_xao', 'hanh_tay', 'khoai_tay', 80], ['canh_ca', 'hanh_la', 'hanh_tay', 20], ['tom_rang', 'hanh_la', 'hanh_tay', 20]];
+const TEN = Object.fromEntries(DO.map((d) => [d[0], d[1]])), DV = Object.fromEntries(DO.map((d) => [d[0], d[2]])), TENMON = Object.fromEntries(MON.map((m) => [m[0], m[1]]));
+function giai({ items, people, avoids }) {
+const co = Object.fromEntries(items.map((i) => [i.id, i])), nh = (n) => avoids.includes(NHOM[n]) ? NHOM[n] : null, kho = (n) => co[n] && co[n].daysLeft >= 0 ? co[n].amount : 0;
+const sao = (n, c) => co[n] && co[n].daysLeft < 0 ? ['da_hong', n, co[n].daysLeft] : ['khong_du', n, c, kho(n)], tot = (n) => [['con_tot', n, co[n].amount, co[n].daysLeft], []], out = [], proofs = {};
+MON.forEach(([d, , can], k) => {
+const uses = [], missing = [], blocked = [], kids = [], bk = [];
+for (const [n, q] of can) {
+const c = q * people, g = nh(n); if (!g && kho(n) >= c) { uses.push({ item: n, amount: c }); kids.push([['du', n], [[['can', n, c], []], tot(n), [['khong_tranh', n], []]]]); continue; }
+const luat = THAY.filter((t) => t[0] === d && t[1] === n && !nh(t[2])).map((t) => [t[2], t[3] * people]), ly = g ? ['tranh', n, g] : sao(n, c), h = luat.find(([s, a]) => kho(s) >= a);
+if (h) { uses.push({ item: h[0], amount: h[1], insteadOf: n }); kids.push([['thay', n, h[0]], [[ly, []], [['luat_thay', d, n, h[0]], []], [['can', h[0], h[1]], []], tot(h[0]), [['khong_tranh', h[0]], []]]]); }
+else if (g && luat.length) { const [s, a] = luat[0]; missing.push({ item: s, amount: a - kho(s), insteadOf: n }); kids.push([['thieu', s, a - kho(s)], [[ly, []], [['luat_thay', d, n, s], []], [sao(s, a), []]]]); }
+else if (g) { blocked.push({ item: n, group: g }); bk.push([['chan', n], [[ly, []], [['khong_co_luat_thay', d, n], []]]]); }
+else { missing.push({ item: n, amount: c - kho(n) }); kids.push([['thieu', n, c - kho(n)], [[ly, []]]]); }
+}
+const st = blocked.length ? 'EXCLUDED' : missing.length ? 'MISSING' : 'COOKABLE'; if (blocked.length) { uses.length = 0; missing.length = 0; }
+const ng = (u) => co[u.item].daysLeft, tt = (n) => DO.findIndex((x) => x[0] === n), rescues = uses.filter((u) => ng(u) <= 2).map((u) => ({ item: u.item, daysLeft: ng(u) })).sort((a, b) => a.daysLeft - b.daysLeft || tt(a.item) - tt(b.item));
+const md = Math.min(1e6, ...uses.map(ng)), th = uses.filter((u) => u.insteadOf).length;
+out.push([st === 'EXCLUDED' ? [2, 0, 0, 0, 0, k] : [st === 'MISSING' ? 1 : 0, missing.length, md, -rescues.length, th, k], { id: d, status: st, rescues, uses, missing, blockedBy: blocked }]);
+proofs[d] = [[{ COOKABLE: 'nau_duoc', MISSING: 'con_thieu', EXCLUDED: 'loai' }[st], d], blocked.length ? bk : kids];
+});
+out.sort((a, b) => { for (let i = 0; i < 6; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; });
+return { result: { dishes: out.map((o) => o[1]), spoiled: DO.map((d) => d[0]).filter((n) => co[n] && co[n].daysLeft < 0) }, proofs };
+}
+const V = (x, y, a, b = a) => 'M' + (x - a) + ' ' + y + 'a' + a + ' ' + b + ' 0 1 0 ' + 2 * a + ' 0a' + a + ' ' + b + ' 0 1 0 ' + -2 * a + ' 0Z';
+const NET = (d, f = 'none', s = 'none', w = 0) => ({ d, f, s, w });
+const HINH = {
+trung: [NET(V(38, 74, 19, 25), '#e3a878'), NET(V(82, 74, 19, 25), '#d99763'), NET(V(60, 68, 20, 27), '#f0bf93'), NET('M50 54q5-9 13-9', 'none', '#fbe3cd', 5), NET('M8 82h104l-8 30H16Z', '#7fa3ad'), NET('M8 82h104l-2 8H10Z', '#9dbcc4')],
+heo: [NET('M10 70l20-20h80l-14 20Z', '#f6cfc4'), NET('M10 70h86v40H10Z', '#fbe6dc'), NET('M96 70l14-20v40l-14 20Z', '#d9877c'), NET('M10 70h86v8H10Z', '#c4774c'), NET('M10 84h86v7H10Z', '#de6f72'), NET('M10 97h86v8H10Z', '#de6f72'), NET('M30 50h80', 'none', '#c4774c', 5)],
+bo: [NET('M14 82q-6-26 20-36 34-12 62 2 20 12 12 36-6 24-40 26-46 4-54-28Z', '#f8e0d2'), NET('M22 80q-4-20 16-27 30-10 52 2 16 10 10 28-6 18-34 19-38 2-44-22Z', '#b5303c'), NET('M36 66q14-8 26-2M52 84q14-8 30 0M74 62q8 2 12 9M38 88q6 4 12 4', 'none', '#eeb3ad', 4)],
+ga: [NET('M84 54l20-24', 'none', '#fff6e6', 11), NET('M100 24a7 7 0 1 1 9 8a7 7 0 1 1-9 2Z', '#fff6e6'), NET('M20 92q-8-28 20-40 30-12 46 6 10 18-8 36-32 26-58-2Z', '#e8a673'), NET('M32 84q-2-16 14-24', 'none', '#f7cfa8', 6), NET('M60 96q18-6 24-24', 'none', '#cf8750', 4)],
+tom: [NET('M92 42Q40 26 30 66q-4 34 34 36', 'none', '#f0794f', 25), NET('M92 42Q40 26 30 66q-4 34 34 36', 'none', '#f99d78', 11), NET('M62 28l-4 26M40 38l12 20M26 62l24 6M34 88l18-14', 'none', '#cf5631', 3.5), NET('M66 102l24-8-4 9 6 9-26-2Z', '#e0455e'), NET('M96 38q14-14 14-30M98 44q14-6 18-18', 'none', '#cf5631', 3), NET(V(93, 39, 3.6), '#17323b')],
+lap_xuong: [NET('M24 46q34 22 72-6', 'none', '#9c2a2a', 24), NET('M24 92q36 16 72-12', 'none', '#b8363a', 24), NET('M36 44l5 3M54 51l6-2M74 45l5-4M38 92l6 1M60 93l6-3M80 84l4-4', 'none', '#f3b7a6', 4), NET('M12 38l-7-5M108 32l7-6M12 86l-7-6M108 72l7-6', 'none', '#d9b27c', 4)],
+dau_hu: [NET('M10 66l26-20h74l-24 20Z', '#ffffff'), NET('M10 66h76v44H10Z', '#f7efd8'), NET('M86 66l24-20v42l-24 22Z', '#dccfa9'), NET('M24 82h6M48 94h7M66 78h5', 'none', '#dccfa9', 4)],
+com: [NET('M20 62q4-34 40-34t40 34Z', '#ffffff'), NET('M36 50l5-3M52 40l6 2M70 42l5 4M84 54l4 3M58 54l7-1M44 58l4 2', 'none', '#bfd3d9', 4), NET('M12 60h96q-4 42-32 50H44Q16 102 12 60Z', '#2a8ba3'), NET('M12 60h96l-1 9H13Z', '#57b0c4'), NET('M34 84q12 10 26 0t26 0', 'none', '#e6f4f7', 4)],
+nuoc_dua: [NET('M70 34L88 2', 'none', '#e0455e', 7), NET('M16 66q0-28 44-28t44 28q0 44-44 46Q16 110 16 66Z', '#5fa04a'), NET(V(60, 44, 30, 11), '#fffdf2'), NET(V(60, 45, 20, 6.5), '#cfe8ea'), NET('M26 72q0 20 14 30', 'none', '#8cc46f', 6)],
+ca_chua: [NET(V(42, 82, 31, 28), '#d93a4c'), NET(V(80, 78, 32, 31), '#e8505c'), NET('M62 66q4-10 14-12', 'none', '#f8a3a3', 6), NET('M80 52l-14-7M80 52l15-6M80 52l-4 12M80 52l9 9M80 52l1-11', 'none', '#3f8043', 5)],
+hanh_tay: [NET('M60 32q-4-12 2-24M60 32q6-10 14-14', 'none', '#b88445', 5), NET('M60 28q8 14 30 22 18 12 14 34-8 26-44 27-36-1-44-27-4-22 14-34 22-8 30-22Z', '#cf8b3a'), NET('M60 30q-34 36-18 78M60 30q34 36 18 78M60 30v80', 'none', '#a8662a', 3), NET('M30 64q-6 12-2 24', 'none', '#f0bd78', 6)],
+khoai_tay: [NET('M8 88q0-24 28-28 30-2 32 24 0 26-30 27Q10 112 8 88Z', '#b98d4d'), NET('M46 76q4-34 38-34 32 4 29 36-6 32-38 32-32-4-29-34Z', '#d3aa69'), NET('M70 66l5 2M92 62l4 4M84 86l6-1M64 90l4 3M26 82l5 1M34 98l5-1', 'none', '#8c6530', 4)],
+hanh_la: [NET('M40 108L28 14M50 108L48 6M60 108L68 10M68 108L92 20M46 108L12 30', 'none', '#4c9a4a', 7), NET('M56 108L58 22M62 108L82 28', 'none', '#7cbd62', 6), NET('M40 110l-3-22M50 110l-1-22M60 110l2-22M68 110l5-22', 'none', '#f7fbef', 8), NET('M34 76h42', 'none', '#e0455e', 7)],
+rau_muong: [NET('M48 110L34 40M56 110V34M64 110L82 42M60 110L100 62M50 110L14 66', 'none', '#6aa84f', 6), NET('M34 48Q14 36 20 8q24 10 14 40ZM56 42Q40 24 56 0q16 24 0 42ZM82 48q-8-28 16-38 8 26-16 38ZM100 66q-2-22 20-24 2 22-20 24ZM14 70Q-2 60 4 40q18 8 10 30Z', '#3c8a42'), NET('M28 22l6 24M56 12v28M92 22L82 46', 'none', '#86c46c', 3), NET('M40 86h32', 'none', '#f2b705', 7)],
+gung: [NET('M16 92q-8-22 14-26 2-22 20-20 10 2 8 18 18-20 34-14 14 8 4 22 22 2 16 20-8 16-34 12-22 10-38 2-18 4-24-14Z', '#d6a65c'), NET('M34 70q8 4 6 14M62 66q8 6 6 16M88 76q4 8 0 16M26 92q10 4 16 0', 'none', '#a8783a', 3.4), NET('M44 52q4-3 8 0', 'none', '#f0cf93', 5)]
+};
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { nguoi: 2, tranh: [], chon: 'heo', xem: null, cua: false, roi: null, tu: { trung: [4, 9], heo: [400, 1], bo: [300, 3], dau_hu: [2, 2], com: [3, 1], nuoc_dua: [500, 6], ca_chua: [3, 4], hanh_tay: [200, 12], hanh_la: [5, -1], rau_muong: [200, 0], gung: [50, 20], lap_xuong: [200, 30] } }; }
+renderVals() {
+const s = this.state, items = DO.filter((d) => s.tu[d[0]]).map((d) => ({ id: d[0], amount: s.tu[d[0]][0], daysLeft: s.tu[d[0]][1] })), { result, proofs } = giai({ items, people: s.nguoi, avoids: s.tranh });
+const l = (n, a) => a + ' ' + DV[n], t = (n) => TEN[n].toLowerCase(), ngay = (d) => d < 0 ? 'đã hỏng' : d === 0 ? 'hết hạn hôm nay' : 'còn ' + d + ' ngày', sua = (n, i, x) => { const v = [...s.tu[n]]; v[i] = x; this.setState({ tu: { ...s.tu, [n]: v } }); };
+const pf = s.xem && proofs[s.xem], lien = new Set(); if (pf) pf[1].forEach((k) => [k, ...k[1]].forEach((x) => x[0].slice(1).forEach((a) => lien.add(a))));
+const ma = (g) => g[0] + '(' + g.slice(1).join(', ') + ')';
+const noi = { can: (n, a) => 'Cần ' + l(n, a), con_tot: (n, a, d) => 'Trong tủ có ' + l(n, a) + ', ' + ngay(d), khong_tranh: () => 'Bạn không tránh thứ này', tranh: (n, g) => 'Bạn tránh ' + TENNHOM[g], da_hong: (n, d) => TEN[n] + ' đã hỏng ' + -d + ' ngày', khong_du: (n, c, a) => a ? 'Cần ' + l(n, c) + ', trong tủ chỉ có ' + l(n, a) : 'Cần ' + l(n, c) + ', trong tủ không có', luat_thay: (m, a, b) => 'Với món này, luật cho thay ' + t(a) + ' bằng ' + t(b), khong_co_luat_thay: (m, n) => 'Không có luật nào cho thay ' + t(n) + ' ở món này' };
+const cau = { du: (n) => 'Đủ ' + t(n), thay: (a, b) => 'Dùng ' + t(b) + ' thay ' + t(a), thieu: (n, a) => 'Thiếu ' + l(n, a) + ' ' + t(n), chan: (n) => 'Món này phải có ' + t(n) };
+const mo = (id) => () => this.setState({ xem: id, cua: true }), thay = (d) => d.uses.filter((u) => u.insteadOf).map((u) => t(u.item) + ' thay ' + t(u.insteadOf)).join(', ');
+const nau = result.dishes.filter((d) => d.status === 'COOKABLE').map((d, i) => { const r = d.rescues[0], th = thay(d); return { ten: TENMON[d.id], nghieng: ['-1.6deg', '1.2deg', '.8deg', '-1deg'][i % 4], loi: (r ? 'Cứu ' + t(r.item) + ', ' + ngay(r.daysLeft) + '.' : 'Đồ còn tươi, chưa gấp.') + (th ? ' Lấy ' + th + '.' : ''), viSao: mo(d.id) }; });
+const thieu = result.dishes.filter((d) => d.status === 'MISSING').map((d) => ({ ten: TENMON[d.id], loi: d.missing.map((m) => l(m.item, m.amount) + ' ' + t(m.item)).join(', '), viSao: mo(d.id) }));
+const loai = result.dishes.filter((d) => d.status === 'EXCLUDED').map((d) => ({ ten: TENMON[d.id], viSao: mo(d.id) })), c = s.chon && s.tu[s.chon] ? s.chon : null, buoc = c && DO.find((d) => d[0] === c)[5];
+const trongTu = DO.map((d) => { const n = d[0], v = s.tu[n]; if (!v) return { ten: '', phu: '', hinh: [], lop: '', bam: () => this.setState({ chon: null }), dangChon: false, noi: 'Chỗ trống của ' + d[1], kieu: 'visibility: visible; cursor: default', kieuHinh: 'visibility: hidden; aspect-ratio: 120/112', kieuThe: 'box-sizing: border-box; min-height: 50px; margin-bottom: 4px' }; const hong = v[1] < 0, gap = v[1] <= 2;
+return { ten: d[1], phu: l(n, v[0]) + ', ' + (v[1] < 0 ? 'hỏng' : v[1] === 0 ? 'hôm nay' : v[1] + ' ngày'), hinh: HINH[n], lop: s.roi === n ? 'roi' : '', dangChon: c === n, noi: d[1] + ', ' + l(n, v[0]) + ', ' + ngay(v[1]), bam: () => this.setState({ chon: n, roi: null }), kieu: pf && !lien.has(n) ? 'opacity: .22' : '', kieuHinh: hong ? 'filter: grayscale(.85) brightness(.82); opacity: .75' : '', kieuThe: 'display: block; box-sizing: border-box; width: calc(100% - 6px); min-height: 50px; padding: 4px 2px 5px; margin-bottom: 4px; border-radius: 0 0 8px 8px; text-align: center; background: ' + (hong ? '#bb2c46; color: #ffffff' : gap ? '#f2b705' : 'transparent') + (c === n ? '; outline: 3px solid #17323b; outline-offset: -3px' : '') }; });
+return {
+nguoi: s.nguoi, bot: () => this.setState({ nguoi: Math.max(1, s.nguoi - 1) }), them: () => this.setState({ nguoi: Math.min(12, s.nguoi + 1) }), trongTu,
+coChon: !!c, khongChon: !c, chon: c ? { ten: TEN[c], luong: l(c, s.tu[c][0]), ngay: ngay(s.tu[c][1]).replace('hết hạn ', ''), itHon: () => sua(c, 0, Math.max(buoc, s.tu[c][0] - buoc)), nhieuHon: () => sua(c, 0, s.tu[c][0] + buoc), somHon: () => sua(c, 1, Math.max(-1, s.tu[c][1] - 1)), muonHon: () => sua(c, 1, s.tu[c][1] + 1), layRa: () => { const x = { ...s.tu }; delete x[c]; this.setState({ tu: x, chon: null }); } } : {},
+tranh: Object.keys(TENNHOM).map((g) => { const co = s.tranh.includes(g); return { ten: TENNHOM[g], co, nen: co ? '#bb2c46' : '#f4fbfc', chu: co ? '#ffffff' : '#17323b', vien: co ? '#bb2c46' : '#6d96a1', doi: () => this.setState({ tranh: co ? s.tranh.filter((x) => x !== g) : [...s.tranh, g] }) }; }),
+xemMon: !pf, xemViSao: !!pf, nau, thieu, loai, khongNau: !nau.length, coThieu: !!thieu.length, coLoai: !!loai.length, quayLai: () => this.setState({ xem: null }),
+vs: pf ? { nen: pf[0][0] === 'nau_duoc' ? '#ffd94a' : '#fffef8', dau: { nau_duoc: 'Nấu được ', con_thieu: 'Chưa nấu được ', loai: 'Loại ' }[pf[0][0]] + TENMON[s.xem].toLowerCase() + ', vì', ma: ma(pf[0]), buoc: pf[1].map((k, i) => { const xau = k[0][0] === 'thieu' || k[0][0] === 'chan'; return { cau: cau[k[0][0]](...k[0].slice(1)), mau: xau ? '#bb2c46' : '#17323b', dau: xau ? 'M8.5 8.5l9 9M17.5 8.5l-9 9' : 'M7.5 13.5l4 4 7.5-8.5', duoi: i === pf[1].length - 1 ? '8px' : '-2px', con: k[1].filter((x) => x[0][0] !== 'khong_tranh' || s.tranh.length).map((x) => ({ cau: noi[x[0][0]](...x[0].slice(1)), ma: ma(x[0]) })) }; }) } : { buoc: [] },
+ngoai: DO.filter((d) => !s.tu[d[0]]).map((d) => ({ ten: d[1], hinh: HINH[d[0]], bo: () => this.setState({ tu: { ...s.tu, [d[0]]: [d[3], d[4]] }, chon: d[0], roi: d[0] }) })), loiNgoai: items.length === 15 ? 'Mọi thứ đã ở trong tủ.' : 'Còn để ngoài. Bấm để bỏ vào tủ.',
+lopTu: 'tu' + (s.cua ? ' an' : ''), lopCua: 'cua' + (s.cua ? '' : ' an'), dongMo: () => this.setState({ cua: !s.cua, xem: null }), chuCua: s.cua ? 'Mở cửa, xem trong tủ' : 'Đóng cửa, xem ' + nau.length + ' món nấu được'
+};
+}
+}
+
+const tpl=document.getElementById('mau').content,app=document.getElementById('app'),c=new Component({});
+const get=(s,p)=>p.trim().split('.').reduce((o,k)=>o?.[k],s),H=/\{\{([^}]+)\}\}/g;
+function kids(src,out,s){for(const n of src.childNodes)one(n,out,s)}
+function one(n,out,s){
+ if(n.nodeType===3){out.append(n.data.replace(H,(m,p)=>get(s,p)??''));return}if(n.nodeType!==1)return;
+ const t=n.localName,f=n.getAttribute&&n.getAttribute('data-for');
+ if(t==='sc-for'||f){const l=(f||n.getAttribute('list')).replace(/[{}]/g,''),a=n.getAttribute('as');for(const x of get(s,l)||[])kids(f?n.content:n,out,{...s,[a]:x});return}
+ if(t==='sc-if'){if(get(s,n.getAttribute('value').replace(/[{}]/g,'')))kids(n,out,s);return}
+ const e=document.createElementNS(n.namespaceURI,n.localName);e._on={};
+ for(const a of n.attributes){if(a.name.startsWith('on')){e._on[a.name]=get(s,a.value.replace(/[{}]/g,''));continue}
+  a.namespaceURI?e.setAttributeNS(a.namespaceURI,a.name,a.value):e.setAttribute(a.name,a.value.replace(H,(m,p)=>get(s,p)??''))}
+ kids(n,e,s);out.append(e)}
+function hook(e){for(const k in e._on||{})e[k]=ev=>e._on[k]?.(ev)}
+function sync(o,n){const A=[...o.childNodes],B=[...n.childNodes];
+ B.forEach((b,i)=>{const a=A[i];if(!a){o.append(b);wire(b);return}
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);wire(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  if(a.localName==='input'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value');
+  a._on=b._on;hook(a);sync(a,b)});A.slice(B.length).forEach(a=>a.remove())}
+function wire(e){if(e.nodeType!==1)return;hook(e);if(e.localName==='input')e.value=e.getAttribute('value');for(const k of e.children)wire(k)}
+function draw(){const d=document.createElement('div');kids(tpl,d,c.renderVals());sync(app,d)}
+draw();c.componentDidMount?.();
+</script>
+</body>
+</html>
