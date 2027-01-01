@@ -95,7 +95,7 @@ site("arts","Arts & Entertainment","Phòng Tranh Tối","Đi trong phòng tranh 
  "Bảo tàng sau giờ đóng cửa","Hành lang ngang vô tận, mỗi lúc một tranh","Đi tới, đi lui","Cormorant Garamond","#14110f #efe6d8 #8c6a3f #d9c48f","Ánh đèn có quầng mềm, bước đi có nhịp",
  [["Google Arts & Culture","phóng tới nét cọ"],["Rijksmuseum","tranh là nhân vật chính"]],"The Met Open Access (CC0)",
  "Shader, toán vector, quản lý bộ nhớ GPU","Không làm lưới ảnh kiểu Pinterest, không theo dõi thư viện cá nhân",
- "Một bức tranh và một đèn pin viết bằng shader")
+ "Một bức tranh tải theo ô, một đèn pin viết bằng shader, 11 chỗ có lời kể")
 
 site("reference","Reference Materials","Từ Điển Một Hơi","Gõ tới đâu ra tới đó, kể cả khi mất mạng.",3,2,"Hệ thống",
  "Rust","Web Components (Lit)","Rust dựng chỉ mục FST trong CI và tra cứu bằng WASM","wasm+ci",
