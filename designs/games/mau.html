@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kỳ Đài (mẫu thiết kế)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Podkova:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#7a2e1d}a:hover{color:#2a1a10}
+.kd button{font-family:inherit;color:inherit;cursor:pointer}
+.kd :focus-visible{outline:4px solid #2a1a10;outline-offset:3px}
+.kd .chia{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,38%);min-height:100vh}
+.kd .o{position:relative;aspect-ratio:1;background:none;border:0;padding:0;border-radius:50%}
+.kd .o svg{position:absolute;inset:7%;width:86%;height:86%;overflow:visible}
+.kd .trong:hover{background:rgba(42,26,16,.12)}
+@keyframes dat{0%{transform:translateY(-46px) scale(1.28);opacity:0}62%{transform:translateY(0) scale(.965);opacity:1}100%{transform:none}}
+.kd .quan{animation:dat .26s cubic-bezier(.5,0,.9,.6);transform-origin:50% 50%}
+@keyframes moc{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.kd .cay{animation:moc .6s ease-out}
+@media (max-width:980px){.kd .chia{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.kd .quan,.kd .cay{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="mau">
+<div class="kd" style="font-family: 'Podkova', Georgia, serif; font-size: 18px; line-height: 1.4; color: #2a1a10; background: #c99a62">
+<div class="chia">
+<main style="position: relative; overflow: hidden; display: flex; flex-direction: column; padding: clamp(16px, 2.6vw, 32px) clamp(16px, 3vw, 44px)">
+<svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs>
+<filter id="van" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0035 .085" numOctaves="4" seed="11"></feTurbulence><feColorMatrix values="0 0 0 0 .27  0 0 0 0 .13  0 0 0 0 .05  0 2.6 0 0 -1.05"></feColorMatrix></filter>
+<filter id="tho" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .5" numOctaves="2" seed="4"></feTurbulence><feColorMatrix values="0 0 0 0 1  0 0 0 0 .87  0 0 0 0 .66  0 0 1.6 0 -.72"></feColorMatrix></filter>
+</defs>
+<rect width="900" height="900" fill="#c99a62"></rect>
+<rect width="900" height="900" filter="url(#van)" opacity=".5"></rect>
+<rect width="900" height="900" filter="url(#tho)" opacity=".42"></rect>
+<path d="M0 226H900M0 452H900M0 678H900" stroke="#2a1a10" stroke-opacity=".62" stroke-width="3"></path>
+<path d="M0 229H900M0 455H900M0 681H900" stroke="#f4e3c1" stroke-opacity=".4" stroke-width="2"></path>
+</svg>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 28px">
+<h1 style="margin: 0; font-weight: 800; font-size: 30px; line-height: 1.1">Kỳ Đài</h1>
+<p role="status" style="margin: 0; font-weight: 600; font-size: clamp(20px, 2vw, 26px); line-height: 1.25">{{ loi }}</p>
+</div>
+<div style="position: relative; flex: 1; display: grid; place-items: center; padding: 14px 0">
+<div style="position: relative; width: min(100%, 72vh, 680px); min-width: 280px">
+<svg viewBox="0 0 600 600" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<path d="M202 12V588M402 12V588M12 202H588M12 402H588" stroke="#f4e3c1" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"></path>
+<path d="M200 10V586M400 10V586M10 200H586M10 400H586" stroke="#2a1a10" stroke-width="8" stroke-linecap="round"></path>
+</svg>
+<div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<sc-for list="{{ o }}" as="c"><button class="{{ c.lop }}" onClick="{{ c.di }}" aria-label="{{ c.ten }}">
+<sc-if value="{{ c.coQuan }}"><svg class="quan" viewBox="0 0 200 200" aria-hidden="true">
+<ellipse cx="106" cy="118" rx="93" ry="88" fill="#2a1a10" fill-opacity=".42"></ellipse>
+<circle cx="100" cy="106" r="92" fill="#5b3318"></circle>
+<circle cx="100" cy="98" r="92" fill="#a9713c"></circle>
+<circle cx="100" cy="97" r="86" fill="#f0d5a4"></circle>
+<path d="M28 74C70 62 130 66 174 80M18 104C66 92 138 96 183 110M32 140C80 128 128 130 170 142" fill="none" stroke="#a9713c" stroke-opacity=".34" stroke-width="3"></path>
+<circle cx="100" cy="97" r="70" fill="none" stroke="{{ c.mau }}" stroke-width="{{ c.vong }}"></circle>
+<path d="{{ c.hinh }}" fill="none" stroke="#fff6e0" stroke-width="17" stroke-linecap="round" transform="translate(1.5 2.5)"></path>
+<path d="{{ c.hinh }}" fill="none" stroke="{{ c.mau }}" stroke-width="16" stroke-linecap="round"></path>
+</svg></sc-if>
+<sc-if value="{{ c.coMa }}"><svg viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="74" fill="#f4e3c1" fill-opacity=".82" stroke="{{ c.mauMa }}" stroke-width="6" stroke-dasharray="15 11"></circle>
+<text x="100" y="128" text-anchor="middle" font-family="'Podkova', serif" font-weight="700" font-size="84" fill="{{ c.mauMa }}">{{ c.so }}</text>
+</svg></sc-if>
+</button></sc-for>
+</div></div></div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px 30px; align-items: center; justify-content: space-between">
+<div role="group" aria-label="Máy nhìn trước bao xa" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<div style="display: flex; gap: 6px"><sc-for list="{{ muc }}" as="m"><button onClick="{{ m.chon }}" aria-pressed="{{ m.dang }}" aria-label="Mức {{ m.n }}" style="width: 46px; height: 46px; border-radius: 50%; border: 3px solid #2a1a10; background: {{ m.nen }}; color: {{ m.chu }}; font-weight: 700; font-size: 21px; line-height: 1; padding: 0">{{ m.n }}</button></sc-for></div>
+<span style="font-weight: 600">{{ tenMuc }}</span>
+</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{ lui }}" style="font-weight: 600; font-size: 18px; min-height: 48px; padding: 0 18px; background: #f4e3c1; border: 3px solid #2a1a10; border-radius: 6px">Đi lại</button>
+<button onClick="{{ moi }}" style="font-weight: 600; font-size: 18px; min-height: 48px; padding: 0 18px; background: #2a1a10; color: #f4e3c1; border: 3px solid #2a1a10; border-radius: 6px">Ván mới</button>
+</div></div>
+</main>
+<aside aria-label="Cây suy nghĩ của máy" style="background: #f4e3c1; display: flex; flex-direction: column; padding: clamp(16px, 2.6vw, 32px) clamp(14px, 1.8vw, 26px) 20px; box-shadow: -8px 0 0 #2a1a10">
+<h2 style="margin: 0; font-weight: 800; font-size: 30px; line-height: 1.1">{{ dau }}</h2>
+<p style="margin: 8px 0 6px">{{ dem }}</p>
+<svg class="cay" viewBox="0 0 480 640" tabindex="0" role="application" aria-label="Cây suy nghĩ. Mũi tên phải đi sâu vào nhánh, trái lùi lại, lên xuống sang nhánh bên cạnh." onClick="{{ bam }}" onKeyDown="{{ phim }}" style="display: block; width: 100%; flex: 1; min-height: 430px; cursor: pointer">
+<sc-for list="{{ canh }}" as="e"><path d="{{ e.d }}" fill="none" stroke="{{ e.mau }}" stroke-width="{{ e.day }}" stroke-linecap="{{ e.dau }}"></path></sc-for>
+<sc-for list="{{ sang }}" as="e"><path d="{{ e.d }}" fill="none" stroke="#7a2e1d" stroke-width="{{ e.day }}" stroke-linecap="round"></path></sc-for>
+<sc-for list="{{ cat }}" as="e"><g><ellipse cx="{{ e.x }}" cy="{{ e.y }}" rx="{{ e.rx }}" ry="{{ e.ry }}" fill="#c99a62" stroke="#2a1a10" stroke-width="{{ e.net }}"></ellipse></g></sc-for>
+<sc-for list="{{ la }}" as="e"><circle cx="{{ e.x }}" cy="{{ e.y }}" r="{{ e.r }}" fill="{{ e.nen }}" stroke="{{ e.vien }}" stroke-width="2"></circle></sc-for>
+<sc-for list="{{ banNho }}" as="e"><g transform="{{ e.cho }}"><rect x="-15" y="-15" width="30" height="30" rx="3" fill="{{ e.nen }}" stroke="#2a1a10" stroke-width="2"></rect><path d="M-5 -13V13M5 -13V13M-13 -5H13M-13 5H13" stroke="#2a1a10" stroke-opacity=".38" stroke-width="1"></path><circle cx="{{ e.cx }}" cy="{{ e.cy }}" r="4.6" fill="#2a1a10"></circle></g></sc-for>
+<circle cx="{{ tro.x }}" cy="{{ tro.y }}" r="10" fill="none" stroke="#7a2e1d" stroke-width="3.5"></circle>
+</svg>
+<p aria-live="polite" style="margin: 8px 0 12px; min-height: 4.2em; font-size: 19px; font-weight: 500">{{ giai }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 16px; align-items: center">
+<span style="display: flex; gap: 7px; align-items: center"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#2a1a10"></circle></svg>máy thắng</span>
+<span style="display: flex; gap: 7px; align-items: center"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#d8452a"></circle></svg>bạn thắng</span>
+<span style="display: flex; gap: 7px; align-items: center"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#f4e3c1" stroke="#2a1a10" stroke-width="2"></circle></svg>hòa</span>
+<span style="display: flex; gap: 7px; align-items: center"><svg width="16" height="16" aria-hidden="true"><ellipse cx="8" cy="8" rx="4" ry="6.5" fill="#c99a62" stroke="#2a1a10" stroke-width="1.6"></ellipse></svg>cắt bỏ</span>
+</div>
+</aside>
+</div>
+</div>
+</template>
+<script>
+// Bộ chạy mẫu tối giản: chỉ để mở file này một mình. Không dùng lại trong sản phẩm thật.
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){Object.assign(this.state,s);draw()}}
+const HANG = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [1, 4, 7], [2, 5, 8], [3, 6, 9], [1, 5, 9], [3, 5, 7]], TT = [5, 1, 3, 7, 9, 2, 4, 6, 8], SAU = [0, 1, 2, 3, 5, 9];
+const TEN = ['', 'góc trên trái', 'giữa trên', 'góc trên phải', 'giữa trái', 'chính giữa', 'giữa phải', 'góc dưới trái', 'giữa dưới', 'góc dưới phải'];
+const ban = (m) => { const b = Array(10).fill(''); m.forEach((c, i) => b[c] = 'XO'[i % 2]); return b; };
+const thang = (b) => { for (const l of HANG) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return b[l[0]]; return ''; };
+function nghi(m, sau) {
+const b = ban(m), ta = 'XO'[m.length % 2], no = ta === 'X' ? 'O' : 'X', N = [];
+const di = (cha, nuoc, t, al, be) => {
+const n = { id: N.length, cha, nuoc, t, loai: 'INNER', diem: null, con: [] }; N.push(n); if (cha >= 0) N[cha].con.push(n.id);
+const w = thang(b); if (w) { n.loai = 'WIN'; return n.diem = (100 - t) * (w === ta ? 1 : -1); }
+const r = TT.filter((c) => !b[c]); if (!r.length) { n.loai = 'DRAW'; return n.diem = 0; }
+if (t === sau) { n.loai = 'LIMIT'; let s = 0; for (const l of HANG) { const v = l.map((c) => b[c]), a = v.includes(ta), k = v.includes(no); if (a && !k) s++; if (k && !a) s--; } return n.diem = s; }
+const mx = t % 2 === 0, a0 = al, b0 = be; let best = mx ? -1000 : 1000;
+for (let i = 0; i < r.length; i++) {
+b[r[i]] = mx ? ta : no; const s = di(n.id, r[i], t + 1, al, be); b[r[i]] = '';
+if (mx ? s > best : s < best) best = s; if (mx) al = Math.max(al, best); else be = Math.min(be, best);
+if (al >= be) { r.slice(i + 1).forEach((c) => { const k = { id: N.length, cha: n.id, nuoc: c, t: t + 1, loai: 'CUT', diem: null, con: [], al, be }; N.push(k); n.con.push(k.id); }); break; }
+}
+n.chac = best <= a0 ? 'UPPER' : best >= b0 ? 'LOWER' : 'EXACT'; return n.diem = best;
+};
+di(-1, 0, 0, -1000, 1000); return N;
+}
+function dayDu(m, sau) { const b = ban(m); const f = (i, d) => { if (!d || thang(b)) return 1; let t = 1; for (let c = 1; c < 10; c++) if (!b[c]) { b[c] = 'XO'[i % 2]; t += f(i + 1, d - 1); b[c] = ''; } return t; }; return f(m.length, sau); }
+const totNhat = (N) => { let k = null; for (const i of N[0].con) if (!k || N[i].diem > k.diem) k = N[i]; return k; };
+const ketQua = (d) => d > 50 ? 'máy thắng' : d < -50 ? 'bạn thắng' : d === 0 ? 'hòa' : d > 0 ? 'máy có lợi hơn' : 'bạn có lợi hơn';
+// Xếp cây: mỗi lá một hàng, lá bị cắt chiếm ít chỗ hơn. Cây quá lớn thì chỉ vẽ tới tầng còn đọc được.
+function xep(N) {
+let tang = 9; while (tang > 2 && N.filter((n) => n.t <= tang).length > 230) tang--;
+const sau = Math.min(tang, Math.max(...N.map((n) => n.t))); let y = 0;
+const X = (t) => 16 + Math.pow(t / sau, .9) * 446;
+const dem = (n) => n.size = 1 + n.con.reduce((s, i) => s + dem(N[i]), 0); dem(N[0]);
+const d = (n) => { n.x = X(n.t) - (n.loai === 'CUT' ? 446 / sau * .5 : 0); if (!n.con.length || n.t >= tang) { const h = n.loai === 'CUT' ? .7 : 1; y += h / 2; n.y = y; y += h / 2; n.an = n.con.length ? n.size : 0; } else { n.con.forEach((i, k) => { if (n.t === 0 && k) y += .9; d(N[i]); }); const c = n.con.filter((i) => N[i].loai !== 'CUT').map((i) => N[i].y); n.y = (c[0] + c[c.length - 1]) / 2; } };
+d(N[0]); const k = 612 / y; N.forEach((n) => { if (n.t <= tang) n.y = 14 + n.y * k; }); return { N, tang, buoc: k };
+}
+const duong = (a, b) => { const m = (b.x - a.x) * .55; return 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'C' + (a.x + m).toFixed(1) + ' ' + a.y.toFixed(1) + ' ' + (b.x - m).toFixed(1) + ' ' + b.y.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1); };
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { m: [1, 5, 2, 3], muc: 5, cay: this.lam([1, 5, 2], 5), chon: null, cho: false }; }
+lam(m, muc) { const c = xep(nghi(m, SAU[muc])); return { ...c, goc: m, du: dayDu(m, SAU[muc]) }; }
+componentWillUnmount() { clearTimeout(this.hen); }
+danh(c) {
+const s = this.state; if (s.cho) return; const b = ban(s.m); if (b[c] || thang(b) || s.m.length === 9) return;
+const m = [...s.m, c]; if (thang(ban(m)) || m.length === 9) { this.setState({ m, chon: null }); return; }
+const cay = this.lam(m, s.muc); this.setState({ m, cay, chon: null, cho: true });
+this.hen = setTimeout(() => this.setState({ m: [...m, totNhat(cay.N).nuoc], cho: false }), 750);
+}
+chonGan(e) {
+const r = e.currentTarget.getBoundingClientRect(), k = Math.min(r.width / 480, r.height / 640), x = (e.clientX - r.left - (r.width - 480 * k) / 2) / k, y = (e.clientY - r.top - (r.height - 640 * k) / 2) / k; let g = null, kc = 1e9;
+for (const n of this.state.cay.N) if (n.t && n.t <= this.state.cay.tang) { const d = Math.hypot(n.x - x, (n.y - y) * 1.6); if (d < kc) { kc = d; g = n; } } if (g) this.setState({ chon: g.id });
+}
+phim(e) {
+const { N, tang } = this.state.cay, n = N[this.state.chon ?? totNhat(N).id], anh = N[n.cha]?.con || [], i = anh.indexOf(n.id); let k;
+if (e.key === 'ArrowRight' && n.t < tang) k = n.con[0]; else if (e.key === 'ArrowLeft' && n.t > 1) k = n.cha; else if (e.key === 'ArrowDown') k = anh[i + 1]; else if (e.key === 'ArrowUp') k = anh[i - 1]; else return;
+e.preventDefault(); if (k !== undefined) this.setState({ chon: k });
+}
+renderVals() {
+const s = this.state, { N, tang, goc, du, buoc } = s.cay, b = ban(s.m), w = thang(b), het = w || s.m.length === 9, tot = totNhat(N), n = N[s.chon ?? tot.id], xem = s.chon !== null;
+const line = []; for (let k = n; k.cha >= 0; k = N[k.cha]) line.unshift(k);
+const bg = ban(goc), tl = new Set(line.map((k) => k.id)), ma = {}; if (xem && !s.cho) line.forEach((k, i) => ma[k.nuoc] = { so: i + 1, mau: i % 2 ? '#7a2e1d' : '#2a1a10' });
+const hien = xem && !s.cho ? bg : b, xet = N.filter((k) => k.loai !== 'CUT').length, so = (x) => x.toLocaleString('vi-VN');
+const ve = N.filter((k) => k.t && k.t <= tang), day = (k) => Math.max(1.3, Math.min(k.t === 1 ? 9 : k.t === tang ? buoc * .62 : 7, Math.sqrt(k.size) * 1.15)), cha = N[n.cha];
+let giai;
+const A = TEN[line[0].nuoc];
+if (!xem) giai = 'Máy chọn ' + A + ': ' + (tot.diem === 0 ? 'hai bên đi đúng thì hòa' : ketQua(tot.diem)) + '. Bấm vào một nhánh để đi thử trên bàn.';
+else if (n.loai === 'CUT') giai = cha.t % 2 ? 'Cắt ở đây. Bạn đã có nước kéo nhánh này xuống: ' + ketQua(cha.diem) + '. Máy cầm chắc một nước khác không kém hơn, nên khỏi xem ' + TEN[n.nuoc] + '.' : 'Cắt ở đây. Máy đã có nước dẫn tới ' + ketQua(cha.diem) + ', nên bạn sẽ không bao giờ để ván cờ đi vào nhánh này. Khỏi xem ' + TEN[n.nuoc] + '.';
+else if (n.loai === 'INNER') giai = (n.chac === 'UPPER' ? 'Máy chưa biết chắc nhánh này, chỉ biết nó không hơn: ' : n.chac === 'LOWER' ? 'Máy chưa biết chắc nhánh này, chỉ biết nó không kém: ' : 'Đi theo số trên bàn, rồi cả hai cùng đi đúng: ') + ketQua(n.diem) + '.' + (n.an ? ' Còn ' + so(n.an - 1) + ' thế cờ phía sau chưa vẽ.' : '');
+else giai = 'Đi theo số trên bàn: ' + ketQua(n.diem) + (n.loai === 'LIMIT' ? '. Máy dừng nhìn ở đây và chỉ ước lượng.' : ' sau ' + n.t + ' nước.');
+return {
+loi: w === 'X' ? 'Bạn thắng rồi!' : w === 'O' ? 'Máy thắng ván này.' : het ? 'Hòa.' : s.cho ? 'Máy đang nghĩ...' : xem ? 'Đang đi thử trong đầu máy' : s.m.length ? 'Tới lượt bạn' : 'Mời bạn đi trước',
+o: Array.from({ length: 9 }, (_, i) => { const c = i + 1, q = hien[c], g = !q && ma[c]; return { coQuan: !!q, coMa: !!g, so: g ? g.so : '', mauMa: g ? g.mau : '', lop: 'o' + (q || het ? '' : ' trong'), mau: q === 'X' ? '#9c2f1b' : '#2a1a10', vong: w && HANG.some((l) => l.includes(c) && l.every((k) => b[k] === w)) ? 11 : 4, hinh: q === 'X' ? 'M72 69L128 125M128 69L72 125' : 'M100 61A36 36 0 1 1 99.9 61Z', ten: TEN[c] + (q === 'X' ? ', quân của bạn' : q === 'O' ? ', quân của máy' : ', ô trống'), di: () => xem ? this.setState({ chon: null }) : this.danh(c) }; }),
+muc: [1, 2, 3, 4, 5].map((k) => ({ n: k, dang: k === s.muc, nen: k === s.muc ? '#2a1a10' : '#f4e3c1', chu: k === s.muc ? '#f4e3c1' : '#2a1a10', chon: () => { if (!s.cho) this.setState({ muc: k, cay: this.lam(goc, k), chon: null }); } })),
+tenMuc: 'Máy nhìn trước ' + ['', '1 nước', '2 nước', '3 nước', '5 nước', 'tới hết ván'][s.muc],
+lui: () => { clearTimeout(this.hen); const m = s.m.slice(0, Math.max(0, s.m.length - (s.cho || s.m.length % 2 ? 1 : 2))); this.setState({ m, chon: null, cho: false, ...(m.length > 1 ? { cay: this.lam(m.slice(0, -1), s.muc) } : {}) }); },
+moi: () => { clearTimeout(this.hen); this.setState({ m: [], chon: null, cho: false }); },
+dau: s.cho ? 'Máy đang nghĩ' : 'Máy đã nghĩ gì', dem: 'Xét ' + so(xet) + ' thế cờ và cắt bỏ ' + so(N.length - xet) + ' nhánh. Nếu không cắt thì phải xét ' + so(du) + '.',
+canh: ve.map((k) => ({ d: duong(N[k.cha], k), mau: k.loai === 'CUT' ? '#b08a5c' : '#6e4a2c', day: k.loai === 'CUT' ? Math.min(3.4, buoc * .5) : day(k), dau: k.loai === 'CUT' ? 'butt' : 'round' })),
+sang: line.filter((k) => k.t <= tang).map((k) => ({ d: duong(N[k.cha], k), day: Math.max(4, day(k)) })),
+cat: ve.filter((k) => k.loai === 'CUT').map((k) => ({ x: k.x.toFixed(1), y: k.y.toFixed(1), rx: Math.min(3.4, buoc * .32).toFixed(1), ry: Math.min(5.6, buoc * .46).toFixed(1), net: Math.min(1.5, buoc * .2).toFixed(1) })),
+la: ve.filter((k) => k.loai !== 'CUT' && (!k.con.length || k.t === tang)).map((k) => ({ x: k.x.toFixed(1), y: k.y.toFixed(1), r: Math.max(1.8, Math.min(6, buoc * .4)).toFixed(1), nen: k.an ? '#c99a62' : k.diem > 0 ? '#2a1a10' : k.diem < 0 ? '#d8452a' : '#f4e3c1', vien: k.diem < 0 && !k.an ? '#d8452a' : '#2a1a10' })),
+banNho: N[0].con.map((i) => N[i]).map((k) => ({ cho: 'translate(' + k.x.toFixed(1) + ' ' + k.y.toFixed(1) + ')', cx: ((k.nuoc - 1) % 3 - 1) * 9.6, cy: (Math.floor((k.nuoc - 1) / 3) - 1) * 9.6, nen: tl.has(k.id) ? '#c99a62' : '#fffaf0' })),
+tro: n.t > 1 ? n : { x: -40, y: -40 }, giai, bam: (e) => this.chonGan(e), phim: (e) => this.phim(e)
+};
+}
+}
+
+const tpl=document.getElementById('mau').content,app=document.getElementById('app'),c=new Component({});
+const get=(s,p)=>p.trim().split('.').reduce((o,k)=>o?.[k],s),H=/\{\{([^}]+)\}\}/g;
+function kids(src,out,s){for(const n of src.childNodes)one(n,out,s)}
+function one(n,out,s){
+ if(n.nodeType===3){out.append(n.data.replace(H,(m,p)=>get(s,p)??''));return}if(n.nodeType!==1)return;
+ const t=n.localName,f=n.getAttribute&&n.getAttribute('data-for');
+ if(t==='sc-for'||f){const l=(f||n.getAttribute('list')).replace(/[{}]/g,''),a=n.getAttribute('as');for(const x of get(s,l)||[])kids(f?n.content:n,out,{...s,[a]:x});return}
+ if(t==='sc-if'){if(get(s,n.getAttribute('value').replace(/[{}]/g,'')))kids(n,out,s);return}
+ const e=document.createElementNS(n.namespaceURI,n.localName);e._on={};
+ for(const a of n.attributes){if(a.name.startsWith('on')){e._on[a.name]=get(s,a.value.replace(/[{}]/g,''));continue}
+  a.namespaceURI?e.setAttributeNS(a.namespaceURI,a.name,a.value):e.setAttribute(a.name,a.value.replace(H,(m,p)=>get(s,p)??''))}
+ kids(n,e,s);out.append(e)}
+function hook(e){for(const k in e._on||{})e[k]=ev=>e._on[k]?.(ev)}
+function sync(o,n){const A=[...o.childNodes],B=[...n.childNodes];
+ B.forEach((b,i)=>{const a=A[i];if(!a){o.append(b);wire(b);return}
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);wire(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  if(a.localName==='input'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value');
+  a._on=b._on;hook(a);sync(a,b)});A.slice(B.length).forEach(a=>a.remove())}
+function wire(e){if(e.nodeType!==1)return;hook(e);if(e.localName==='input')e.value=e.getAttribute('value');for(const k of e.children)wire(k)}
+function draw(){const d=document.createElement('div');kids(tpl,d,c.renderVals());sync(app,d)}
+draw();c.componentDidMount?.();
+</script>
+</body>
+</html>
