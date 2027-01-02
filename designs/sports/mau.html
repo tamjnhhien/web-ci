@@ -27,7 +27,7 @@ a{color:#f7d038}a:hover{color:#f5f7f2}
 .pt .moc input::-moz-range-track{height:4px;background:#f5f7f2}
 .pt .moc input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:34px;margin-top:-15px;background:#f5f7f2;border:0;border-radius:0}
 .pt .moc input::-moz-range-thumb{width:12px;height:34px;background:#f5f7f2;border:0;border-radius:0}
-.pt .moc span{position:absolute;top:34px;transform:translateX(-50%);font-size:16px;white-space:nowrap}
+.pt .moc .nh{position:absolute;top:34px;transform:translateX(-50%);font-size:16px;white-space:nowrap}
 .pt .moc i{position:absolute;top:8px;width:4px;height:20px;margin-left:-2px;background:#f7d038;pointer-events:none}
 .pt .moc b{position:absolute;top:0;width:2px;height:36px;background:#f5f7f2;pointer-events:none}
 .pt .loi{display:flex;justify-content:space-between;gap:12px 36px;align-items:end;flex-wrap:wrap}
@@ -43,7 +43,7 @@ a{color:#f7d038}a:hover{color:#f5f7f2}
 .pt .bang p{max-width:36em;margin:0 0 16px;text-wrap:pretty}
 .pt .hai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px 70px;align-items:start;margin:0 0 54px}
 .pt .hang{display:grid;grid-template-columns:118px 1fr 92px;gap:12px;align-items:center;height:42px}
-.pt .hang span:last-child{text-align:right;font-size:17px}
+.pt .hang>span:last-child{text-align:right;font-size:17px}
 .pt .vach{position:relative;height:100%;border-left:2px solid #f5f7f2}
 .pt .vach i,.pt .vach b,.pt .vach u{position:absolute;top:50%}
 .pt .vach u{height:2px;margin-top:-1px;background:#f5f7f2}
@@ -74,7 +74,7 @@ a{color:#f7d038}a:hover{color:#f5f7f2}
 <header><h1>Phòng Phân Tích</h1><p>Chung kết World Cup 2018, Pháp gặp Croatia</p></header>
 <div id="san" data-giu="1"></div>
 <div class="duoi">
-<div class="gio"><button onClick="{{ phat }}">{{ chuPhat }}</button><div class="moc"><input type="range" min="0" max="{{ het }}" step="0.1" value="{{ t }}" onInput="{{ keoGio }}" aria-label="Phút trận đấu" aria-valuetext="{{ phutDoc }}"><b style="left: {{ giua }}"></b><sc-for list="{{ ban }}" as="b"><i style="left: {{ b }}"></i></sc-for><sc-for list="{{ vach }}" as="v"><span style="left: {{ v.l }}">{{ v.c }}</span></sc-for></div></div>
+<div class="gio"><button onClick="{{ phat }}">{{ chuPhat }}</button><div class="moc"><input type="range" min="0" max="{{ het }}" step="0.1" value="{{ t }}" onInput="{{ keoGio }}" aria-label="Phút trận đấu" aria-valuetext="{{ phutDoc }}"><b style="left: {{ giua }}"></b><sc-for list="{{ ban }}" as="b"><i style="left: {{ b }}"></i></sc-for><sc-for list="{{ vach }}" as="v"><span class="nh" style="left: {{ v.l }}">{{ v.c }}</span></sc-for></div></div>
 <div class="loi"><p aria-live="polite"><strong>{{ cau }}</strong>{{ phu }}</p>
 <div class="nut" role="group" aria-label="Kiểu dứt điểm"><button aria-pressed="{{ laChan }}" onClick="{{ chan }}">Bằng chân</button><button aria-pressed="{{ laDau }}" onClick="{{ dau }}">Bằng đầu</button><button aria-pressed="{{ laPhan }}" onClick="{{ phan }}">Phản công</button></div></div>
 </div>
