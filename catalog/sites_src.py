@@ -132,9 +132,9 @@ site("sports","Sports","Phòng Phân Tích","Xem lại trận bóng như trợ l
  ["Bản đồ cú sút","Mạng chuyền bóng","Dòng thời gian thế trận","Đoán trận sau"],
  "Kéo vị trí cú sút trên sân, xác suất thành bàn đổi ngay","Đặt bóng lên sân",
  "Bảng chiến thuật trong phòng thay đồ","Sân bóng nằm ngang làm nền, chú thích viết lên sân","Kéo mốc phút trận đấu","Oswald","#1e6b3a #f5f7f2 #f7d038 #0c2e1a","Đường chuyền vẽ như phấn",
- [["StatsBomb","bản đồ cú sút"],["Sofascore","dòng thời gian trận"]],"StatsBomb Open Data (xem điều khoản trước khi dùng)",
+ [["StatsBomb","bản đồ cú sút"],["Sofascore","dòng thời gian trận"]],"Wyscout, Pappalardo và cộng sự 2019, CC BY 4.0. Không dùng StatsBomb vì họ cấm phát lại dữ liệu",
  "Multiple dispatch, DataFrames.jl, kiểm định mô hình","Không làm bảng tỉ số trực tiếp, không tỉ lệ kèo",
- "Một trận, vẽ mọi cú sút theo khoảng cách và góc")
+ "Kéo bóng xem xác suất thành bàn, xem lại chung kết World Cup 2018, và kiểm mô hình trên những trận nó chưa từng thấy")
 
 site("law","Law and Government","Bản Sửa Đổi","So hai phiên bản luật như so code, biết điều nào vừa đổi nghĩa.",3,3,"Thuật toán",
  "F#","Elmish (Fable)","Parser F# biên dịch sang JavaScript bằng Fable","wasm",

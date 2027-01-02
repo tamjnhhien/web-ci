@@ -677,10 +677,10 @@
     "dòng thời gian trận"
    ]
   ],
-  "data": "StatsBomb Open Data (xem điều khoản trước khi dùng)",
+  "data": "Wyscout, Pappalardo và cộng sự 2019, CC BY 4.0. Không dùng StatsBomb vì họ cấm phát lại dữ liệu",
   "learn": "Multiple dispatch, DataFrames.jl, kiểm định mô hình",
   "ban": "Không làm bảng tỉ số trực tiếp, không tỉ lệ kèo",
-  "slice": "Một trận, vẽ mọi cú sút theo khoảng cách và góc"
+  "slice": "Kéo bóng xem xác suất thành bàn, xem lại chung kết World Cup 2018, và kiểm mô hình trên những trận nó chưa từng thấy"
  },
  {
   "id": "law",
