@@ -1,0 +1,847 @@
+{
+ "id": 2058017,
+ "name": "Chung kết World Cup 2018",
+ "date": "2018-07-15",
+ "home": "FRA",
+ "away": "CRO",
+ "score": [
+  4,
+  2
+ ],
+ "half1": 48.4,
+ "half2": 50.0,
+ "events": [
+  {
+   "id": 0,
+   "minute": 17.98,
+   "half": 1,
+   "team": "CRO",
+   "player": "M. Mandžukić",
+   "kind": "OWN_GOAL",
+   "x": 11,
+   "y": 61,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": false,
+   "passes": []
+  },
+  {
+   "id": 1,
+   "minute": 20.91,
+   "half": 1,
+   "team": "CRO",
+   "player": "D. Vida",
+   "kind": "OPEN",
+   "x": 86,
+   "y": 65,
+   "head": true,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": false,
+   "passes": [
+    [
+     79,
+     91,
+     90,
+     68
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "minute": 23.63,
+   "half": 1,
+   "team": "CRO",
+   "player": "I. Rakitić",
+   "kind": "OPEN",
+   "x": 86,
+   "y": 33,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": false,
+   "passes": [
+    [
+     69,
+     11,
+     100,
+     100
+    ],
+    [
+     69,
+     67,
+     67,
+     39
+    ],
+    [
+     69,
+     61,
+     88,
+     89
+    ],
+    [
+     88,
+     89,
+     86,
+     33
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "minute": 27.93,
+   "half": 1,
+   "team": "CRO",
+   "player": "I. Perišić",
+   "kind": "OPEN",
+   "x": 87,
+   "y": 42,
+   "head": false,
+   "counter": false,
+   "goal": true,
+   "blocked": false,
+   "onTarget": true,
+   "passes": [
+    [
+     66,
+     40,
+     88,
+     57
+    ],
+    [
+     88,
+     57,
+     89,
+     61
+    ],
+    [
+     91,
+     44,
+     87,
+     47
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "minute": 37.98,
+   "half": 1,
+   "team": "FRA",
+   "player": "A. Griezmann",
+   "kind": "PENALTY",
+   "x": 89,
+   "y": 49,
+   "head": false,
+   "counter": false,
+   "goal": true,
+   "blocked": false,
+   "onTarget": true,
+   "passes": []
+  },
+  {
+   "id": 5,
+   "minute": 39.46,
+   "half": 1,
+   "team": "CRO",
+   "player": "A. Rebić",
+   "kind": "OPEN",
+   "x": 90,
+   "y": 51,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": true,
+   "onTarget": false,
+   "passes": [
+    [
+     25,
+     74,
+     30,
+     40
+    ],
+    [
+     30,
+     40,
+     31,
+     12
+    ],
+    [
+     31,
+     12,
+     60,
+     19
+    ],
+    [
+     60,
+     19,
+     69,
+     5
+    ],
+    [
+     69,
+     5,
+     93,
+     11
+    ],
+    [
+     93,
+     11,
+     90,
+     51
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "minute": 42.82,
+   "half": 1,
+   "team": "CRO",
+   "player": "I. Perišić",
+   "kind": "OPEN",
+   "x": 92,
+   "y": 35,
+   "head": true,
+   "counter": false,
+   "goal": false,
+   "blocked": true,
+   "onTarget": false,
+   "passes": [
+    [
+     69,
+     85,
+     90,
+     44
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "minute": 42.87,
+   "half": 1,
+   "team": "CRO",
+   "player": "D. Lovren",
+   "kind": "OPEN",
+   "x": 91,
+   "y": 31,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": true,
+   "onTarget": false,
+   "passes": [
+    [
+     69,
+     85,
+     90,
+     44
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "minute": 45.33,
+   "half": 1,
+   "team": "CRO",
+   "player": "D. Vida",
+   "kind": "OPEN",
+   "x": 93,
+   "y": 48,
+   "head": true,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": false,
+   "passes": [
+    [
+     100,
+     0,
+     92,
+     50
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "minute": 46.17,
+   "half": 2,
+   "team": "FRA",
+   "player": "A. Griezmann",
+   "kind": "OPEN",
+   "x": 76,
+   "y": 61,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": true,
+   "passes": [
+    [
+     32,
+     85,
+     36,
+     96
+    ],
+    [
+     36,
+     96,
+     36,
+     80
+    ],
+    [
+     36,
+     80,
+     41,
+     98
+    ],
+    [
+     41,
+     98,
+     84,
+     72
+    ],
+    [
+     84,
+     72,
+     76,
+     61
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "minute": 47.05,
+   "half": 2,
+   "team": "CRO",
+   "player": "A. Rebić",
+   "kind": "OPEN",
+   "x": 88,
+   "y": 35,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": true,
+   "passes": [
+    [
+     42,
+     89,
+     43,
+     74
+    ],
+    [
+     43,
+     74,
+     37,
+     90
+    ],
+    [
+     37,
+     90,
+     34,
+     54
+    ],
+    [
+     34,
+     54,
+     47,
+     23
+    ],
+    [
+     64,
+     16,
+     68,
+     12
+    ],
+    [
+     73,
+     22,
+     88,
+     35
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "minute": 49.58,
+   "half": 2,
+   "team": "CRO",
+   "player": "Š. Vrsaljko",
+   "kind": "OPEN",
+   "x": 74,
+   "y": 55,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": false,
+   "passes": [
+    [
+     100,
+     100,
+     96,
+     64
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "minute": 51.6,
+   "half": 2,
+   "team": "FRA",
+   "player": "K. Mbappé",
+   "kind": "OPEN",
+   "x": 94,
+   "y": 73,
+   "head": false,
+   "counter": true,
+   "goal": false,
+   "blocked": false,
+   "onTarget": true,
+   "passes": [
+    [
+     34,
+     52,
+     30,
+     67
+    ],
+    [
+     34,
+     81,
+     76,
+     96
+    ]
+   ]
+  },
+  {
+   "id": 13,
+   "minute": 58.54,
+   "half": 2,
+   "team": "FRA",
+   "player": "P. Pogba",
+   "kind": "OPEN",
+   "x": 82,
+   "y": 54,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": true,
+   "onTarget": false,
+   "passes": [
+    [
+     27,
+     8,
+     23,
+     15
+    ],
+    [
+     23,
+     15,
+     38,
+     12
+    ],
+    [
+     38,
+     12,
+     31,
+     27
+    ],
+    [
+     31,
+     27,
+     86,
+     80
+    ],
+    [
+     93,
+     74,
+     88,
+     61
+    ],
+    [
+     88,
+     61,
+     82,
+     54
+    ]
+   ]
+  },
+  {
+   "id": 14,
+   "minute": 58.6,
+   "half": 2,
+   "team": "FRA",
+   "player": "P. Pogba",
+   "kind": "OPEN",
+   "x": 85,
+   "y": 45,
+   "head": false,
+   "counter": false,
+   "goal": true,
+   "blocked": false,
+   "onTarget": true,
+   "passes": [
+    [
+     38,
+     12,
+     31,
+     27
+    ],
+    [
+     31,
+     27,
+     86,
+     80
+    ],
+    [
+     93,
+     74,
+     88,
+     61
+    ],
+    [
+     88,
+     61,
+     82,
+     54
+    ]
+   ]
+  },
+  {
+   "id": 15,
+   "minute": 60.78,
+   "half": 2,
+   "team": "FRA",
+   "player": "O. Giroud",
+   "kind": "OPEN",
+   "x": 91,
+   "y": 32,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": false,
+   "passes": [
+    [
+     47,
+     62,
+     58,
+     22
+    ],
+    [
+     58,
+     22,
+     42,
+     27
+    ],
+    [
+     42,
+     27,
+     58,
+     7
+    ],
+    [
+     58,
+     7,
+     55,
+     29
+    ],
+    [
+     55,
+     29,
+     83,
+     9
+    ],
+    [
+     83,
+     9,
+     94,
+     51
+    ]
+   ]
+  },
+  {
+   "id": 16,
+   "minute": 63.87,
+   "half": 2,
+   "team": "CRO",
+   "player": "A. Rebić",
+   "kind": "OPEN",
+   "x": 77,
+   "y": 25,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": true,
+   "onTarget": false,
+   "passes": [
+    [
+     77,
+     75,
+     73,
+     94
+    ],
+    [
+     73,
+     94,
+     53,
+     75
+    ],
+    [
+     53,
+     75,
+     55,
+     54
+    ],
+    [
+     55,
+     54,
+     62,
+     30
+    ],
+    [
+     62,
+     30,
+     73,
+     4
+    ],
+    [
+     73,
+     4,
+     77,
+     25
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "minute": 64.62,
+   "half": 2,
+   "team": "FRA",
+   "player": "K. Mbappé",
+   "kind": "OPEN",
+   "x": 75,
+   "y": 56,
+   "head": false,
+   "counter": false,
+   "goal": true,
+   "blocked": false,
+   "onTarget": true,
+   "passes": [
+    [
+     63,
+     17,
+     69,
+     9
+    ],
+    [
+     69,
+     9,
+     43,
+     12
+    ],
+    [
+     43,
+     12,
+     41,
+     27
+    ],
+    [
+     41,
+     27,
+     43,
+     21
+    ],
+    [
+     43,
+     21,
+     55,
+     10
+    ],
+    [
+     78,
+     13,
+     75,
+     56
+    ]
+   ]
+  },
+  {
+   "id": 18,
+   "minute": 68.15,
+   "half": 2,
+   "team": "CRO",
+   "player": "M. Mandžukić",
+   "kind": "OPEN",
+   "x": 92,
+   "y": 53,
+   "head": false,
+   "counter": false,
+   "goal": true,
+   "blocked": false,
+   "onTarget": true,
+   "passes": []
+  },
+  {
+   "id": 19,
+   "minute": 75.04,
+   "half": 2,
+   "team": "CRO",
+   "player": "Š. Vrsaljko",
+   "kind": "OPEN",
+   "x": 65,
+   "y": 61,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": false,
+   "passes": [
+    [
+     61,
+     23,
+     70,
+     8
+    ],
+    [
+     70,
+     8,
+     57,
+     20
+    ],
+    [
+     57,
+     20,
+     65,
+     61
+    ]
+   ]
+  },
+  {
+   "id": 20,
+   "minute": 77.23,
+   "half": 2,
+   "team": "CRO",
+   "player": "I. Rakitić",
+   "kind": "OPEN",
+   "x": 81,
+   "y": 33,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": true,
+   "onTarget": false,
+   "passes": [
+    [
+     81,
+     3,
+     67,
+     23
+    ],
+    [
+     67,
+     23,
+     92,
+     87
+    ],
+    [
+     92,
+     87,
+     76,
+     68
+    ],
+    [
+     76,
+     68,
+     91,
+     51
+    ]
+   ]
+  },
+  {
+   "id": 21,
+   "minute": 86.46,
+   "half": 2,
+   "team": "FRA",
+   "player": "N. Fekir",
+   "kind": "OPEN",
+   "x": 78,
+   "y": 76,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": true,
+   "passes": [
+    [
+     67,
+     96,
+     81,
+     93
+    ],
+    [
+     77,
+     96,
+     77,
+     86
+    ]
+   ]
+  },
+  {
+   "id": 22,
+   "minute": 88.15,
+   "half": 2,
+   "team": "CRO",
+   "player": "I. Rakitić",
+   "kind": "OPEN",
+   "x": 70,
+   "y": 29,
+   "head": false,
+   "counter": false,
+   "goal": false,
+   "blocked": false,
+   "onTarget": false,
+   "passes": [
+    [
+     71,
+     82,
+     63,
+     52
+    ],
+    [
+     63,
+     52,
+     68,
+     15
+    ],
+    [
+     68,
+     15,
+     73,
+     26
+    ],
+    [
+     73,
+     26,
+     86,
+     11
+    ],
+    [
+     86,
+     11,
+     83,
+     23
+    ],
+    [
+     82,
+     18,
+     70,
+     29
+    ]
+   ]
+  }
+ ]
+}

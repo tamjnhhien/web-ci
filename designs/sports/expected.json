@@ -1,0 +1,1090 @@
+{
+ "model": {
+  "coef": {
+   "intercept": -1.1359931218771955,
+   "distance": -0.10732902815881731,
+   "angle": 1.6337359072214146,
+   "head": -0.9758755731988492,
+   "counter": 0.586135518411932
+  },
+  "penalty": {
+   "shots": 541,
+   "goals": 393
+  },
+  "train": {
+   "matches": 1826,
+   "shots": 40461,
+   "goals": 4271
+  },
+  "test": {
+   "matches": 115,
+   "shots": 2617,
+   "goals": 221,
+   "expected": 243.3905809922538,
+   "auc": 0.787005491807613,
+   "logLoss": 0.24491253536088256,
+   "brier": 0.06834845307769677,
+   "baseLogLoss": 0.2920152437896963,
+   "bins": [
+    {
+     "lo": 0,
+     "hi": 0.02,
+     "shots": 381,
+     "goals": 4,
+     "mean": 0.01407690967843646
+    },
+    {
+     "lo": 0.02,
+     "hi": 0.04,
+     "shots": 528,
+     "goals": 17,
+     "mean": 0.028642894729283698
+    },
+    {
+     "lo": 0.04,
+     "hi": 0.07,
+     "shots": 468,
+     "goals": 13,
+     "mean": 0.05393735531275384
+    },
+    {
+     "lo": 0.07,
+     "hi": 0.1,
+     "shots": 390,
+     "goals": 28,
+     "mean": 0.08373492473523614
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.15,
+     "shots": 413,
+     "goals": 45,
+     "mean": 0.12145676122120139
+    },
+    {
+     "lo": 0.15,
+     "hi": 0.25,
+     "shots": 281,
+     "goals": 52,
+     "mean": 0.1913870692654351
+    },
+    {
+     "lo": 0.25,
+     "hi": 0.4,
+     "shots": 107,
+     "goals": 38,
+     "mean": 0.3100030598027697
+    },
+    {
+     "lo": 0.4,
+     "hi": 1,
+     "shots": 49,
+     "goals": 24,
+     "mean": 0.5692406287297352
+    }
+   ]
+  },
+  "leak": {
+   "auc": 0.9374627017880479,
+   "logLoss": 0.15705635955823638
+  }
+ },
+ "geometry": [
+  {
+   "x": 89.52,
+   "y": 50,
+   "distance": 11.004000000000003,
+   "angle": 0.6421922084565936
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "distance": 0.0,
+   "angle": 3.141592653589793
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "distance": 20.4,
+   "angle": 0.0
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "distance": 0.10499999999999403,
+   "angle": 3.084231337679344
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "distance": 12.6,
+   "angle": 0.5653932311874568
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "distance": 16.861186197892483,
+   "angle": 0.16861373168747512
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "distance": 26.073705624632645,
+   "angle": 0.27537684052853373
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "distance": 52.5,
+   "angle": 0.13920334974246573
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "distance": 110.3675676999362,
+   "angle": 0.06308391821282133
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "distance": 34.0,
+   "angle": 0.0
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "distance": 26.03474142372073,
+   "angle": 0.19083668988005828
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "distance": 3.752878894928532,
+   "angle": 1.5409457114008673
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "distance": 15.463508657481329,
+   "angle": 0.297366614926015
+  }
+ ],
+ "xg": [
+  {
+   "x": 89.52,
+   "y": 50,
+   "head": false,
+   "counter": false,
+   "xg": 0.21962221482998553
+  },
+  {
+   "x": 89.52,
+   "y": 50,
+   "head": false,
+   "counter": true,
+   "xg": 0.335874455459735
+  },
+  {
+   "x": 89.52,
+   "y": 50,
+   "head": true,
+   "counter": false,
+   "xg": 0.09589038861998822
+  },
+  {
+   "x": 89.52,
+   "y": 50,
+   "head": true,
+   "counter": true,
+   "xg": 0.1600831767392452
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "head": false,
+   "counter": false,
+   "xg": 0.9819525679925994
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "head": false,
+   "counter": true,
+   "xg": 0.9898760428968767
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "head": true,
+   "counter": false,
+   "xg": 0.9534989765192525
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "head": true,
+   "counter": true,
+   "xg": 0.9735784784330488
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "head": false,
+   "counter": false,
+   "xg": 0.0347064971376443
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "head": false,
+   "counter": true,
+   "xg": 0.06068982016779639
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "head": true,
+   "counter": false,
+   "xg": 0.013368691955710792
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "head": true,
+   "counter": true,
+   "xg": 0.023770663251933076
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "head": false,
+   "counter": false,
+   "xg": 0.9799948350329568
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "head": false,
+   "counter": true,
+   "xg": 0.9887679939438225
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "head": true,
+   "counter": false,
+   "xg": 0.9486161949355874
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "head": true,
+   "counter": true,
+   "xg": 0.970739417325419
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "head": false,
+   "counter": false,
+   "xg": 0.1729824669708205
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "head": false,
+   "counter": true,
+   "xg": 0.27318949105634743
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "head": true,
+   "counter": false,
+   "xg": 0.0730665416146594
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "head": true,
+   "counter": true,
+   "xg": 0.12407701509906986
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "head": false,
+   "counter": false,
+   "xg": 0.06475379284326611
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "head": false,
+   "counter": true,
+   "xg": 0.1106536183182678
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "head": true,
+   "counter": false,
+   "xg": 0.025429347048359478
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "head": true,
+   "counter": true,
+   "xg": 0.04478951716081253
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "head": false,
+   "counter": false,
+   "xg": 0.029754591703683376
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "head": false,
+   "counter": true,
+   "xg": 0.0522312255882143
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "head": true,
+   "counter": false,
+   "xg": 0.011425219426607089
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "head": true,
+   "counter": true,
+   "xg": 0.020346189081404925
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "head": false,
+   "counter": false,
+   "xg": 0.0014375942561861395
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "head": false,
+   "counter": true,
+   "xg": 0.0025804438760055
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "head": true,
+   "counter": false,
+   "xg": 0.000542260757202208
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "head": true,
+   "counter": true,
+   "xg": 0.0009740380816456271
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "head": false,
+   "counter": false,
+   "xg": 2.552143424704309e-06
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "head": false,
+   "counter": true,
+   "xg": 4.586269961224434e-06
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "head": true,
+   "counter": false,
+   "xg": 9.618080138319746e-07
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "head": true,
+   "counter": true,
+   "xg": 1.7283969039060272e-06
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "head": false,
+   "counter": false,
+   "xg": 0.008283431130613365
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "head": false,
+   "counter": true,
+   "xg": 0.01478794528504768
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "head": true,
+   "counter": false,
+   "xg": 0.0031379094048299577
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "head": true,
+   "counter": true,
+   "xg": 0.005624850754011919
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "head": false,
+   "counter": false,
+   "xg": 0.026122211236080228
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "head": false,
+   "counter": true,
+   "xg": 0.045984990878185104
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "head": true,
+   "counter": false,
+   "xg": 0.010007372371153355
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "head": true,
+   "counter": true,
+   "xg": 0.017841247263601114
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "head": false,
+   "counter": false,
+   "xg": 0.7268526483635531
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "head": false,
+   "counter": true,
+   "xg": 0.8270478936699245
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "head": true,
+   "counter": false,
+   "xg": 0.5007091995563928
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "head": true,
+   "counter": true,
+   "xg": 0.6431293131217395
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "head": false,
+   "counter": false,
+   "xg": 0.09030981303989023
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "head": false,
+   "counter": true,
+   "xg": 0.15139231056732885
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "head": true,
+   "counter": false,
+   "xg": 0.036063868932255806
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "head": true,
+   "counter": true,
+   "xg": 0.06299708035816823
+  }
+ ],
+ "near": [
+  {
+   "x": 89.52,
+   "y": 50,
+   "head": false,
+   "radius": 1,
+   "shots": 189,
+   "goals": 38
+  },
+  {
+   "x": 89.52,
+   "y": 50,
+   "head": false,
+   "radius": 2.5,
+   "shots": 809,
+   "goals": 185
+  },
+  {
+   "x": 89.52,
+   "y": 50,
+   "head": true,
+   "radius": 1,
+   "shots": 170,
+   "goals": 16
+  },
+  {
+   "x": 89.52,
+   "y": 50,
+   "head": true,
+   "radius": 2.5,
+   "shots": 744,
+   "goals": 76
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "head": false,
+   "radius": 1,
+   "shots": 1,
+   "goals": 1
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "head": false,
+   "radius": 2.5,
+   "shots": 54,
+   "goals": 45
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 100,
+   "y": 50,
+   "head": true,
+   "radius": 2.5,
+   "shots": 19,
+   "goals": 11
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "head": false,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "head": false,
+   "radius": 2.5,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 100,
+   "y": 20,
+   "head": true,
+   "radius": 2.5,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "head": false,
+   "radius": 1,
+   "shots": 3,
+   "goals": 3
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "head": false,
+   "radius": 2.5,
+   "shots": 73,
+   "goals": 61
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 99.9,
+   "y": 50,
+   "head": true,
+   "radius": 2.5,
+   "shots": 24,
+   "goals": 14
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "head": false,
+   "radius": 1,
+   "shots": 120,
+   "goals": 21
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "head": false,
+   "radius": 2.5,
+   "shots": 999,
+   "goals": 180
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "head": true,
+   "radius": 1,
+   "shots": 46,
+   "goals": 2
+  },
+  {
+   "x": 88,
+   "y": 50,
+   "head": true,
+   "radius": 2.5,
+   "shots": 555,
+   "goals": 33
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "head": false,
+   "radius": 1,
+   "shots": 37,
+   "goals": 1
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "head": false,
+   "radius": 2.5,
+   "shots": 258,
+   "goals": 16
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 94,
+   "y": 73,
+   "head": true,
+   "radius": 2.5,
+   "shots": 4,
+   "goals": 0
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "head": false,
+   "radius": 1,
+   "shots": 151,
+   "goals": 3
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "head": false,
+   "radius": 2.5,
+   "shots": 698,
+   "goals": 18
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 75.5,
+   "y": 56.25,
+   "head": true,
+   "radius": 2.5,
+   "shots": 1,
+   "goals": 0
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "head": false,
+   "radius": 1,
+   "shots": 3,
+   "goals": 0
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "head": false,
+   "radius": 2.5,
+   "shots": 4,
+   "goals": 0
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 50,
+   "y": 50,
+   "head": true,
+   "radius": 2.5,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "head": false,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "head": false,
+   "radius": 2.5,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "head": true,
+   "radius": 2.5,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "head": false,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "head": false,
+   "radius": 2.5,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "head": true,
+   "radius": 2.5,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "head": false,
+   "radius": 1,
+   "shots": 12,
+   "goals": 0
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "head": false,
+   "radius": 2.5,
+   "shots": 96,
+   "goals": 2
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "head": true,
+   "radius": 1,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 83.3,
+   "y": 21.7,
+   "head": true,
+   "radius": 2.5,
+   "shots": 0,
+   "goals": 0
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "head": false,
+   "radius": 1,
+   "shots": 53,
+   "goals": 33
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "head": false,
+   "radius": 2.5,
+   "shots": 389,
+   "goals": 252
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "head": true,
+   "radius": 1,
+   "shots": 24,
+   "goals": 11
+  },
+  {
+   "x": 97,
+   "y": 47,
+   "head": true,
+   "radius": 2.5,
+   "shots": 232,
+   "goals": 87
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "head": false,
+   "radius": 1,
+   "shots": 138,
+   "goals": 12
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "head": false,
+   "radius": 2.5,
+   "shots": 1115,
+   "goals": 111
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "head": true,
+   "radius": 1,
+   "shots": 10,
+   "goals": 2
+  },
+  {
+   "x": 91,
+   "y": 32,
+   "head": true,
+   "radius": 2.5,
+   "shots": 121,
+   "goals": 6
+  }
+ ],
+ "state": [
+  {
+   "half": 1,
+   "minute": 0,
+   "FRA": {
+    "goals": 0,
+    "xg": 0.0
+   },
+   "CRO": {
+    "goals": 0,
+    "xg": 0.0
+   }
+  },
+  {
+   "half": 1,
+   "minute": 17.98,
+   "FRA": {
+    "goals": 1,
+    "xg": 0.0
+   },
+   "CRO": {
+    "goals": 0,
+    "xg": 0.0
+   }
+  },
+  {
+   "half": 1,
+   "minute": 17.97,
+   "FRA": {
+    "goals": 0,
+    "xg": 0.0
+   },
+   "CRO": {
+    "goals": 0,
+    "xg": 0.0
+   }
+  },
+  {
+   "half": 1,
+   "minute": 45,
+   "FRA": {
+    "goals": 2,
+    "xg": 0.7264325323475046
+   },
+   "CRO": {
+    "goals": 1,
+    "xg": 0.5895045104376032
+   }
+  },
+  {
+   "half": 1,
+   "minute": 48.4,
+   "FRA": {
+    "goals": 2,
+    "xg": 0.7264325323475046
+   },
+   "CRO": {
+    "goals": 1,
+    "xg": 0.7810973936488319
+   }
+  },
+  {
+   "half": 2,
+   "minute": 45,
+   "FRA": {
+    "goals": 2,
+    "xg": 0.7264325323475046
+   },
+   "CRO": {
+    "goals": 1,
+    "xg": 0.7810973936488319
+   }
+  },
+  {
+   "half": 2,
+   "minute": 46.17,
+   "FRA": {
+    "goals": 2,
+    "xg": 0.7550950390009752
+   },
+   "CRO": {
+    "goals": 1,
+    "xg": 0.7810973936488319
+   }
+  },
+  {
+   "half": 2,
+   "minute": 58.6,
+   "FRA": {
+    "goals": 3,
+    "xg": 1.041024633834113
+   },
+   "CRO": {
+    "goals": 1,
+    "xg": 0.8975442603739229
+   }
+  },
+  {
+   "half": 2,
+   "minute": 64.62,
+   "FRA": {
+    "goals": 4,
+    "xg": 1.15939573951434
+   },
+   "CRO": {
+    "goals": 1,
+    "xg": 0.9159930552767204
+   }
+  },
+  {
+   "half": 2,
+   "minute": 90,
+   "FRA": {
+    "goals": 4,
+    "xg": 1.1786446925876737
+   },
+   "CRO": {
+    "goals": 2,
+    "xg": 1.2896636878873058
+   }
+  },
+  {
+   "half": 2,
+   "minute": 95,
+   "FRA": {
+    "goals": 4,
+    "xg": 1.1786446925876737
+   },
+   "CRO": {
+    "goals": 2,
+    "xg": 1.2896636878873058
+   }
+  }
+ ]
+}
