@@ -108,7 +108,7 @@ site("reference","Reference Materials","Từ Điển Một Hơi","Gõ tới đâ
  "Trang từ điển in khổ lớn","Một ô nhập to, mục từ chảy hai cột như sách in","Chỉ có bàn phím","Literata","#ffffff #111111 #0047bb #ffd400","Không có chuyển động nào, vì nhanh là đẹp",
  [["Wiktionary","cấu trúc mục từ"],["Algolia","tìm khi đang gõ"]],"Wiktionary (CC BY-SA), trích một phần",
  "Ownership, lifetime, crate fst, wasm-pack","Không làm flashcard hay trang học từ",
- "1.000 từ, tra tiền tố và đo micro giây")
+ "Tra 41.895 từ Wiktionary theo phần đầu và gần đúng, đo micro giây có và không có chỉ mục, chạy khi mất mạng")
 
 site("gambling","Gambling","Nhà Cái Luôn Thắng","Bài kể chuyện bằng mô phỏng: vì sao chơi lâu thì chắc chắn thua.",3,2,"Dữ liệu",
  "R","Scrollytelling bằng Scrollama + D3","R mô phỏng, chạy thẳng trong trình duyệt bằng webR","wasm",

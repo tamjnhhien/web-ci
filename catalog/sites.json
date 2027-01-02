@@ -544,7 +544,7 @@
   "data": "Wiktionary (CC BY-SA), trích một phần",
   "learn": "Ownership, lifetime, crate fst, wasm-pack",
   "ban": "Không làm flashcard hay trang học từ",
-  "slice": "1.000 từ, tra tiền tố và đo micro giây"
+  "slice": "Tra 41.895 từ Wiktionary theo phần đầu và gần đúng, đo micro giây có và không có chỉ mục, chạy khi mất mạng"
  },
  {
   "id": "gambling",

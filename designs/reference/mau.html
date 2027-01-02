@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Từ Điển Một Hơi (mẫu thiết kế)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,800;1,7..72,400&display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#0047bb}a:hover{color:#111}
+.td{min-height:100vh;box-sizing:border-box;padding:18px clamp(16px,4vw,60px) 40px;background:#fff;color:#111;font-family:Literata,Georgia,serif;font-size:18px;line-height:1.45;font-variant-numeric:lining-nums tabular-nums}
+.td button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
+.td :focus-visible{outline:3px solid #0047bb;outline-offset:3px}
+.td .dau{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:16px;border-bottom:3px solid #111;padding-bottom:8px;font-weight:800;font-size:22px}
+.td .dau h1{font:inherit;font-weight:400;font-size:18px;margin:0}
+.td .dau span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td .dau span:last-child{text-align:right}
+.td .go{display:block;width:100%;box-sizing:border-box;border:0;border-radius:0;outline:0;background:none;color:#111;caret-color:#0047bb;font-family:inherit;font-weight:800;font-size:clamp(54px,11.5vw,158px);line-height:1.36;letter-spacing:-.03em;padding:0;margin:0}
+.td .go::placeholder{color:#8a8a8a}
+.td .go::selection{background:#ffd400}
+.td .do{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 40px;align-items:end;border-top:1px solid #111;border-bottom:1px solid #111;padding:12px 0 14px}
+.td .so{font-weight:800;font-size:50px;line-height:1;color:#0047bb;white-space:nowrap;min-width:4.6em}
+.td .so.cham{color:#111}
+.td .so small{font-size:22px;font-weight:600;letter-spacing:0}
+.td .cuon{overflow-x:auto}
+.td table{border-collapse:collapse;font-size:17px;line-height:1.3}
+.td th{font-weight:400;text-align:right;padding:2px 0 2px 22px;white-space:nowrap}
+.td td{text-align:right;padding:2px 0 2px 22px;white-space:nowrap}
+.td th:first-child{text-align:left;padding-left:0}
+.td thead th{font-weight:600}
+.td tr.co td{color:#0047bb;font-weight:600}
+.td .tat{border:2px solid #111;padding:9px 16px;font-weight:600;min-height:48px;white-space:nowrap}
+.td .tat[aria-pressed=true]{background:#111;color:#fff}
+.td .tat:hover{background:#ffd400;color:#111}
+.td kbd{font:inherit;font-weight:400;border:1px solid currentColor;border-radius:3px;padding:0 7px;margin-left:8px}
+.td .trang{columns:2;column-gap:56px;column-rule:1px solid #111;padding-top:22px}
+.td .muc{break-inside:avoid-column;margin:0 0 15px;padding-left:16px;text-indent:-16px;hyphens:none;text-wrap:pretty}
+.td .muc.chon{box-shadow:-10px 0 0 #fff,-14px 0 0 #0047bb}
+.td .tu{font-weight:800;font-size:25px;line-height:1.2}
+.td .tu .to{background:#ffd400}
+.td .tu:hover{color:#0047bb}
+.td .ipa{color:#0047bb;white-space:nowrap}
+.td .nhom{break-after:avoid;font-size:18px;font-weight:600;margin:6px 0 12px;padding-top:10px;border-top:3px solid #111}
+.td .khong{font-size:26px;max-width:22em;margin:26px 0}
+.td .cuoi{border-top:1px solid #111;margin-top:26px;padding-top:10px;font-size:16px;display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between}
+@media (max-width:900px){.td .trang{columns:1}.td .do{grid-template-columns:1fr auto}.td .cuon{grid-column:1/-1;order:3}}
+@media (max-width:520px){.td .dau{font-size:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 16px}.td .dau h1{font-size:16px;grid-column:1/-1;order:-1}.td .so{font-size:40px;min-width:0}.td .tat{padding:8px 12px}.td .tat kbd,.td .phim{display:none}.td th,.td td{padding-left:16px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="tu-dien-mau.js"></script>
+<template id="mau">
+<div class="td">
+<header class="dau"><span>{{ tuDau }}</span><h1>Từ Điển Một Hơi</h1><span>{{ tuCuoi }}</span></header>
+<main>
+<input class="go" id="go" aria-label="Gõ một từ, có dấu hay không dấu đều được" placeholder="gõ một từ" autocomplete="off" autocapitalize="off" spellcheck="false" value="{{ q }}" onInput="{{ nhap }}">
+<section class="do" aria-label="Thời gian tra">
+<div class="{{ lopSo }}">{{ so }} <small>µs</small></div>
+<div class="cuon"><table>
+<thead><tr><th scope="col">{{ cauDo }}</th><template data-for="{{ phim }}" as="p"><th scope="col">{{ p.q }}</th></template></tr></thead>
+<tbody>
+<tr class="co"><th scope="row">có chỉ mục</th><template data-for="{{ phim }}" as="p"><td>{{ p.co }}</td></template></tr>
+<tr><th scope="row">duyệt từng từ</th><template data-for="{{ phim }}" as="p"><td>{{ p.khong }}</td></template></tr>
+</tbody></table></div>
+<button class="tat" onClick="{{ doiCheDo }}" aria-pressed="{{ dangTat }}">{{ chuNut }}<kbd>=</kbd></button>
+</section>
+<div class="trang" id="trang" aria-live="off">
+<sc-for list="{{ muc }}" as="m">
+<sc-if value="{{ m.nhom }}"><h2 class="nhom">Có phải bạn định gõ</h2></sc-if>
+<article class="{{ m.lop }}"><button class="tu" onClick="{{ m.mo }}" tabindex="-1"><span class="to">{{ m.dau }}</span>{{ m.duoi }}</button> <span class="ipa">{{ m.ipa }}</span>
+<sc-for list="{{ m.nghia }}" as="n"> <i>{{ n.p }}</i> <b>{{ n.so }}</b> {{ n.g }} <i>{{ n.v }}</i></sc-for> {{ m.goc }} <span lang="en">{{ m.en }}</span></article>
+</sc-for>
+<sc-if value="{{ trong }}"><p class="khong">{{ cauTrong }}</p></sc-if>
+</div>
+</main>
+<footer class="cuoi"><span class="phim"><kbd style="margin: 0 6px 0 0">↑</kbd><kbd style="margin: 0 8px 0 0">↓</kbd>chọn mục<kbd>Enter</kbd> tra mục đó<kbd>Esc</kbd> xóa</span><span>{{ soTu }} từ. Nghĩa trích từ <a href="https://vi.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a>, CC BY-SA 4.0</span></footer>
+</div>
+</template>
+<script>
+// Bộ chạy mẫu tối giản: chỉ để mở file này một mình. Không dùng lại trong sản phẩm thật.
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){Object.assign(this.state,s);draw()}}
+// ---- lõi, cùng nghĩa với contract/core.d.ts, viết bằng JavaScript để mẫu tự chạy ----
+const THANH={'\u0300':1,'\u0309':2,'\u0303':3,'\u0301':4,'\u0323':5},MU='\u0302\u0306\u031b';
+function keyOf(s){let f='',h=[],t=[0];for(const c of s.normalize('NFD').toLowerCase().normalize('NFD').replace(/-/g,' ').replace(/\s+/g,' ').trim()){if(THANH[c])t[t.length-1]=THANH[c];else if(MU.includes(c)){if(h.length)h[h.length-1]=(h.at(-1)+c).normalize('NFC')}else if(/\p{M}/u.test(c));else{f+=c==='đ'?'d':c;h.push(c);if(c===' ')t.push(0)}}return{fold:f,hats:h.join(''),tones:t,h}}
+const hop=(q,w)=>q.h.every((c,i)=>c===w.h[i]||(c!=='đ'&&c===w.fold[i]))&&q.tones.every((t,i)=>!t||t===w.tones[i]);
+function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;let p=Array.from({length:a.length+1},(_,i)=>i);for(let j=0;j<b.length;j++){const r=[j+1];let n=j+1;for(let i=1;i<=a.length;i++){r[i]=Math.min(p[i-1]+(a[i-1]!==b[j]),p[i]+1,r[i-1]+1);n=Math.min(n,r[i])}if(n>m)return m+1;p=r}return p[a.length]}
+function openDictionary(D){
+ const K=D.map(d=>keyOf(d.w)),L=D.map(d=>[...d.w].length),S=D.map((_,i)=>i).sort((a,b)=>K[a].fold<K[b].fold?-1:K[a].fold>K[b].fold?1:a-b);
+ // thay cho FST: mảng khung đã sắp, nhảy bằng tìm nhị phân và dùng lại các hàng của phần đầu chung
+ const moc=(x,lo=0)=>{let hi=S.length;while(lo<hi){const m=(lo+hi)>>1;K[S[m]].fold<x?lo=m+1:hi=m}return lo};
+ const xep=(a,b)=>a.g-b.g||a.distance-b.distance||D[b.id].f-D[a.id].f||L[a.id]-L[b.id]||a.id-b.id;
+ return{size:D.length,search(s,lim,mode){const q=keyOf(s),f=q.fold;if(!f||lim<=0)return[];const o=[],co=new Set();
+  const nhom=i=>{const k=K[i];let g;if(k.fold===f&&k.hats===q.hats&&k.tones.join()===q.tones.join())g=0;else if(!hop(q,k))return;else g=k.fold===f?1:2;o.push({id:i,g,distance:0});co.add(i)};
+  if(mode==='INDEX'){for(let p=moc(f);p<S.length&&K[S[p]].fold.startsWith(f);p++)nhom(S[p])}else for(let i=0;i<D.length;i++)if(K[i].fold.startsWith(f))nhom(i);
+  if(o.length<lim){const m=f.length<3?0:f.length<6?1:2,them=(i,d)=>{if(!co.has(i))o.push({id:i,g:3,distance:d})};
+   if(mode==='INDEX'){const R=[Uint8Array.from({length:f.length+1},(_,i)=>Math.min(i,9))];let truoc='',p=0;
+    while(p<S.length){const w=K[S[p]].fold;let c=0;while(c<truoc.length&&c<w.length&&truoc[c]===w[c])c++;let cut=-1;
+     for(let j=c;j<w.length;j++){const a=R[j],r=R[j+1]??=new Uint8Array(f.length+1);r[0]=Math.min(j+1,9);let n=r[0];for(let i=1;i<=f.length;i++){const v=Math.min(a[i-1]+(f[i-1]!==w[j]),a[i]+1,r[i-1]+1,9);r[i]=v;if(v<n)n=v}if(n>m){cut=j+1;break}}
+     if(cut>=0){truoc=w.slice(0,cut-1);p=moc(w.slice(0,cut)+'\uffff',p);continue}
+     const d=R[w.length][f.length];if(d<=m)them(S[p],d);truoc=w;p++}}
+   else for(let i=0;i<D.length;i++){const d=lev(f,K[i].fold,m);if(d<=m)them(i,d)}}
+  return o.sort(xep).slice(0,lim).map(x=>({id:x.id,word:D[x.id].w,kind:['EXACT','BARE','PREFIX','NEAR'][x.g],distance:x.distance}))}}}
+// ---- hết lõi ----
+// Đồng hồ trình duyệt chỉ chính xác tới 0,1 ms, có máy 1 ms. Muốn nói micro giây thì phải chạy lặp rồi chia đều, làm ba lượt và lấy lượt giữa.
+function doTra(T,q,mode){const o=[];for(let k=0;k<3;k++){let n=0;const a=performance.now();let b;do{T.search(q,14,mode);n++;b=performance.now()}while(b-a<1.5&&n<4000);o.push((b-a)*1000/n)}return o.sort((x,y)=>x-y)[1]}
+const vn=x=>x==null?'':Math.round(x)<10?x.toFixed(1).replace('.',','):Math.round(x).toLocaleString('vi-VN');
+class Component extends DCLogic{
+constructor(p){super(p);this.state={q:'hơi',mode:'INDEX',hits:[],phim:[],chon:0,tong:0}}
+componentDidMount(){const mo=D=>{this.D=D;this.T=openDictionary(D);this.setState({tong:D.length});this.tra('hơi');const o=document.getElementById('go');o.focus({preventScroll:true});o.select()};
+ if(globalThis.TU_DIEN)mo(globalThis.TU_DIEN);else fetch('/_blob/36d7efb52ab307a1bbef49400f4b3320').then(r=>r.json()).then(mo);
+ document.addEventListener('keydown',this.phim_=e=>{const o=document.getElementById('go');if(!o||!this.T||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const S=this.state;
+  if(e.key==='='){e.preventDefault();this.doi()}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=S.hits.length;if(n){this.setState({chon:Math.min(n-1,Math.max(0,S.chon+(e.key==='ArrowDown'?1:-1)))});requestAnimationFrame(()=>document.querySelector('.td .chon')?.scrollIntoView({block:'nearest'}))}}
+  else if(e.key==='Enter'&&document.activeElement===o&&S.hits[S.chon]){e.preventDefault();this.tra(S.hits[S.chon].word)}
+  else if(e.key==='Escape'){e.preventDefault();this.tra('');o.focus()}
+  else if(e.key.length===1&&document.activeElement!==o&&e.key!==' ')o.focus()})}
+componentWillUnmount(){document.removeEventListener('keydown',this.phim_)}
+tra(q){if(!this.T)return this.setState({q});const S=this.state,hits=this.T.search(q,14,S.mode);this.setState({q,hits,chon:0});
+ clearTimeout(this.cho);this.cho=setTimeout(()=>{const x=q.trim();let P=this.state.phim;if(!x)P=[];else{const i=P.findIndex(p=>p.q===x);const c={...(i>=0?P[i]:{q:x}),[this.state.mode]:doTra(this.T,x,this.state.mode)};P=i>=0?P.slice(0,i+1):P;if(i>=0)P[i]=c;else{while(P.length&&!x.startsWith(P.at(-1).q))P=P.slice(0,-1);P=[...P,c].slice(-7)}}this.setState({phim:P})},0)}
+doi(){const mode=this.state.mode==='INDEX'?'SCAN':'INDEX';const P=this.state.phim.map(p=>({...p,[mode]:doTra(this.T,p.q,mode)}));this.setState({mode,phim:P})}
+renderVals(){const S=this.state,D=this.D,H=S.hits,x=S.phim.at(-1),L=this.T?[...keyOf(S.q).fold].length:0,tat=S.mode==='SCAN';
+ const muc=H.map((h,i)=>{const d=D[h.id],c=[...d.w],n=h.kind==='NEAR'?0:L,nhieu=d.m.reduce((a,m)=>a+m.s.length,0)>1;let k=0,con=i===S.chon?99:3;const nghia=[];
+  for(const m of d.m)m.s.forEach((s,j)=>{k++;if(con-->0)nghia.push({p:j?'':m.p,so:nhieu?k+'.':'',g:s.g,v:(s.v||[]).join(' ')})});
+  return{lop:i===S.chon?'muc chon':'muc',nhom:h.kind==='NEAR'&&(!i||H[i-1].kind!=='NEAR'),dau:c.slice(0,n).join(''),duoi:c.slice(n).join(''),ipa:d.ipa?`/${d.ipa}/`:'',nghia,goc:i===S.chon&&d.n?d.n:'',en:d.en?`Anh: ${d.en}`:'',mo:()=>{this.tra(h.word);document.getElementById('go').focus()}}});
+ return{q:S.q,nhap:e=>this.tra(e.target.value),muc,trong:this.T&&!H.length,cauTrong:S.q.trim()?'Không có từ nào gần giống. Thử bớt vài chữ cuối.':'Gõ có dấu hay không dấu đều được. Sai một hai chữ cũng tìm ra.',
+  tuDau:H[0]?.word||'',tuCuoi:H.length>1?H.at(-1).word:'',so:x?vn(x[S.mode]):'0',lopSo:tat?'so cham':'so',phim:S.phim.slice(innerWidth<520?-2:-7).map(p=>({q:p.q.length>9?'…'+p.q.slice(-8):p.q,co:vn(p.INDEX)||'–',khong:vn(p.SCAN)||'–'})),cauDo:innerWidth<520?'µs mỗi lần':'Micro giây mỗi lần tra',
+  doiCheDo:()=>{this.doi();document.getElementById('go').focus()},dangTat:tat?'true':'false',chuNut:tat?'Bật chỉ mục':'Tắt chỉ mục',soTu:S.tong.toLocaleString('vi-VN')}}
+}
+
+const tpl=document.getElementById('mau').content,app=document.getElementById('app'),c=new Component({});
+const get=(s,p)=>p.trim().split('.').reduce((o,k)=>o?.[k],s),H=/\{\{([^}]+)\}\}/g;
+function kids(src,out,s){for(const n of src.childNodes)one(n,out,s)}
+function one(n,out,s){
+ if(n.nodeType===3){out.append(n.data.replace(H,(m,p)=>get(s,p)??''));return}if(n.nodeType!==1)return;
+ const t=n.localName,f=n.getAttribute&&n.getAttribute('data-for');
+ if(t==='sc-for'||f){const l=(f||n.getAttribute('list')).replace(/[{}]/g,''),a=n.getAttribute('as');for(const x of get(s,l)||[])kids(f?n.content:n,out,{...s,[a]:x});return}
+ if(t==='sc-if'){if(get(s,n.getAttribute('value').replace(/[{}]/g,'')))kids(n,out,s);return}
+ const e=document.createElementNS(n.namespaceURI,n.localName);e._on={};
+ for(const a of n.attributes){if(a.name.startsWith('on')){e._on[a.name]=get(s,a.value.replace(/[{}]/g,''));continue}
+  a.namespaceURI?e.setAttributeNS(a.namespaceURI,a.name,a.value):e.setAttribute(a.name,a.value.replace(H,(m,p)=>get(s,p)??''))}
+ kids(n,e,s);out.append(e)}
+function hook(e){for(const k in e._on||{})e[k]=ev=>e._on[k]?.(ev)}
+function sync(o,n){const A=[...o.childNodes],B=[...n.childNodes];
+ B.forEach((b,i)=>{const a=A[i];if(!a){o.append(b);wire(b);return}
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);wire(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  if(a.dataset?.giu)return;
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  if(a.localName==='input'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value');
+  a._on=b._on;hook(a);sync(a,b)});A.slice(B.length).forEach(a=>a.remove())}
+function wire(e){if(e.nodeType!==1)return;hook(e);if(e.localName==='input')e.value=e.getAttribute('value');for(const k of e.children)wire(k)}
+function draw(){const d=document.createElement('div');kids(tpl,d,c.renderVals());sync(app,d)}
+draw();c.componentDidMount?.();
+</script>
+</body>
+</html>
