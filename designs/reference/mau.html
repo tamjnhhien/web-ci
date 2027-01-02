@@ -37,7 +37,7 @@ a{color:#0047bb}a:hover{color:#111}
 .td .muc{break-inside:avoid-column;margin:0 0 15px;padding-left:16px;text-indent:-16px;hyphens:none;text-wrap:pretty}
 .td .muc.chon{box-shadow:-10px 0 0 #fff,-14px 0 0 #0047bb}
 .td .tu{font-weight:800;font-size:25px;line-height:1.2}
-.td .tu span{background:#ffd400}
+.td .tu .to{background:#ffd400}
 .td .tu:hover{color:#0047bb}
 .td .ipa{color:#0047bb;white-space:nowrap}
 .td .nhom{break-after:avoid;font-size:18px;font-weight:600;margin:6px 0 12px;padding-top:10px;border-top:3px solid #111}
@@ -68,7 +68,7 @@ a{color:#0047bb}a:hover{color:#111}
 <div class="trang" id="trang" aria-live="off">
 <sc-for list="{{ muc }}" as="m">
 <sc-if value="{{ m.nhom }}"><h2 class="nhom">Có phải bạn định gõ</h2></sc-if>
-<article class="{{ m.lop }}"><button class="tu" onClick="{{ m.mo }}" tabindex="-1"><span>{{ m.dau }}</span>{{ m.duoi }}</button> <span class="ipa">{{ m.ipa }}</span>
+<article class="{{ m.lop }}"><button class="tu" onClick="{{ m.mo }}" tabindex="-1"><span class="to">{{ m.dau }}</span>{{ m.duoi }}</button> <span class="ipa">{{ m.ipa }}</span>
 <sc-for list="{{ m.nghia }}" as="n"> <i>{{ n.p }}</i> <b>{{ n.so }}</b> {{ n.g }} <i>{{ n.v }}</i></sc-for> {{ m.goc }} <span lang="en">{{ m.en }}</span></article>
 </sc-for>
 <sc-if value="{{ trong }}"><p class="khong">{{ cauTrong }}</p></sc-if>
