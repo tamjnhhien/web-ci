@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Nhà Cái Luôn Thắng (mẫu thiết kế)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+body{margin:0;background:#ece7dd}
+a{color:#a4161a}a:hover{color:#161616}
+.nc{position:relative;background:#ece7dd;color:#161616;font-family:'Old Standard TT','Times New Roman',serif;font-size:21px;line-height:1.5;font-variant-numeric:lining-nums}
+.nc h1{font-weight:700;font-size:clamp(50px,10.1vw,150px);line-height:1;letter-spacing:-.025em;margin:0;text-align:center;text-wrap:balance}
+.nc .dau{padding:26px clamp(16px,4vw,56px) 0}
+.nc .vach{border-top:4px solid #161616;border-bottom:1px solid #161616;height:4px;margin:20px 0 0}
+.nc .san{position:sticky;top:0;height:100vh;min-height:560px;margin-bottom:-100vh;overflow:hidden}
+.nc #hinh{position:absolute;inset:0}
+.nc #hinh canvas{width:100%;height:100%;display:block}
+.nc .so{position:absolute;top:26px;right:clamp(16px,4vw,56px);display:grid;grid-template-columns:auto auto;gap:0 34px;align-items:end;text-align:right;line-height:1.15;background:#ece7dd}
+.nc .dem{grid-row:span 3;font-weight:700;font-size:112px;line-height:.86;letter-spacing:-.03em}
+.nc .dem small{display:block;font-size:22px;font-weight:400;letter-spacing:0;line-height:1.2;margin-bottom:9px;white-space:nowrap}
+.nc .so p{margin:0;white-space:nowrap;font-size:20px}
+.nc .so b{font-size:28px}
+.nc .bai{position:relative;width:400px;margin-left:clamp(16px,4vw,56px);padding:1px 0 60vh;pointer-events:none}
+.nc .doan{pointer-events:auto;margin:0 0 62vh;background:#ece7dd;padding:14px 0}
+.nc .doan h2{font-weight:700;font-size:40px;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+.nc .doan p{margin:0 0 12px;text-wrap:pretty}
+.nc .mo{font-size:27px;line-height:1.36}
+.nc .mo::first-letter{float:left;font-weight:700;font-size:100px;line-height:.78;padding:8px 10px 0 0}
+.nc .dd{pointer-events:auto;height:25vh;border-top:1px solid #161616;width:210px;font-size:20px;padding-top:5px}
+.nc .dd p{width:400px;margin:8px 0 0;font-size:21px;background:#ece7dd;padding:4px 0}
+.nc .banh{display:grid;grid-template-columns:repeat(37,1fr);gap:1px;height:34px;margin:14px 0}
+.nc table{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:20px;line-height:1.3}
+.nc th,.nc td{border-top:1px solid #161616;padding:7px 0;text-align:right;font-weight:400;vertical-align:top}
+.nc th:first-child{text-align:left;padding-right:10px}
+.nc thead th{font-weight:700}
+.nc tr.nhan td,.nc tr.nhan th{color:#a4161a;font-weight:700}
+.nc button{font:inherit;font-weight:700;color:#ece7dd;background:#161616;border:2px solid #161616;min-height:48px;padding:6px 18px;cursor:pointer;margin:4px 8px 8px 0}
+.nc button.nhe{color:#161616;background:none}
+.nc button:hover{background:#a4161a;border-color:#a4161a;color:#ece7dd}
+.nc button:focus-visible,.nc a:focus-visible{outline:3px solid #a4161a;outline-offset:3px}
+.nc .cuoi{position:relative;background:#ece7dd;border-top:4px solid #161616;padding:16px clamp(16px,4vw,56px) 34px;font-size:18px}
+.nc .cuoi p{max-width:46em;margin:0 0 8px}
+@media (max-width:900px){
+.nc .so{left:16px;right:16px;top:10px;grid-template-columns:auto 1fr;gap:0 10px}
+.nc .dem{font-size:72px;text-align:left}.nc .dem small{font-size:16px}.nc .so p{font-size:17px}.nc .so b{font-size:21px}
+.nc .bai{width:auto;margin:0 16px}
+.nc .doan{padding:12px 14px;margin-bottom:74vh;border-top:1px solid #161616;border-bottom:1px solid #161616}
+.nc .doan h2{font-size:32px}.nc .mo{font-size:23px}.nc .mo::first-letter{font-size:82px}
+.nc .so{left:0;right:0;top:0;padding:8px 16px 6px}
+.nc .dd{width:auto;border:0;padding:0}.nc .dd>span{display:none}.nc .dd p{width:calc(100vw - 60px);padding:8px 14px;border-top:1px solid #161616;border-bottom:1px solid #161616}
+.nc .banh{height:26px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="song-bac-mau.js"></script>
+<template id="mau">
+<div class="nc">
+<header class="dau"><h1>Nhà Cái Luôn Thắng</h1><div class="vach"></div></header>
+<main>
+<div class="san">
+<div id="hinh" data-giu="1" role="img" aria-label="Mười nghìn chấm, mỗi chấm là một người chơi, xếp theo số vốn còn lại. Số liệu nằm trong phần chữ."></div>
+<div class="so"><div class="dem"><small>{{ kieu }}</small>{{ dem }}</div>
+<p><b>{{ con }}</b> người còn chơi</p><p><b style="color: #5b6b57">{{ loi }}</b> người đang lời</p><p><b style="color: #a4161a">{{ lay }}</b> phần đã về nhà cái</p></div>
+</div>
+<div class="bai" id="bai">
+<section class="doan" data-n="0" data-c="FLAT" style="margin-top: 15vh"><p class="mo">Mười nghìn người vào sòng, mỗi người cầm 100 phần vốn. Không ai gian lận. Bánh xe quay đúng luật. Bốn mươi đêm sau, gần như tất cả trắng tay.</p><p>Mỗi chấm là một người. Chấm đỏ là bạn.</p><p><b>Cuộn xuống để chơi.</b></p></section>
+<section class="doan" data-n="0" data-c="FLAT"><h2>Một ván</h2><p>Bánh xe có 37 ô: 18 đỏ, 18 đen, và một ô số 0.</p><div class="banh" role="img" aria-label="18 ô đỏ, 18 ô đen, 1 ô số 0"><sc-for list="{{ o }}" as="x"><i style="background: {{ x }}"></i></sc-for></div><p>Ai cũng đặt 5 phần vào cửa đỏ. Ra đỏ thì ăn 5, không thì mất 5. Ván nào cũng vậy, mỗi đêm 50 ván.</p><p>Thiếu ô số 0 thì đây là trò công bằng. Chỉ một ô ấy đủ làm mỗi 100 phần đặt xuống mất trung bình <b>2,70 phần</b>.</p></section>
+<section class="doan" data-n="1" data-c="FLAT"><h2>Sau đêm đầu</h2><p>{{ a1 }} người đang lời. Họ sẽ về kể lại. {{ h1 }} người đã hết tiền, và ít ai kể chuyện đó.</p><p>Chấm xanh là đang lời, chấm đen là hòa hoặc lỗ. Nhìn hình này, khó thấy có gì sai.</p></section>
+<sc-for list="{{ dai }}" as="d"><section class="dd" data-n="{{ d.n }}" data-c="FLAT"><span>Đêm {{ d.n }}</span><sc-if value="{{ d.t }}"><p>{{ d.t }}</p></sc-if></section></sc-for>
+<section class="doan" data-n="40" data-c="FLAT" style="margin-top: 10vh"><h2>{{ con40 }} người còn ngồi lại</h2><p>Người may nhất đang có {{ max40 }} phần. Ai cũng nghe về người ấy. {{ het40 }} người kia thì im lặng.</p><p>Chia đều cho cả mười nghìn người, mỗi người còn <b>{{ tb40 }} phần</b> trong 100 phần mang vào. Tính trên giấy, không cần quay ván nào, kết quả là 15,33.</p></section>
+<section class="doan" data-n="0" data-c="MARTINGALE"><h2>Người bên cạnh có một chiêu</h2><p>Thua thì ván sau đặt gấp đôi. Chỉ cần thắng một ván là gỡ lại hết, còn dư 5 phần. Người ta gọi là gấp thếp.</p><p>Vẫn mười nghìn người đó, vẫn những lần quay đó. Chỉ đổi cách đặt.</p></section>
+<section class="doan" data-n="1" data-c="MARTINGALE"><h2>Một đêm gấp thếp</h2><p>{{ ma1 }} người đang lời, {{ mh1 }} người đã hết tiền.</p><p>Thua bốn ván liền là mất 5, 10, 20 rồi 40 phần. Còn lại 25, không đủ để gấp lên 80.</p></section>
+<section class="doan" data-n="4" data-c="MARTINGALE"><h2>Bốn đêm</h2><p>{{ mh4 }} người hết tiền. Cũng bốn đêm ấy, đặt đều tay chỉ có {{ h4 }} người hết tiền.</p></section>
+<section class="doan" data-n="40" data-c="MARTINGALE"><h2>Gấp thếp không đổi được gì</h2>
+<table><thead><tr><th scope="col">Sau 40 đêm</th><th scope="col">đều tay</th><th scope="col">gấp thếp</th></tr></thead><tbody>
+<tr><th scope="row">còn chơi</th><td>{{ con40 }}</td><td>{{ mcon40 }}</td></tr><tr><th scope="row">người may nhất có</th><td>{{ max40 }}</td><td>{{ mmax40 }}</td></tr><tr class="nhan"><th scope="row">mất trên mỗi 100 phần đặt xuống</th><td>{{ e1 }}</td><td>{{ e2 }}</td></tr></tbody></table>
+<p>Hàng cuối gần như bằng nhau, và cùng xoay quanh 2,70. Gấp thếp chỉ đổi cách thua: thắng lặt vặt nhiều lần, rồi mất sạch một lần.</p></section>
+<section class="doan" data-n="40" data-c="MARTINGALE"><h2>Còn bạn?</h2><p>{{ banFlat }}</p><p>{{ banMart }}</p><p><button class="nhe" onClick="{{ doiCho }}">Ngồi chỗ khác</button><button onClick="{{ xoc }}">{{ chuXoc }}</button></p><p>Chơi lại là quay lại toàn bộ 20 triệu lần với số mầm khác. Lần này là số {{ seed }}. Cùng số mầm thì luôn ra cùng kết quả.</p></section>
+<section class="doan" data-n="40" data-c="FLAT" style="margin-bottom: 0"><h2>Nhà cái không cần may</h2><p>Họ cần bạn ở lại thêm một ván. Lợi thế 2,70 trên 100 rất nhỏ, nhưng nó không bao giờ nghỉ.</p><p>Cách duy nhất để không thua là đừng ngồi xuống.</p></section>
+</div>
+</main>
+<footer class="cuoi"><p>Mô phỏng bằng R, roulette châu Âu 37 ô, {{ van }} lượt quay cho mỗi người. Không có tiền thật, không có cá cược trên trang này.</p><p>Nếu chuyện này không còn là con số với bạn hoặc người nhà, hãy nói với một người bạn tin, hoặc gặp bác sĩ tâm thần. Nghiện cờ bạc có thể điều trị.</p></footer>
+</div>
+</template>
+<script>
+// Bộ chạy mẫu tối giản: chỉ để mở file này một mình. Không dùng lại trong sản phẩm thật.
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){Object.assign(this.state,s);draw()}}
+// ---- bản JavaScript của luật chơi, chỉ để mẫu tự chạy. Sản phẩm dùng R. Dãy số trùng với R vì cùng cách sinh ----
+function taoR(seed){const k=new Uint32Array(624);let x=seed>>>0;for(let i=0;i<50;i++)x=(Math.imul(69069,x)+1)>>>0;x=(Math.imul(69069,x)+1)>>>0;for(let i=0;i<624;i++){x=(Math.imul(69069,x)+1)>>>0;k[i]=x}let p=624;
+ const quay=()=>{for(let i=0;i<624;i++){const y=(k[i]&0x80000000)|(k[(i+1)%624]&0x7fffffff);k[i]=k[(i+397)%624]^(y>>>1)^(y&1?0x9908b0df:0)}p=0};
+ return()=>{for(;;){if(p>=624)quay();let y=k[p++];y^=y>>>11;y^=(y<<7)&0x9d2c5680;y^=(y<<15)&0xefc60000;y^=y>>>18;const v=Math.floor((y>>>0)*2.3283064365386963e-10*65536)&63;if(v<37)return v+1}}}
+function moPhong({seed,players:n,nights:N,spins:S,start,base,tableMax,strategy}){const r=taoR(seed),v=new Int32Array(n).fill(start),c=new Int32Array(n).fill(base),het=new Uint16Array(n),M=new Uint16Array(n*(N+1)).fill(start,0,n);let k=0,dat=0;
+ for(let d=1;d<=N;d++){for(let s=0;s<S;s++){k++;for(let i=0;i<n;i++){const w=r()<=18;if(het[i])continue;const b=c[i];dat+=b;v[i]+=w?b:-b;if(strategy==='MARTINGALE'){const x=2*b;c[i]=w||x>tableMax||x>v[i]?base:x}if(v[i]<base)het[i]=k}}M.set(v,d*n)}return{M,het,dat}}
+function tomTat({M,het},n,S){const N=M.length/n-1,o=[];for(let d=0;d<=N;d++){let con=0,loi=0,t=0,mx=0;for(let i=0;i<n;i++){const v=M[d*n+i];t+=v;if(v>100)loi++;if(v>mx)mx=v;if(!het[i]||het[i]>d*S)con++}o.push({con,loi,tb:t/n,max:mx,lay:100*n-t})}return o}
+// ---- hết luật chơi ----
+const N1=10000,DEM=40,VAN=50,vn=x=>Math.round(x).toLocaleString('vi-VN'),vn2=x=>x.toFixed(2).replace('.',',');
+const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Uint16Array(u.buffer)};
+class Component extends DCLogic{
+constructor(p){super(p);this.state={ct:'FLAT',dem:0,seed:37,ban:0,xong:false,chay:false};this.T=0;this.dich=0;this.ct='FLAT';this.R=null}
+componentDidMount(){const mo=D=>{const R={};for(const z of['FLAT','MARTINGALE'])R[z]={M:b64(D[z].M),het:b64(D[z].het)};this.nhan(R,37)};
+ const cv=this.cv=document.createElement('canvas');document.getElementById('hinh').append(cv);this.g=cv.getContext('2d');this.it=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(globalThis.SONG_BAC)mo(globalThis.SONG_BAC);else fetch('/_blob/77d689c0f48d001ff79b8a1c32147f85').then(r=>r.json()).then(mo);
+ new ResizeObserver(()=>this.co()).observe(document.getElementById('hinh'));addEventListener('scroll',this.cuon_=()=>this.cuon(),{passive:true});document.fonts?.ready.then(()=>{this.can=1});
+ const v=t=>{this.ve(t);this.raf=requestAnimationFrame(v)};this.raf=requestAnimationFrame(v)}
+componentWillUnmount(){cancelAnimationFrame(this.raf);removeEventListener('scroll',this.cuon_)}
+nhan(R,seed){for(const z in R){R[z].s=tomTat(R[z],N1,VAN);let w=0;R[z].xy=[];}this.R=R;this.tinhDat();let ban=this.state.ban;
+ if(!this.state.xong){const F=R.FLAT,X=R.MARTINGALE;for(let i=0;i<N1;i++){const h=F.het[i];if(h>650&&h<900&&X.het[i]>120&&X.het[i]<400){let m=0;for(let d=0;d<=DEM;d++)m=Math.max(m,F.M[d*N1+i]);if(m>=200){ban=i;break}}}}
+ this.roi={FLAT:new Float64Array(N1),MARTINGALE:new Float64Array(N1)};this.setState({xong:true,seed,ban,chay:false});this.co();this.cuon()}
+// Tổng tiền đã đặt: đặt đều tay thì là 5 × số ván đã chơi; gấp thếp thì phải chạy lại luật, nên lấy từ số liệu đã tính.
+tinhDat(){const F=this.R.FLAT,T=DEM*VAN;let w=0;for(let i=0;i<N1;i++)w+=5*(F.het[i]||T);F.dat=w;this.R.MARTINGALE.dat=this.R.MARTINGALE.dat||27275980}
+co(){const e=document.getElementById('hinh'),W=e.clientWidth,H=e.clientHeight;if(!W||!this.R)return;const d=Math.min(devicePixelRatio||1,2);this.cv.width=W*d;this.cv.height=H*d;this.d=d;this.W=W;this.H=H;const hep=W<=900;
+ this.L=hep?16:Math.max(520,W*.385);this.P=W-(hep?16:Math.min(56,W*.04));this.san=H*(hep?.86:.84);this.cot=(this.P-this.L)/43;
+ let dinh=1;for(const z in this.R)for(let n=1;n<=DEM;n+=1){const c=new Int32Array(43);for(let i=0;i<N1;i++){const v=this.R[z].M[n*N1+i];if(v>=5)c[Math.min(42,Math.round(v/10))]++}for(const x of c)if(x>dinh)dinh=x}
+ const cao=H*(hep?.56:.54);this.p=Math.sqrt(cao*this.cot*.88/dinh);this.nc=Math.max(1,Math.floor(this.cot*.9/this.p));this.p=Math.min(this.p,this.cot*.9/this.nc);for(const z in this.R)this.R[z].xy=[];this.can=1}
+x(v){return this.L+(Math.min(v,420)/10+.5)*this.cot}
+vi(z,n){const R=this.R[z];if(R.xy[n])return R.xy[n];const o=new Float32Array(N1*2);
+ if(!n){const q=Math.floor(Math.min(4.6,(this.P-this.L)*.62/100,this.H*.5/100)*this.d)/this.d,x0=(this.L+this.P)/2-50*q;for(let i=0;i<N1;i++){o[2*i]=x0+(i%100)*q;o[2*i+1]=this.san-4-Math.floor(i/100)*q}const e=this.state.ban,c=8250;for(const k of[0,1]){const x=o[2*e+k];o[2*e+k]=o[2*c+k];o[2*c+k]=x}}
+ else{const c=new Int32Array(43),rong=this.nc*this.p;for(let i=0;i<N1;i++){const v=R.M[n*N1+i];if(v<5){o[2*i]=this.x(0);o[2*i+1]=this.san-3;continue}const k=Math.min(42,Math.round(v/10)),j=c[k]++;o[2*i]=this.x(k*10)-rong/2+(j%this.nc+.5)*this.p;o[2*i+1]=this.san-3-Math.floor(j/this.nc)*this.p}}
+ return R.xy[n]=o}
+cuon(){if(!this.R)return;const E=this.E=[...document.querySelectorAll('#bai [data-n]')].map(e=>{const r=e.getBoundingClientRect();return{y:r.top+Math.min(r.height/2,160),n:+e.dataset.n,c:e.dataset.c}}),m=innerHeight*.5;let i=E.findIndex(e=>e.y>m);
+ let ct,n;if(i===0)({n,c:ct}=E[0]);else if(i<0)({n,c:ct}=E.at(-1));else{const a=E[i-1],b=E[i],f=(m-a.y)/(b.y-a.y);if(a.c!==b.c){const t=f<.5?a:b;n=t.n;ct=t.c}else{n=a.n+(b.n-a.n)*Math.min(1,Math.max(0,f*1.25-.125));ct=a.c}}
+ if(ct!==this.ct){this.ct=ct;this.T=n>20?n:0;this.roi[ct].fill(0);this.can=1}this.dich=n}
+ve(t){const dt=Math.min((t-(this.t0||t))/1000,.05);this.t0=t;if(!this.R||!this.W)return;let dong=0;
+ const k=this.dich-this.T;if(Math.abs(k)>.002){const b=this.it?k:Math.sign(k)*Math.min(Math.abs(k),Math.max(.25,Math.abs(k)*3.2)*dt*1.6);this.T+=b;dong=1}else this.T=this.dich;
+ const n=Math.round(this.T);if(n!==this.state.dem||this.ct!==this.state.ct)this.setState({dem:n,ct:this.ct});
+ if(!dong&&!this.can&&!this.dangRoi)return;this.can=0;this.dangRoi=0;
+ const R=this.R[this.ct],roi=this.roi[this.ct],a=Math.min(DEM,Math.floor(this.T)),b=Math.min(DEM,a+1),f=this.T-a,A=this.vi(this.ct,a),B=this.vi(this.ct,b),g=this.g,H=this.H,ld=Math.max(a?this.p*.84:Math.min(3.4,this.p*1.3),1.1);
+ g.setTransform(this.d,0,0,this.d,0,0);g.clearRect(0,0,this.W,H);
+ // trục
+ g.fillStyle='#161616';g.fillRect(this.L,this.san,this.P-this.L,1.5);g.font="18px 'Old Standard TT',serif";g.textAlign='center';const mo=Math.min(1,this.T*2);g.globalAlpha=mo;
+ for(const v of[0,100,200,300,400])g.fillText(v===400?'từ 420':String(v),this.x(v===400?420:v)-(v===400?16:0),this.san+24);
+ g.fillRect(this.x(100)-.5,this.san-H*.6,1,H*.6);g.textAlign='left';g.font="italic 18px 'Old Standard TT',serif";g.fillText('vốn lúc vào cửa',this.x(100)+7,this.san-H*.6+14);g.textAlign=this.W<=900?'left':'right';g.fillText('phần vốn còn lại',this.W<=900?this.L:this.P,this.san+48);g.globalAlpha=1;
+ const ban=this.state.ban;let bx=0,by=-99;const V=[[],[]];
+ for(let i=0;i<N1;i++){const h=R.het[i],hd=h?h/VAN:1e9;let x,y;
+  if(this.T>=hd){if(!roi[i])roi[i]=this.it||this.T-hd>2.5?t-9e3:t+((i*7919)%300);const s=(t-roi[i])/1000;if(s>1.6)continue;this.dangRoi=1;const u=Math.max(0,s),d0=this.x(0)+(((i*104729)%100)/100-.5)*this.cot;x=d0+(((i*31)%21)-10)*u;y=this.san-3+900*u*u-60*u}
+  else{roi[i]=0;const tre=((i*7919)%1000)/1000*.35,e=Math.min(1,Math.max(0,(f-tre)/.65)),s=e*e*(3-2*e);x=A[2*i]+(B[2*i]-A[2*i])*s;y=A[2*i+1]+(B[2*i+1]-A[2*i+1])*s;if(a===0)y-=Math.sin(Math.PI*s)*26}
+  if(i===ban){bx=x;by=y;continue}if(y>H)continue;V[(f>.5?R.M[b*N1+i]:R.M[a*N1+i])>100?1:0].push(x,y)}
+ for(const[q,m]of[[V[0],'#161616'],[V[1],'#5b6b57']]){g.fillStyle=m;for(let i=0;i<q.length;i+=2)g.fillRect(q[i]-ld/2,q[i+1]-ld/2,ld,ld)}
+ if(by>-50&&by<H+20){g.fillStyle='#ece7dd';g.beginPath();g.arc(bx,by,10,0,7);g.fill();g.fillStyle='#a4161a';g.beginPath();g.arc(bx,by,7,0,7);g.fill();g.font="700 20px 'Old Standard TT',serif";g.textAlign='left';const w=g.measureText('bạn').width,tx=bx+13+w>this.W?bx-15-w:bx+13;g.fillStyle='#ece7dd';g.fillRect(tx-3,by-11,w+6,22);g.fillStyle='#a4161a';g.fillText('bạn',tx,by+6)}}
+xoc(){if(this.state.chay||!this.R)return;this.setState({chay:true});setTimeout(()=>{const seed=1+Math.floor(Math.random()*99999),p={seed,players:N1,nights:DEM,spins:VAN,start:100,base:5,tableMax:100},R={FLAT:moPhong({...p,strategy:'FLAT'}),MARTINGALE:moPhong({...p,strategy:'MARTINGALE'})};this.nhan(R,seed)},60)}
+ke(z,ten){const R=this.R[z],i=this.state.ban,h=R.het[i];let m=0;for(let d=0;d<=DEM;d++)m=Math.max(m,R.M[d*N1+i]);return h?`${ten}, bạn hết tiền ở ván thứ ${vn(h)}, đêm thứ ${Math.ceil(h/VAN)}.${m>100?` Có đêm bạn ra về với ${vn(m)} phần.`:''}`:`${ten}, bạn là một trong số ít người còn ngồi lại, với ${vn(R.M[DEM*N1+i])} phần.`}
+renderVals(){const S=this.state,R=this.R,o=[];for(let i=0;i<37;i++)o.push(i===18?'#5b6b57':(i<18?i:i-1)%2?'#161616':'#a4161a');
+ const F=R?.FLAT.s,X=R?.MARTINGALE.s,C=R?.[S.ct].s[S.dem],g=(s,d,k)=>s?vn(s[d][k]):'…',h=(s,d)=>s?vn(N1-s[d].con):'…';
+ const chu=F?{4:`Còn ${vn(F[4].con)} người. Trung bình mỗi người còn ${vn(F[4].tb)} phần.`,8:`Còn ${vn(F[8].con)} người. ${vn(F[8].loi)} người trong số đó vẫn đang lời, và vẫn tin mình biết chơi.`,16:`Còn ${vn(F[16].con)} người. Không có đêm nào đặc biệt xui. Chỉ là thêm một đêm.`,28:`Còn ${vn(F[28].con)} người. Nhà cái đã lấy ${vn(F[28].lay)} phần, trong tổng số một triệu phần mang vào.`}:{};
+ return{o,dai:Array.from({length:38},(_,i)=>({n:i+2,t:chu[i+2]||''})),kieu:S.ct==='FLAT'?'Đêm':'Đêm, gấp thếp',dem:S.dem,con:C?vn(C.con):'…',loi:C?vn(C.loi):'…',lay:C?vn(C.lay):'…',
+  a1:g(F,1,'loi'),h1:h(F,1),h4:h(F,4),con40:g(F,40,'con'),het40:h(F,40),max40:g(F,40,'max'),tb40:F?vn2(F[40].tb):'…',ma1:g(X,1,'loi'),mh1:h(X,1),mh4:h(X,4),mcon40:g(X,40,'con'),mmax40:g(X,40,'max'),
+  e1:F?vn2(100*F[40].lay/R.FLAT.dat):'…',e2:X?vn2(100*X[40].lay/R.MARTINGALE.dat):'…',banFlat:R?this.ke('FLAT','Đặt đều tay'):'',banMart:R?this.ke('MARTINGALE','Gấp thếp'):'',seed:S.seed,van:vn(DEM*VAN),
+  doiCho:()=>{this.setState({ban:Math.floor(Math.random()*N1)},()=>{for(const z in this.R)delete this.R[z].xy[0];this.can=1})},xoc:()=>this.xoc(),chuXoc:S.chay?'Đang quay…':'Chơi lại từ đầu'}}
+}
+
+const tpl=document.getElementById('mau').content,app=document.getElementById('app'),c=new Component({});
+const get=(s,p)=>p.trim().split('.').reduce((o,k)=>o?.[k],s),H=/\{\{([^}]+)\}\}/g;
+function kids(src,out,s){for(const n of src.childNodes)one(n,out,s)}
+function one(n,out,s){
+ if(n.nodeType===3){out.append(n.data.replace(H,(m,p)=>get(s,p)??''));return}if(n.nodeType!==1)return;
+ const t=n.localName,f=n.getAttribute&&n.getAttribute('data-for');
+ if(t==='sc-for'||f){const l=(f||n.getAttribute('list')).replace(/[{}]/g,''),a=n.getAttribute('as');for(const x of get(s,l)||[])kids(f?n.content:n,out,{...s,[a]:x});return}
+ if(t==='sc-if'){if(get(s,n.getAttribute('value').replace(/[{}]/g,'')))kids(n,out,s);return}
+ const e=document.createElementNS(n.namespaceURI,n.localName);e._on={};
+ for(const a of n.attributes){if(a.name.startsWith('on')){e._on[a.name]=get(s,a.value.replace(/[{}]/g,''));continue}
+  a.namespaceURI?e.setAttributeNS(a.namespaceURI,a.name,a.value):e.setAttribute(a.name,a.value.replace(H,(m,p)=>get(s,p)??''))}
+ kids(n,e,s);out.append(e)}
+function hook(e){for(const k in e._on||{})e[k]=ev=>e._on[k]?.(ev)}
+function sync(o,n){const A=[...o.childNodes],B=[...n.childNodes];
+ B.forEach((b,i)=>{const a=A[i];if(!a){o.append(b);wire(b);return}
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);wire(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  if(a.dataset?.giu)return;
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  if(a.localName==='input'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value');
+  a._on=b._on;hook(a);sync(a,b)});A.slice(B.length).forEach(a=>a.remove())}
+function wire(e){if(e.nodeType!==1)return;hook(e);if(e.localName==='input')e.value=e.getAttribute('value');for(const k of e.children)wire(k)}
+function draw(){const d=document.createElement('div');kids(tpl,d,c.renderVals());sync(app,d)}
+draw();c.componentDidMount?.();
+</script>
+</body>
+</html>

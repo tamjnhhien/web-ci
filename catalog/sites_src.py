@@ -121,7 +121,7 @@ site("gambling","Gambling","Nhà Cái Luôn Thắng","Bài kể chuyện bằng 
  "Tờ báo khổ lớn phóng sự điều tra","Một cột chữ hẹp, hình mô phỏng dính nền phía sau","Chỉ cuộn dọc","Old Standard TT","#ece7dd #161616 #a4161a #5b6b57","Chấm rơi theo trọng lực",
  [["The Pudding","kể chuyện bằng cuộn"],["Seeing Theory","xác suất bằng hình"]],"Tự mô phỏng; luật roulette châu Âu 37 ô",
  "Vector hóa, phân phối, ggplot2, tư duy thống kê","Không tiền ảo, không nút cược, không link nhà cái",
- "Roulette 1.000 người, một biểu đồ vốn còn lại")
+ "Roulette 10.000 người qua 40 đêm theo cú cuộn, đặt đều tay so với gấp thếp, chơi lại với số mầm khác bằng R ngay trong trình duyệt")
 
 site("sports","Sports","Phòng Phân Tích","Xem lại trận bóng như trợ lý huấn luyện viên: cú sút nào đáng thành bàn.",3,2,"Dữ liệu",
  "Julia","SVG + D3","Julia huấn luyện mô hình xG và Elo trong CI, xuất kết quả","ci",
